@@ -1,0 +1,461 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2700" height="1790" font-family="Inter, DejaVu Sans, sans-serif">
+<rect width="100%" height="100%" fill="#fbfaf7"/>
+<text x="40" y="52" font-size="32" font-weight="700" fill="#1b1b1b">LUMI - pinout prototypu (YD-ESP32-S3 N16R8)</text>
+<text x="40" y="84" font-size="18" fill="#555">Widok od strony elementów, gniazda USB-C na dole. Numery GPIO z firmware/src/hw/Board.h (płytka z diodą RGB na GPIO48: flaga LUMI_DEVKIT_V10).</text>
+<rect x="1100" y="150" width="500" height="1510" rx="18" fill="#1d2b44" stroke="#0f1726" stroke-width="3"/>
+<rect x="1250" y="164" width="200" height="120" rx="6" fill="#c9ccd2" stroke="#8d929b"/>
+<text x="1350" y="220" font-size="20" font-weight="700" fill="#333" text-anchor="middle">ESP32-S3</text>
+<text x="1350" y="246" font-size="15" fill="#444" text-anchor="middle">WROOM-1 N16R8</text>
+<rect x="1235.0" y="1626" width="90" height="46" rx="10" fill="#b9bec7" stroke="#7d828b" stroke-width="2"/>
+<text x="1280.0" y="1656" font-size="17" font-weight="700" fill="#222" text-anchor="middle">COM</text>
+<rect x="1375.0" y="1626" width="90" height="46" rx="10" fill="#b9bec7" stroke="#7d828b" stroke-width="2"/>
+<text x="1420.0" y="1656" font-size="17" font-weight="700" fill="#222" text-anchor="middle">USB</text>
+<text x="1350.0" y="1700" font-size="16" fill="#555" text-anchor="middle">COM = wgrywanie i konsola (CH343)</text>
+<rect x="1121" y="297" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1134" cy="310" r="6" fill="#3a2a05"/>
+<text x="1160" y="317" font-size="19" font-weight="700" fill="#ffffff" text-anchor="start">3V3</text>
+<line x1="1121" y1="310" x2="1080" y2="310" stroke="#e0592f" stroke-width="3"/>
+<rect x="740" y="290" width="340" height="40" rx="9" fill="#e0592f"/>
+<text x="1066" y="317" font-size="17" font-weight="700" fill="#fff" text-anchor="end">3,3 V: ekran, enkoder, DS3231</text>
+<rect x="1121" y="357" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1134" cy="370" r="6" fill="#3a2a05"/>
+<text x="1160" y="377" font-size="19" font-weight="700" fill="#ffffff" text-anchor="start">3V3</text>
+<line x1="1121" y1="370" x2="1080" y2="370" stroke="#e0592f" stroke-width="3"/>
+<rect x="740" y="350" width="340" height="40" rx="9" fill="#e0592f"/>
+<text x="1066" y="377" font-size="17" font-weight="700" fill="#fff" text-anchor="end">3,3 V: ekran, enkoder, DS3231</text>
+<rect x="1121" y="417" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1134" cy="430" r="6" fill="#3a2a05"/>
+<text x="1160" y="437" font-size="19" font-weight="700" fill="#ffffff" text-anchor="start">RST</text>
+<line x1="1121" y1="430" x2="1080" y2="430" stroke="#2f6fde" stroke-width="3"/>
+<rect x="740" y="410" width="340" height="40" rx="9" fill="#2f6fde"/>
+<text x="1066" y="437" font-size="17" font-weight="700" fill="#fff" text-anchor="end">Ekran RESET</text>
+<rect x="1121" y="477" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1134" cy="490" r="6" fill="#3a2a05"/>
+<text x="1160" y="497" font-size="19" font-weight="700" fill="#ffffff" text-anchor="start">4</text>
+<line x1="1121" y1="490" x2="1080" y2="490" stroke="#b58200" stroke-width="3"/>
+<rect x="740" y="470" width="340" height="40" rx="9" fill="#b58200"/>
+<text x="1066" y="497" font-size="17" font-weight="700" fill="#fff" text-anchor="end">DS3231 SDA</text>
+<rect x="1121" y="537" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1134" cy="550" r="6" fill="#3a2a05"/>
+<text x="1160" y="557" font-size="19" font-weight="700" fill="#ffffff" text-anchor="start">5</text>
+<line x1="1121" y1="550" x2="1080" y2="550" stroke="#b58200" stroke-width="3"/>
+<rect x="740" y="530" width="340" height="40" rx="9" fill="#b58200"/>
+<text x="1066" y="557" font-size="17" font-weight="700" fill="#fff" text-anchor="end">DS3231 SCL</text>
+<rect x="1121" y="597" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1134" cy="610" r="6" fill="#3a2a05"/>
+<text x="1160" y="617" font-size="19" font-weight="700" fill="#ffffff" text-anchor="start">6</text>
+<line x1="1121" y1="610" x2="1080" y2="610" stroke="#9a9a9a" stroke-width="3"/>
+<rect x="740" y="590" width="340" height="40" rx="9" fill="#9a9a9a"/>
+<text x="1066" y="617" font-size="17" font-weight="700" fill="#fff" text-anchor="end">później: wzmacniacz BCLK</text>
+<rect x="1121" y="657" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1134" cy="670" r="6" fill="#3a2a05"/>
+<text x="1160" y="677" font-size="19" font-weight="700" fill="#ffffff" text-anchor="start">7</text>
+<line x1="1121" y1="670" x2="1080" y2="670" stroke="#9a9a9a" stroke-width="3"/>
+<rect x="740" y="650" width="340" height="40" rx="9" fill="#9a9a9a"/>
+<text x="1066" y="677" font-size="17" font-weight="700" fill="#fff" text-anchor="end">później: wzmacniacz LRC</text>
+<rect x="1121" y="717" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1134" cy="730" r="6" fill="#3a2a05"/>
+<text x="1160" y="737" font-size="19" font-weight="700" fill="#ffffff" text-anchor="start">15</text>
+<line x1="1121" y1="730" x2="1080" y2="730" stroke="#23935a" stroke-width="3"/>
+<rect x="740" y="710" width="340" height="40" rx="9" fill="#23935a"/>
+<text x="1066" y="737" font-size="17" font-weight="700" fill="#fff" text-anchor="end">Przycisk górny (prawy)</text>
+<rect x="1121" y="777" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1134" cy="790" r="6" fill="#3a2a05"/>
+<text x="1160" y="797" font-size="19" font-weight="700" fill="#ffffff" text-anchor="start">16</text>
+<line x1="1121" y1="790" x2="1080" y2="790" stroke="#23935a" stroke-width="3"/>
+<rect x="740" y="770" width="340" height="40" rx="9" fill="#23935a"/>
+<text x="1066" y="797" font-size="17" font-weight="700" fill="#fff" text-anchor="end">Przycisk środkowy (prawy)</text>
+<rect x="1121" y="837" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1134" cy="850" r="6" fill="#3a2a05"/>
+<text x="1160" y="857" font-size="19" font-weight="700" fill="#ffffff" text-anchor="start">17</text>
+<line x1="1121" y1="850" x2="1080" y2="850" stroke="#23935a" stroke-width="3"/>
+<rect x="740" y="830" width="340" height="40" rx="9" fill="#23935a"/>
+<text x="1066" y="857" font-size="17" font-weight="700" fill="#fff" text-anchor="end">Przycisk dolny (prawy)</text>
+<rect x="1121" y="897" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1134" cy="910" r="6" fill="#3a2a05"/>
+<text x="1160" y="917" font-size="19" font-weight="700" fill="#ffffff" text-anchor="start">18</text>
+<line x1="1121" y1="910" x2="1080" y2="910" stroke="#23935a" stroke-width="3"/>
+<rect x="740" y="890" width="340" height="40" rx="9" fill="#23935a"/>
+<text x="1066" y="917" font-size="17" font-weight="700" fill="#fff" text-anchor="end">Przycisk Muzyka</text>
+<rect x="1121" y="957" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1134" cy="970" r="6" fill="#3a2a05"/>
+<text x="1160" y="977" font-size="19" font-weight="700" fill="#ffffff" text-anchor="start">8</text>
+<line x1="1121" y1="970" x2="1080" y2="970" stroke="#9a9a9a" stroke-width="3"/>
+<rect x="740" y="950" width="340" height="40" rx="9" fill="#9a9a9a"/>
+<text x="1066" y="977" font-size="17" font-weight="700" fill="#fff" text-anchor="end">później: wzmacniacz DIN</text>
+<rect x="1121" y="1017" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1134" cy="1030" r="6" fill="#3a2a05"/>
+<text x="1160" y="1037" font-size="19" font-weight="700" fill="#ffffff" text-anchor="start">3</text>
+<line x1="1121" y1="1030" x2="1080" y2="1030" stroke="#d23b32" stroke-width="3"/>
+<rect x="740" y="1010" width="340" height="40" rx="9" fill="#d23b32"/>
+<text x="1066" y="1037" font-size="17" font-weight="700" fill="#fff" text-anchor="end">SIM800L RING</text>
+<rect x="1121" y="1077" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1134" cy="1090" r="6" fill="#3a2a05"/>
+<text x="1160" y="1097" font-size="19" font-weight="700" fill="#ffffff" text-anchor="start">46</text>
+<line x1="1121" y1="1090" x2="1080" y2="1090" stroke="#c7c2b8" stroke-width="1.5"/>
+<rect x="740" y="1070" width="340" height="40" rx="9" fill="#efece5"/>
+<text x="1066" y="1097" font-size="17" font-weight="400" fill="#8b8578" text-anchor="end">strapping - nie używać</text>
+<rect x="1121" y="1137" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1134" cy="1150" r="6" fill="#3a2a05"/>
+<text x="1160" y="1157" font-size="19" font-weight="700" fill="#ffffff" text-anchor="start">9</text>
+<line x1="1121" y1="1150" x2="1080" y2="1150" stroke="#2f6fde" stroke-width="3"/>
+<rect x="740" y="1130" width="340" height="40" rx="9" fill="#2f6fde"/>
+<text x="1066" y="1157" font-size="17" font-weight="700" fill="#fff" text-anchor="end">Ekran DC</text>
+<rect x="1121" y="1197" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1134" cy="1210" r="6" fill="#3a2a05"/>
+<text x="1160" y="1217" font-size="19" font-weight="700" fill="#ffffff" text-anchor="start">10</text>
+<line x1="1121" y1="1210" x2="1080" y2="1210" stroke="#2f6fde" stroke-width="3"/>
+<rect x="740" y="1190" width="340" height="40" rx="9" fill="#2f6fde"/>
+<text x="1066" y="1217" font-size="17" font-weight="700" fill="#fff" text-anchor="end">Ekran CS</text>
+<rect x="1121" y="1257" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1134" cy="1270" r="6" fill="#3a2a05"/>
+<text x="1160" y="1277" font-size="19" font-weight="700" fill="#ffffff" text-anchor="start">11</text>
+<line x1="1121" y1="1270" x2="1080" y2="1270" stroke="#2f6fde" stroke-width="3"/>
+<rect x="740" y="1250" width="340" height="40" rx="9" fill="#2f6fde"/>
+<text x="1066" y="1277" font-size="17" font-weight="700" fill="#fff" text-anchor="end">Ekran SDA / SDI (MOSI)</text>
+<rect x="1121" y="1317" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1134" cy="1330" r="6" fill="#3a2a05"/>
+<text x="1160" y="1337" font-size="19" font-weight="700" fill="#ffffff" text-anchor="start">12</text>
+<line x1="1121" y1="1330" x2="1080" y2="1330" stroke="#2f6fde" stroke-width="3"/>
+<rect x="740" y="1310" width="340" height="40" rx="9" fill="#2f6fde"/>
+<text x="1066" y="1337" font-size="17" font-weight="700" fill="#fff" text-anchor="end">Ekran SCL / SCK</text>
+<rect x="1121" y="1377" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1134" cy="1390" r="6" fill="#3a2a05"/>
+<text x="1160" y="1397" font-size="19" font-weight="700" fill="#ffffff" text-anchor="start">13</text>
+<line x1="1121" y1="1390" x2="1080" y2="1390" stroke="#2f6fde" stroke-width="3"/>
+<rect x="740" y="1370" width="340" height="40" rx="9" fill="#2f6fde"/>
+<text x="1066" y="1397" font-size="17" font-weight="700" fill="#fff" text-anchor="end">Ekran LED / BLK</text>
+<rect x="1121" y="1437" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1134" cy="1450" r="6" fill="#3a2a05"/>
+<text x="1160" y="1457" font-size="19" font-weight="700" fill="#ffffff" text-anchor="start">14</text>
+<line x1="1121" y1="1450" x2="1080" y2="1450" stroke="#9a9a9a" stroke-width="3"/>
+<rect x="740" y="1430" width="340" height="40" rx="9" fill="#9a9a9a"/>
+<text x="1066" y="1457" font-size="17" font-weight="700" fill="#fff" text-anchor="end">później: wzmacniacz SD</text>
+<rect x="1121" y="1497" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1134" cy="1510" r="6" fill="#3a2a05"/>
+<text x="1160" y="1517" font-size="19" font-weight="700" fill="#ffffff" text-anchor="start">5V</text>
+<line x1="1121" y1="1510" x2="1080" y2="1510" stroke="#c7c2b8" stroke-width="1.5"/>
+<rect x="740" y="1490" width="340" height="40" rx="9" fill="#efece5"/>
+<text x="1066" y="1517" font-size="17" font-weight="400" fill="#8b8578" text-anchor="end">wolny (5 V z USB)</text>
+<rect x="1121" y="1557" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1134" cy="1570" r="6" fill="#3a2a05"/>
+<text x="1160" y="1577" font-size="19" font-weight="700" fill="#ffffff" text-anchor="start">GND</text>
+<line x1="1121" y1="1570" x2="1080" y2="1570" stroke="#2b2b2b" stroke-width="3"/>
+<rect x="740" y="1550" width="340" height="40" rx="9" fill="#2b2b2b"/>
+<text x="1066" y="1577" font-size="17" font-weight="700" fill="#fff" text-anchor="end">masa (wspólna z SIM800L!)</text>
+<rect x="1553" y="297" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1566" cy="310" r="6" fill="#3a2a05"/>
+<text x="1540" y="317" font-size="19" font-weight="700" fill="#ffffff" text-anchor="end">GND</text>
+<line x1="1579" y1="310" x2="1620" y2="310" stroke="#2b2b2b" stroke-width="3"/>
+<rect x="1620" y="290" width="340" height="40" rx="9" fill="#2b2b2b"/>
+<text x="1634" y="317" font-size="17" font-weight="700" fill="#fff" text-anchor="start">masa (wspólna z SIM800L!)</text>
+<rect x="1553" y="357" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1566" cy="370" r="6" fill="#3a2a05"/>
+<text x="1540" y="377" font-size="19" font-weight="700" fill="#ffffff" text-anchor="end">TX</text>
+<line x1="1579" y1="370" x2="1620" y2="370" stroke="#c7c2b8" stroke-width="1.5"/>
+<rect x="1620" y="350" width="340" height="40" rx="9" fill="#efece5"/>
+<text x="1634" y="377" font-size="17" font-weight="400" fill="#8b8578" text-anchor="start">konsola USB - nie używać</text>
+<rect x="1553" y="417" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1566" cy="430" r="6" fill="#3a2a05"/>
+<text x="1540" y="437" font-size="19" font-weight="700" fill="#ffffff" text-anchor="end">RX</text>
+<line x1="1579" y1="430" x2="1620" y2="430" stroke="#c7c2b8" stroke-width="1.5"/>
+<rect x="1620" y="410" width="340" height="40" rx="9" fill="#efece5"/>
+<text x="1634" y="437" font-size="17" font-weight="400" fill="#8b8578" text-anchor="start">konsola USB - nie używać</text>
+<rect x="1553" y="477" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1566" cy="490" r="6" fill="#3a2a05"/>
+<text x="1540" y="497" font-size="19" font-weight="700" fill="#ffffff" text-anchor="end">1</text>
+<line x1="1579" y1="490" x2="1620" y2="490" stroke="#c7c2b8" stroke-width="1.5"/>
+<rect x="1620" y="470" width="340" height="40" rx="9" fill="#efece5"/>
+<text x="1634" y="497" font-size="17" font-weight="400" fill="#8b8578" text-anchor="start">pomiar baterii - zbędny z SIM800L</text>
+<rect x="1553" y="537" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1566" cy="550" r="6" fill="#3a2a05"/>
+<text x="1540" y="557" font-size="19" font-weight="700" fill="#ffffff" text-anchor="end">2</text>
+<line x1="1579" y1="550" x2="1620" y2="550" stroke="#23935a" stroke-width="3"/>
+<rect x="1620" y="530" width="340" height="40" rx="9" fill="#23935a"/>
+<text x="1634" y="557" font-size="17" font-weight="700" fill="#fff" text-anchor="start">Przycisk zasilania</text>
+<rect x="1553" y="597" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1566" cy="610" r="6" fill="#3a2a05"/>
+<text x="1540" y="617" font-size="19" font-weight="700" fill="#ffffff" text-anchor="end">42</text>
+<line x1="1579" y1="610" x2="1620" y2="610" stroke="#d23b32" stroke-width="3"/>
+<rect x="1620" y="590" width="340" height="40" rx="9" fill="#d23b32"/>
+<text x="1634" y="617" font-size="17" font-weight="700" fill="#fff" text-anchor="start">SIM800L RST</text>
+<rect x="1553" y="657" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1566" cy="670" r="6" fill="#3a2a05"/>
+<text x="1540" y="677" font-size="19" font-weight="700" fill="#ffffff" text-anchor="end">41</text>
+<line x1="1579" y1="670" x2="1620" y2="670" stroke="#7d4fd0" stroke-width="3"/>
+<rect x="1620" y="650" width="340" height="40" rx="9" fill="#7d4fd0"/>
+<text x="1634" y="677" font-size="17" font-weight="700" fill="#fff" text-anchor="start">Enkoder DT</text>
+<rect x="1553" y="717" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1566" cy="730" r="6" fill="#3a2a05"/>
+<text x="1540" y="737" font-size="19" font-weight="700" fill="#ffffff" text-anchor="end">40</text>
+<line x1="1579" y1="730" x2="1620" y2="730" stroke="#7d4fd0" stroke-width="3"/>
+<rect x="1620" y="710" width="340" height="40" rx="9" fill="#7d4fd0"/>
+<text x="1634" y="737" font-size="17" font-weight="700" fill="#fff" text-anchor="start">Enkoder CLK</text>
+<rect x="1553" y="777" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1566" cy="790" r="6" fill="#3a2a05"/>
+<text x="1540" y="797" font-size="19" font-weight="700" fill="#ffffff" text-anchor="end">39</text>
+<line x1="1579" y1="790" x2="1620" y2="790" stroke="#23935a" stroke-width="3"/>
+<rect x="1620" y="770" width="340" height="40" rx="9" fill="#23935a"/>
+<text x="1634" y="797" font-size="17" font-weight="700" fill="#fff" text-anchor="start">Przycisk Dzwoń</text>
+<rect x="1553" y="837" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1566" cy="850" r="6" fill="#3a2a05"/>
+<text x="1540" y="857" font-size="19" font-weight="700" fill="#ffffff" text-anchor="end">38</text>
+<line x1="1579" y1="850" x2="1620" y2="850" stroke="#d23b32" stroke-width="3"/>
+<rect x="1620" y="830" width="340" height="40" rx="9" fill="#d23b32"/>
+<text x="1634" y="857" font-size="17" font-weight="700" fill="#fff" text-anchor="start">SIM800L TXD</text>
+<rect x="1553" y="897" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1566" cy="910" r="6" fill="#3a2a05"/>
+<text x="1540" y="917" font-size="19" font-weight="700" fill="#ffffff" text-anchor="end">37</text>
+<line x1="1579" y1="910" x2="1620" y2="910" stroke="#c7c2b8" stroke-width="1.5"/>
+<rect x="1620" y="890" width="340" height="40" rx="9" fill="#efece5"/>
+<text x="1634" y="917" font-size="17" font-weight="400" fill="#8b8578" text-anchor="start">PSRAM (N16R8) - nie używać</text>
+<rect x="1553" y="957" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1566" cy="970" r="6" fill="#3a2a05"/>
+<text x="1540" y="977" font-size="19" font-weight="700" fill="#ffffff" text-anchor="end">36</text>
+<line x1="1579" y1="970" x2="1620" y2="970" stroke="#c7c2b8" stroke-width="1.5"/>
+<rect x="1620" y="950" width="340" height="40" rx="9" fill="#efece5"/>
+<text x="1634" y="977" font-size="17" font-weight="400" fill="#8b8578" text-anchor="start">PSRAM (N16R8) - nie używać</text>
+<rect x="1553" y="1017" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1566" cy="1030" r="6" fill="#3a2a05"/>
+<text x="1540" y="1037" font-size="19" font-weight="700" fill="#ffffff" text-anchor="end">35</text>
+<line x1="1579" y1="1030" x2="1620" y2="1030" stroke="#c7c2b8" stroke-width="1.5"/>
+<rect x="1620" y="1010" width="340" height="40" rx="9" fill="#efece5"/>
+<text x="1634" y="1037" font-size="17" font-weight="400" fill="#8b8578" text-anchor="start">PSRAM (N16R8) - nie używać</text>
+<rect x="1553" y="1077" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1566" cy="1090" r="6" fill="#3a2a05"/>
+<text x="1540" y="1097" font-size="19" font-weight="700" fill="#ffffff" text-anchor="end">0</text>
+<line x1="1579" y1="1090" x2="1620" y2="1090" stroke="#c7c2b8" stroke-width="1.5"/>
+<rect x="1620" y="1070" width="340" height="40" rx="9" fill="#efece5"/>
+<text x="1634" y="1097" font-size="17" font-weight="400" fill="#8b8578" text-anchor="start">BOOT - nie używać</text>
+<rect x="1553" y="1137" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1566" cy="1150" r="6" fill="#3a2a05"/>
+<text x="1540" y="1157" font-size="19" font-weight="700" fill="#ffffff" text-anchor="end">45</text>
+<line x1="1579" y1="1150" x2="1620" y2="1150" stroke="#c7c2b8" stroke-width="1.5"/>
+<rect x="1620" y="1130" width="340" height="40" rx="9" fill="#efece5"/>
+<text x="1634" y="1157" font-size="17" font-weight="400" fill="#8b8578" text-anchor="start">strapping - nie używać</text>
+<rect x="1553" y="1197" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1566" cy="1210" r="6" fill="#3a2a05"/>
+<text x="1540" y="1217" font-size="19" font-weight="700" fill="#ffffff" text-anchor="end">48</text>
+<line x1="1579" y1="1210" x2="1620" y2="1210" stroke="#d23b32" stroke-width="3"/>
+<rect x="1620" y="1190" width="340" height="40" rx="9" fill="#d23b32"/>
+<text x="1634" y="1217" font-size="17" font-weight="700" fill="#fff" text-anchor="start">SIM800L DTR (dioda RGB mruga)</text>
+<rect x="1553" y="1257" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1566" cy="1270" r="6" fill="#3a2a05"/>
+<text x="1540" y="1277" font-size="19" font-weight="700" fill="#ffffff" text-anchor="end">47</text>
+<line x1="1579" y1="1270" x2="1620" y2="1270" stroke="#d23b32" stroke-width="3"/>
+<rect x="1620" y="1250" width="340" height="40" rx="9" fill="#d23b32"/>
+<text x="1634" y="1277" font-size="17" font-weight="700" fill="#fff" text-anchor="start">SIM800L RXD (przez dzielnik)</text>
+<rect x="1553" y="1317" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1566" cy="1330" r="6" fill="#3a2a05"/>
+<text x="1540" y="1337" font-size="19" font-weight="700" fill="#ffffff" text-anchor="end">21</text>
+<line x1="1579" y1="1330" x2="1620" y2="1330" stroke="#23935a" stroke-width="3"/>
+<rect x="1620" y="1310" width="340" height="40" rx="9" fill="#23935a"/>
+<text x="1634" y="1337" font-size="17" font-weight="700" fill="#fff" text-anchor="start">Przycisk Dom</text>
+<rect x="1553" y="1377" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1566" cy="1390" r="6" fill="#3a2a05"/>
+<text x="1540" y="1397" font-size="19" font-weight="700" fill="#ffffff" text-anchor="end">20</text>
+<line x1="1579" y1="1390" x2="1620" y2="1390" stroke="#c7c2b8" stroke-width="1.5"/>
+<rect x="1620" y="1370" width="340" height="40" rx="9" fill="#efece5"/>
+<text x="1634" y="1397" font-size="17" font-weight="400" fill="#8b8578" text-anchor="start">USB D+ - nie używać</text>
+<rect x="1553" y="1437" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1566" cy="1450" r="6" fill="#3a2a05"/>
+<text x="1540" y="1457" font-size="19" font-weight="700" fill="#ffffff" text-anchor="end">19</text>
+<line x1="1579" y1="1450" x2="1620" y2="1450" stroke="#c7c2b8" stroke-width="1.5"/>
+<rect x="1620" y="1430" width="340" height="40" rx="9" fill="#efece5"/>
+<text x="1634" y="1457" font-size="17" font-weight="400" fill="#8b8578" text-anchor="start">USB D- - nie używać</text>
+<rect x="1553" y="1497" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1566" cy="1510" r="6" fill="#3a2a05"/>
+<text x="1540" y="1517" font-size="19" font-weight="700" fill="#ffffff" text-anchor="end">GND</text>
+<line x1="1579" y1="1510" x2="1620" y2="1510" stroke="#2b2b2b" stroke-width="3"/>
+<rect x="1620" y="1490" width="340" height="40" rx="9" fill="#2b2b2b"/>
+<text x="1634" y="1517" font-size="17" font-weight="700" fill="#fff" text-anchor="start">masa (wspólna z SIM800L!)</text>
+<rect x="1553" y="1557" width="26" height="26" rx="4" fill="#d9b15a" stroke="#8a6a20"/>
+<circle cx="1566" cy="1570" r="6" fill="#3a2a05"/>
+<text x="1540" y="1577" font-size="19" font-weight="700" fill="#ffffff" text-anchor="end">GND</text>
+<line x1="1579" y1="1570" x2="1620" y2="1570" stroke="#2b2b2b" stroke-width="3"/>
+<rect x="1620" y="1550" width="340" height="40" rx="9" fill="#2b2b2b"/>
+<text x="1634" y="1577" font-size="17" font-weight="700" fill="#fff" text-anchor="start">masa (wspólna z SIM800L!)</text>
+<rect x="40" y="130" width="680" height="374" rx="14" fill="#ffffff" stroke="#2f6fde" stroke-width="3"/>
+<rect x="40" y="130" width="680" height="40" rx="14" fill="#2f6fde"/>
+<rect x="40" y="156" width="680" height="14" fill="#2f6fde"/>
+<text x="56" y="158" font-size="20" font-weight="700" fill="#fff">Ekran 2,8&quot; ST7789 (9 pinów)</text>
+<text x="56" y="196" font-size="17" fill="#222">GND</text>
+<text x="339.2" y="196" font-size="17" fill="#888">→</text>
+<text x="365.2" y="196" font-size="17" font-weight="700" fill="#111">GND</text>
+<text x="56" y="226" font-size="17" fill="#222">VCC</text>
+<text x="339.2" y="226" font-size="17" fill="#888">→</text>
+<text x="365.2" y="226" font-size="17" font-weight="700" fill="#111">3V3</text>
+<text x="56" y="256" font-size="17" fill="#222">SCL / SCK</text>
+<text x="339.2" y="256" font-size="17" fill="#888">→</text>
+<text x="365.2" y="256" font-size="17" font-weight="700" fill="#111">GPIO12</text>
+<text x="56" y="286" font-size="17" fill="#222">SDA / SDI</text>
+<text x="339.2" y="286" font-size="17" fill="#888">→</text>
+<text x="365.2" y="286" font-size="17" font-weight="700" fill="#111">GPIO11</text>
+<text x="56" y="316" font-size="17" fill="#222">RES / RESET</text>
+<text x="339.2" y="316" font-size="17" fill="#888">→</text>
+<text x="365.2" y="316" font-size="17" font-weight="700" fill="#111">RST (pin EN)</text>
+<text x="56" y="346" font-size="17" fill="#222">DC</text>
+<text x="339.2" y="346" font-size="17" fill="#888">→</text>
+<text x="365.2" y="346" font-size="17" font-weight="700" fill="#111">GPIO9</text>
+<text x="56" y="376" font-size="17" fill="#222">CS</text>
+<text x="339.2" y="376" font-size="17" fill="#888">→</text>
+<text x="365.2" y="376" font-size="17" font-weight="700" fill="#111">GPIO10</text>
+<text x="56" y="406" font-size="17" fill="#222">BLK / LED</text>
+<text x="339.2" y="406" font-size="17" fill="#888">→</text>
+<text x="365.2" y="406" font-size="17" font-weight="700" fill="#111">GPIO13</text>
+<text x="56" y="436" font-size="17" fill="#222">SDO / MISO</text>
+<text x="339.2" y="436" font-size="17" fill="#888">→</text>
+<text x="365.2" y="436" font-size="17" font-weight="700" fill="#111">nie podłączaj</text>
+<text x="56" y="464" font-size="15" fill="#555">SCL/SDA to tu SPI, nie I2C.</text>
+<text x="56" y="486" font-size="15" fill="#555">W obudowie: goldpiny kątowe w lewo.</text>
+<rect x="40" y="526" width="680" height="336" rx="14" fill="#ffffff" stroke="#23935a" stroke-width="3"/>
+<rect x="40" y="526" width="680" height="40" rx="14" fill="#23935a"/>
+<rect x="40" y="552" width="680" height="14" fill="#23935a"/>
+<text x="56" y="554" font-size="20" font-weight="700" fill="#fff">Przyciski 12 x 12 (7 szt.)</text>
+<text x="56" y="592" font-size="17" fill="#222">Górny (prawy)</text>
+<text x="339.2" y="592" font-size="17" fill="#888">→</text>
+<text x="365.2" y="592" font-size="17" font-weight="700" fill="#111">GPIO15</text>
+<text x="56" y="622" font-size="17" fill="#222">Środkowy (prawy)</text>
+<text x="339.2" y="622" font-size="17" fill="#888">→</text>
+<text x="365.2" y="622" font-size="17" font-weight="700" fill="#111">GPIO16</text>
+<text x="56" y="652" font-size="17" fill="#222">Dolny (prawy)</text>
+<text x="339.2" y="652" font-size="17" fill="#888">→</text>
+<text x="365.2" y="652" font-size="17" font-weight="700" fill="#111">GPIO17</text>
+<text x="56" y="682" font-size="17" fill="#222">Muzyka</text>
+<text x="339.2" y="682" font-size="17" fill="#888">→</text>
+<text x="365.2" y="682" font-size="17" font-weight="700" fill="#111">GPIO18</text>
+<text x="56" y="712" font-size="17" fill="#222">Dom</text>
+<text x="339.2" y="712" font-size="17" fill="#888">→</text>
+<text x="365.2" y="712" font-size="17" font-weight="700" fill="#111">GPIO21</text>
+<text x="56" y="742" font-size="17" fill="#222">Dzwoń (zielony)</text>
+<text x="339.2" y="742" font-size="17" fill="#888">→</text>
+<text x="365.2" y="742" font-size="17" font-weight="700" fill="#111">GPIO39</text>
+<text x="56" y="772" font-size="17" fill="#222">Zasilanie (6 x 6, góra)</text>
+<text x="339.2" y="772" font-size="17" fill="#888">→</text>
+<text x="365.2" y="772" font-size="17" font-weight="700" fill="#111">GPIO2</text>
+<text x="56" y="800" font-size="15" fill="#555">Druga nóżka każdego przycisku -&gt; GND.</text>
+<text x="56" y="822" font-size="15" fill="#555">Bierz nóżki PO PRZEKĄTNEJ (zawsze dobre).</text>
+<text x="56" y="844" font-size="15" fill="#555">Rezystorów nie trzeba (podciąganie w ESP32).</text>
+<rect x="40" y="884" width="680" height="202" rx="14" fill="#ffffff" stroke="#b58200" stroke-width="3"/>
+<rect x="40" y="884" width="680" height="40" rx="14" fill="#b58200"/>
+<rect x="40" y="910" width="680" height="14" fill="#b58200"/>
+<text x="56" y="912" font-size="20" font-weight="700" fill="#fff">Zegar DS3231 mini (opcja)</text>
+<text x="56" y="950" font-size="17" fill="#222">VCC (+)</text>
+<text x="339.2" y="950" font-size="17" fill="#888">→</text>
+<text x="365.2" y="950" font-size="17" font-weight="700" fill="#111">3V3</text>
+<text x="56" y="980" font-size="17" fill="#222">GND (-)</text>
+<text x="339.2" y="980" font-size="17" fill="#888">→</text>
+<text x="365.2" y="980" font-size="17" font-weight="700" fill="#111">GND</text>
+<text x="56" y="1010" font-size="17" fill="#222">SDA (D)</text>
+<text x="339.2" y="1010" font-size="17" fill="#888">→</text>
+<text x="365.2" y="1010" font-size="17" font-weight="700" fill="#111">GPIO4</text>
+<text x="56" y="1040" font-size="17" fill="#222">SCL (C)</text>
+<text x="339.2" y="1040" font-size="17" fill="#888">→</text>
+<text x="365.2" y="1040" font-size="17" font-weight="700" fill="#111">GPIO5</text>
+<text x="56" y="1068" font-size="15" fill="#555">Bateria CR2032 (nie LIR2032).</text>
+<rect x="40" y="1108" width="680" height="202" rx="14" fill="#ffffff" stroke="#9a9a9a" stroke-width="3"/>
+<rect x="40" y="1108" width="680" height="40" rx="14" fill="#9a9a9a"/>
+<rect x="40" y="1134" width="680" height="14" fill="#9a9a9a"/>
+<text x="56" y="1136" font-size="20" font-weight="700" fill="#fff">Później: radio i muzyka</text>
+<text x="56" y="1174" font-size="17" fill="#222">BCLK</text>
+<text x="339.2" y="1174" font-size="17" fill="#888">→</text>
+<text x="365.2" y="1174" font-size="17" font-weight="700" fill="#111">GPIO6</text>
+<text x="56" y="1204" font-size="17" fill="#222">LRC / LRCK</text>
+<text x="339.2" y="1204" font-size="17" fill="#888">→</text>
+<text x="365.2" y="1204" font-size="17" font-weight="700" fill="#111">GPIO7</text>
+<text x="56" y="1234" font-size="17" fill="#222">DIN</text>
+<text x="339.2" y="1234" font-size="17" fill="#888">→</text>
+<text x="365.2" y="1234" font-size="17" font-weight="700" fill="#111">GPIO8</text>
+<text x="56" y="1264" font-size="17" fill="#222">SD (wzmacniacz)</text>
+<text x="339.2" y="1264" font-size="17" fill="#888">→</text>
+<text x="365.2" y="1264" font-size="17" font-weight="700" fill="#111">GPIO14</text>
+<text x="56" y="1292" font-size="15" fill="#555">Teraz nie podłączaj - piny zostają wolne.</text>
+<rect x="1980" y="130" width="680" height="396" rx="14" fill="#ffffff" stroke="#d23b32" stroke-width="3"/>
+<rect x="1980" y="130" width="680" height="40" rx="14" fill="#d23b32"/>
+<rect x="1980" y="156" width="680" height="14" fill="#d23b32"/>
+<text x="1996" y="158" font-size="20" font-weight="700" fill="#fff">Modem SIM800L</text>
+<text x="1996" y="196" font-size="17" fill="#222">VCC</text>
+<text x="2279.2" y="196" font-size="17" fill="#888">→</text>
+<text x="2305.2" y="196" font-size="17" font-weight="700" fill="#111">OUT+ z TP4056 (ogniwo)</text>
+<text x="1996" y="226" font-size="17" fill="#222">GND</text>
+<text x="2279.2" y="226" font-size="17" fill="#888">→</text>
+<text x="2305.2" y="226" font-size="17" font-weight="700" fill="#111">GND (wspólna!)</text>
+<text x="1996" y="256" font-size="17" fill="#222">RXD</text>
+<text x="2279.2" y="256" font-size="17" fill="#888">→</text>
+<text x="2305.2" y="256" font-size="17" font-weight="700" fill="#111">GPIO47 przez dzielnik</text>
+<text x="1996" y="286" font-size="17" fill="#222">TXD</text>
+<text x="2279.2" y="286" font-size="17" fill="#888">→</text>
+<text x="2305.2" y="286" font-size="17" font-weight="700" fill="#111">GPIO38</text>
+<text x="1996" y="316" font-size="17" fill="#222">DTR</text>
+<text x="2279.2" y="316" font-size="17" fill="#888">→</text>
+<text x="2305.2" y="316" font-size="17" font-weight="700" fill="#111">GPIO48</text>
+<text x="1996" y="346" font-size="17" fill="#222">RST</text>
+<text x="2279.2" y="346" font-size="17" fill="#888">→</text>
+<text x="2305.2" y="346" font-size="17" font-weight="700" fill="#111">GPIO42</text>
+<text x="1996" y="376" font-size="17" fill="#222">RING</text>
+<text x="2279.2" y="376" font-size="17" fill="#888">→</text>
+<text x="2305.2" y="376" font-size="17" font-weight="700" fill="#111">GPIO3</text>
+<text x="1996" y="406" font-size="17" fill="#222">SPK+ / SPK-</text>
+<text x="2279.2" y="406" font-size="17" fill="#888">→</text>
+<text x="2305.2" y="406" font-size="17" font-weight="700" fill="#111">głośnik 8 Ω</text>
+<text x="1996" y="436" font-size="17" fill="#222">MIC+ / MIC-</text>
+<text x="2279.2" y="436" font-size="17" fill="#888">→</text>
+<text x="2305.2" y="436" font-size="17" font-weight="700" fill="#111">mikrofon (+ do MIC+)</text>
+<text x="1996" y="464" font-size="15" fill="#555">2 x 1000 µF między VCC a GND, tuż przy module.</text>
+<text x="1996" y="486" font-size="15" fill="#555">VCC i GND krótkim, grubym przewodem z ogniwa.</text>
+<text x="1996" y="508" font-size="15" fill="#555">Antena (sprężynka) przylutowana do ANT.</text>
+<text x="2000" y="564" font-size="16" font-weight="700" fill="#d23b32">Dzielnik do RXD (SIM800L ma 2,8 V):</text>
+<text x="2000" y="604" font-size="16" fill="#111" font-weight="700">GPIO47</text>
+<line x1="2070" y1="598" x2="2100" y2="598" stroke="#333" stroke-width="2"/>
+<rect x="2100" y="588" width="56" height="20" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="2128" y="604" font-size="13" text-anchor="middle">10 kΩ</text>
+<line x1="2156" y1="598" x2="2220" y2="598" stroke="#333" stroke-width="2"/>
+<circle cx="2200" cy="598" r="4" fill="#333"/>
+<line x1="2220" y1="598" x2="2260" y2="598" stroke="#333" stroke-width="2"/>
+<text x="2266" y="604" font-size="16" font-weight="700" fill="#d23b32">RXD</text>
+<line x1="2200" y1="598" x2="2200" y2="616" stroke="#333" stroke-width="2"/>
+<rect x="2190" y="616" width="20" height="44" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="2218" y="643" font-size="13">20 kΩ</text>
+<line x1="2200" y1="660" x2="2200" y2="674" stroke="#333" stroke-width="2"/>
+<text x="2200" y="692" font-size="15" text-anchor="middle">GND</text>
+<rect x="1980" y="698" width="680" height="232" rx="14" fill="#ffffff" stroke="#7d4fd0" stroke-width="3"/>
+<rect x="1980" y="698" width="680" height="40" rx="14" fill="#7d4fd0"/>
+<rect x="1980" y="724" width="680" height="14" fill="#7d4fd0"/>
+<text x="1996" y="726" font-size="20" font-weight="700" fill="#fff">Enkoder KY-040 (rolka)</text>
+<text x="1996" y="764" font-size="17" fill="#222">CLK</text>
+<text x="2279.2" y="764" font-size="17" fill="#888">→</text>
+<text x="2305.2" y="764" font-size="17" font-weight="700" fill="#111">GPIO40</text>
+<text x="1996" y="794" font-size="17" fill="#222">DT</text>
+<text x="2279.2" y="794" font-size="17" fill="#888">→</text>
+<text x="2305.2" y="794" font-size="17" font-weight="700" fill="#111">GPIO41</text>
+<text x="1996" y="824" font-size="17" fill="#222">SW</text>
+<text x="2279.2" y="824" font-size="17" fill="#888">→</text>
+<text x="2305.2" y="824" font-size="17" font-weight="700" fill="#111">nie podłączaj</text>
+<text x="1996" y="854" font-size="17" fill="#222">+</text>
+<text x="2279.2" y="854" font-size="17" fill="#888">→</text>
+<text x="2305.2" y="854" font-size="17" font-weight="700" fill="#111">3V3 (NIE 5 V)</text>
+<text x="1996" y="884" font-size="17" fill="#222">GND</text>
+<text x="2279.2" y="884" font-size="17" fill="#888">→</text>
+<text x="2305.2" y="884" font-size="17" font-weight="700" fill="#111">GND</text>
+<text x="1996" y="912" font-size="15" fill="#555">Kręci w złą stronę? Zamień CLK z DT.</text>
+<rect x="1980" y="952" width="680" height="246" rx="14" fill="#ffffff" stroke="#e0592f" stroke-width="3"/>
+<rect x="1980" y="952" width="680" height="40" rx="14" fill="#e0592f"/>
+<rect x="1980" y="978" width="680" height="14" fill="#e0592f"/>
+<text x="1996" y="980" font-size="20" font-weight="700" fill="#fff">Zasilanie</text>
+<text x="1996" y="1018" font-size="17" fill="#222">Ogniwo 18650 +/-</text>
+<text x="2279.2" y="1018" font-size="17" fill="#888">→</text>
+<text x="2305.2" y="1018" font-size="17" font-weight="700" fill="#111">TP4056 B+ / B-</text>
+<text x="1996" y="1048" font-size="17" fill="#222">TP4056 OUT+</text>
+<text x="2279.2" y="1048" font-size="17" fill="#888">→</text>
+<text x="2305.2" y="1048" font-size="17" font-weight="700" fill="#111">SIM800L VCC</text>
+<text x="1996" y="1078" font-size="17" fill="#222">TP4056 OUT-</text>
+<text x="2279.2" y="1078" font-size="17" fill="#888">→</text>
+<text x="2305.2" y="1078" font-size="17" font-weight="700" fill="#111">GND (wspólna)</text>
+<text x="1996" y="1108" font-size="17" fill="#222">ESP32</text>
+<text x="2279.2" y="1108" font-size="17" fill="#888">→</text>
+<text x="2305.2" y="1108" font-size="17" font-weight="700" fill="#111">USB-C COM (na razie)</text>
+<text x="1996" y="1136" font-size="15" fill="#555">ESP32 nie ruszy z ogniwa przez pin 5V.</text>
+<text x="1996" y="1158" font-size="15" fill="#555">Bez kabla później: LDO 3,3 V (HT7333)</text>
+<text x="1996" y="1180" font-size="15" fill="#555">na pin 3V3 - nie razem z USB.</text>
+<text x="40" y="1766" font-size="15" fill="#777">Szary = pin zajęty przez płytkę albo zostawiony na później. Wszystkie GND łączą się razem: ESP32, SIM800L, TP4056 OUT-, przyciski, moduły.</text>
+</svg>
