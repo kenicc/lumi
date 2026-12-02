@@ -1,111 +1,181 @@
 // LUMI Pocket - obudowa v3 na podstawie projektu lumi_p_v2.2 (Creality Print, 23.11.2026)
-// Zewnętrzne wymiary, okno ekranu, otwory przycisków i wycięcia w ścianach są przeniesione z v2.2
-// (odczytane z przekrojów modelu, dokładność ok. 0,1 mm; wycięcia w ścianach ok. 0,3 mm).
-// Nowe w v3: nasadki do kwadratowych/prostokątnych otworów, półki i dociski płytek z przyciskami,
-// wkręty od tyłu, wariant "prototyp" z głębszym tyłem na płytki deweloperskie i ogniwo 18650.
+// Styl (narożniki, faza frontu, ściany, otwory przycisków, tył z kołnierzem) z v2.2; wymiary liczone
+// od części. Wersja z 02.12: zapas z lewej strony na listwę ekranu i przewody oraz pełna lista
+// komponentów prototypu z kontrolą kolizji - otwory w ścianach wynikają z położenia części.
 //
-// Układ "patrząc od frontu": x w prawo, y w górę, środek frontu w (0,0). Front na z = 0.
-// Eksport: openscad -D 'czesc="przod"' -o przod.stl lumi_v3.scad   (przod | tyl | przyciski | zlozenie)
+// Układ "patrząc od frontu": x w prawo, y w górę, środek frontu w (0,0). Głębokość z liczona OD FRONTU
+// (front z = 0, dno tyłu z = przod_h + tyl_h). Te same liczby rysuje tools/uklad.py (rysunek wnętrza).
+// Eksport: openscad -D 'czesc="przod"' -o przod.stl lumi_v3.scad
+//          (przod | tyl | przyciski | zlozenie | wnetrze)
 
 czesc = "zlozenie";
-wariant = "prototyp";            // "docelowy": tył 7,5 mm jak w v2.2 | "prototyp": głębszy tył na moduły
+wariant = "prototyp";            // "prototyp": moduły z Allegro, głęboki tył | "docelowy": własna płytka, tył 7,5 mm
 $fn = 56;
+prototyp = wariant == "prototyp";
 
-// ---------- moduł ekranu ----------
-// Aukcja Allegro "Wyświetlacz LCD TFT 2,8 240x320 SPI 9 pin ST7789" (oferta 18880632600):
-// płytka 81 x 55 mm, wysokość modułu 7 mm. Położenia obrazu na płytce aukcja nie podaje -
-// do czasu pomiaru zakładam obraz na środku płytki (ZMIERZ: aktywny_off).
+// ---------- moduł ekranu (Allegro, oferta 18880632600) ----------
 ekran_pcb = [81.0, 55.0];        // płytka modułu, poziomo, piny po lewej
 ekran_pcb_t = 1.6;
-ekran_lcd_t = 4.2;               // od wierzchu płytki do wierzchu szkła (typowe dla 2,8")
-ekran_modul_h = 7.0;             // cały moduł z elementami z tyłu (z aukcji) - zapas głębokości
-aktywny = [57.6, 43.2];          // świecący obraz 2,8" 320x240 (zgodnie u wszystkich producentów)
+ekran_lcd_t = 4.2;               // od wierzchu płytki do wierzchu szkła
+ekran_modul_h = 7.0;             // cały moduł (z aukcji)
+aktywny = [57.6, 43.2];          // świecący obraz 2,8" 320x240
 aktywny_off = [8.0, 7.0];        // zmierzone: lewy-dolny róg obrazu od lewego-dolnego rogu płytki (C, D)
 rama = [70.0, 50.0];             // zmierzone: szkło z obramowaniem - wchodzi W otwór frontu
-rama_luz = 0.3;                  // luz ramki w otworze z każdej strony
-szklo_wglebienie = 0.5;          // wierzch szkła tyle pod powierzchnią frontu (chroni przed porysowaniem)
-// Otwory montażowe: puste = mocowanie bez otworów (narożne kątowniki we froncie + dociski z tyłu).
-// Po zmierzeniu można wpisać np. [[3, 3], [78, 3], [3, 52], [78, 52]] - wtedy słupki pod wkręty.
-ekran_otwory = [];
-ekran_otwor_d = 2.2;             // wkręt M2,5 samogwintujący (gdy otwory podane)
-pcb_luz = 0.5;                   // luz płytki do ścian i do kołnierzy przycisków
+rama_luz = 0.3;
+szklo_wglebienie = 0.5;
+ekran_otwory = [];               // puste = mocowanie bez otworów (kątowniki + dociski)
+ekran_otwor_d = 2.2;
+pcb_luz = 0.5;
+// Listwa 9 pinów przy lewej krawędzi płytki. Prototyp: goldpiny KĄTOWE skierowane w lewo, wtyki
+// żeńskie Dupont leżą płasko w pasie przy lewej ścianie (prosto w tył weszłyby w przewody ESP32).
+listwa_x = 1.3;                  // oś pinów od lewej krawędzi płytki
+listwa_n = 9;
+dupont_dl = 14 + 2.5;            // wtyk 14 mm + plastik listwy
+// Zapas z lewej: prototyp mieści listwę kątową z wtykami Dupont; docelowa płytka ma złącze taśmowe.
+lewy_zapas = prototyp ? 18 : 0;
 
 // ---------- styl i przyciski z projektu v2.2 ----------
 H = 80; R = 8;
-przod_h = 15;                    // wysokość frontu ze ścianami
-plyta = 2.0;                     // grubość płyty frontu
-sciana = 1.8;
+przod_h = 15;
+plyta = 2.0;
+sciana = 1.8;                    // ściany frontu
+sciana_tylu = 2.7;
 kol_w = 19.0; kol_h = 16.13;     // otwory prawej kolumny
 dol_w = 30.33; dol_h = 14.0;     // otwory dolnego rzędu
-przerwa = 3.0;                   // między otworami
-kolnierz_wysieg = 1.0;           // kołnierz nasadki pod frontem (między otworami jest tylko 3 mm)
+przerwa = 3.0;
+kolnierz_wysieg = 1.0;
 
-// ---------- układ liczony od części (patrząc od frontu, środek w 0,0) ----------
-// Szerokość: płytka ekranu + kolumna przycisków OBOK płytki (nasadka nie może naciskać na płytkę).
-W = ceil(2 * sciana + pcb_luz + ekran_pcb[0] + pcb_luz + kolnierz_wysieg + kol_w + kolnierz_wysieg + pcb_luz);
-pcb_x0 = -W / 2 + sciana + pcb_luz;                 // lewa krawędź płytki ekranu
-pcb_y1 = H / 2 - sciana - pcb_luz;                  // górna krawędź płytki ekranu
+// ---------- układ liczony od części ----------
+W = ceil(2 * sciana + lewy_zapas + pcb_luz + ekran_pcb[0] + pcb_luz + kolnierz_wysieg + kol_w + kolnierz_wysieg + pcb_luz);
+pcb_x0 = -W / 2 + sciana + lewy_zapas + pcb_luz;   // lewa krawędź płytki ekranu
+pcb_y1 = H / 2 - sciana - pcb_luz;
 pcb_y0 = pcb_y1 - ekran_pcb[1];
-// Otwór na całą ramkę ekranu (szkło z obramowaniem), wyśrodkowany na obrazie. Gdyby ramka nie była
-// wyśrodkowana względem obrazu, popraw rama_off (przesunięcie środka ramki względem środka obrazu).
 rama_off = [0, 0];
 okno = [rama[0] + 2 * rama_luz, rama[1] + 2 * rama_luz];
 okno_c = [pcb_x0 + aktywny_off[0] + aktywny[0] / 2 + rama_off[0], pcb_y0 + aktywny_off[1] + aktywny[1] / 2 + rama_off[1]];
 pcb_z = szklo_wglebienie + ekran_lcd_t;              // przednia powierzchnia płytki ekranu od frontu
+ekran_tyl = szklo_wglebienie + ekran_modul_h;        // tył modułu ekranu
 kol_x = pcb_x0 + ekran_pcb[0] + pcb_luz + kolnierz_wysieg + kol_w / 2;
 kol_y0 = H / 2 - sciana - pcb_luz - kolnierz_wysieg - kol_h / 2;
-kol_y = [for (i = [0 : 2]) kol_y0 - i * (kol_h + przerwa)];   // górny, środkowy, dolny
+kol_y = [for (i = [0 : 2]) kol_y0 - i * (kol_h + przerwa)];
 dol_y = -H / 2 + sciana + pcb_luz + kolnierz_wysieg + dol_h / 2;
-dol_x = [for (i = [-1 : 1]) i * (dol_w + przerwa)];           // Muzyka, Dom, Dzwoń
-// mikrofon i dioda: w wolnym pasie między kolumną a dolnym rzędem
+dol_x = [for (i = [-1 : 1]) i * (dol_w + przerwa)];           // Muzyka, Dom, Dzwoń (wyśrodkowane na obudowie)
 pas_y = (kol_y[2] - kol_h / 2 - kolnierz_wysieg + dol_y + dol_h / 2 + kolnierz_wysieg) / 2;
-mikrofon = [kol_x + 4, pas_y, 1.6];   // [x, y, średnica]
+mikrofon = [kol_x + 4, pas_y, 1.6];
 dioda = [kol_x - 3, pas_y, 1.0];
-sruby = [for (sx = [-1, 1], sy = [-1, 1]) [sx * (W / 2 - 3.9), sy * (H / 2 - 3.9)]];  // 3,9 mm od krawędzi jak w v2.2
-// wycięcia w ścianach: [ściana, środek wzdłuż ściany, szerokość]; wysokość i położenie w głąb wspólne
-wyciecia = [
-  ["gora", -36.5, 6.6],          // ok. 6 mm - przycisk zasilania?
-  ["gora", 18.0, 16.2],          // podłużne - rolka głośności? (w v2.2 przy x 35; tu nad ekranem, bo przy
-                                 //  x 35 za otworem stoi teraz płytka prawej kolumny)
-  ["lewa", -13.0, 5.7],
-  ["lewa", -27.0, 6.9],
-];
-wyc_z = 10.4; wyc_h = 5.8;       // od frontu w głąb: środek i wysokość (zaokrąglone końce)
-r_otwor = 2.7; r_okno = 0.6;      // zaokrąglenia narożników otworów i okna (z v2.2)
-faza_frontu = 1.3;               // zaokrąglona przednia krawędź obudowy
-kratka_x = [16.7, 21.7, 26.7, 31.7, 36.7, 41.7]; kratka_w = 2.4;   // szczeliny w dolnej ścianie
+sruby = [for (sx = [-1, 1], sy = [-1, 1]) [sx * (W / 2 - 3.9), sy * (H / 2 - 3.9)]];
+r_otwor = 2.7; r_okno = 0.6;
+faza_frontu = 1.3;
+kratka_x = [16.7, 21.7, 26.7, 31.7, 36.7, 41.7]; kratka_w = 2.4; kratka_z = 10.4; kratka_h = 5.8;
 tyl_v22 = 7.5;
-kolnierz_tylu = 1.39;            // wysokość/grubość kołnierza tyłu wchodzącego we front
+kolnierz_tylu = 1.39;
 
-// ---------- nowe w v3 ----------
-tyl_h = wariant == "docelowy" ? tyl_v22 : 22.0;   // prototyp: ESP32 na goldpinach + koszyczek 18650
+tyl_h = prototyp ? 22.0 : tyl_v22;
 tyl_dno = 2.0;
-luz = 0.3;                       // luz nasadki w otworze z każdej strony
-wystaje = 1.6;                   // nasadka ponad front
-kolnierz = 1.4;                  // grubość kołnierza nasadki (pod płytą frontu)
+GL = przod_h + tyl_h;            // cała grubość
+z_dno = GL - tyl_dno;            // wewnętrzna powierzchnia dna tyłu (od frontu)
+luz = 0.3;
+wystaje = 1.6;
+kolnierz = 1.4;
 sw_h = 7.3;                      // przycisk 12x12 THT: od płytki do wierzchu popychacza
 pcb_t = 1.6;
-plytka_z = plyta + kolnierz + sw_h;   // przednia powierzchnia płytek z przyciskami (od frontu)
+nozki = 2.5;                     // lutowie i nóżki przycisków za płytką uniwersalną
+plytka_z = plyta + kolnierz + sw_h;   // przednia powierzchnia pasków z przyciskami
+pasek_tyl = plytka_z + pcb_t + nozki;
+// paski z przyciskami (płytka uniwersalna)
+kol_pasek = [kol_x - 11.5, kol_y[2] - kol_h / 2 - 2, 23, kol_y[0] - kol_y[2] + kol_h + 3];      // [x0, y0, dx, dy]
+dol_zapas = prototyp ? 6 : 1;    // prototyp: miejsce na wkręty M2 na końcach paska
+dol_pasek = [-(dol_x[2] + dol_w / 2 + kolnierz_wysieg + dol_zapas), dol_y - dol_h / 2 - 1.5, 2 * (dol_x[2] + dol_w / 2 + kolnierz_wysieg + dol_zapas), dol_h + 6];
+// dolny pasek przykręcony do frontu dwoma wkrętami M2 za skrajnymi przyciskami (z tyłu stoi tam
+// koszyczek 18650, więc dociski od dna nie mają miejsca); prawa kolumna: półka + 2 dociski
+// (docelowy: bez koszyczka, więc jak wcześniej - dociski od dna między przyciskami)
+dol_slupki = prototyp ? [for (s = [-1, 1]) [s * (dol_x[2] + dol_w / 2 + kolnierz_wysieg + 3), dol_y]] : [];
+dol_dociski = prototyp ? [] : [[(dol_x[0] + dol_x[1]) / 2, dol_y], [(dol_x[1] + dol_x[2]) / 2, dol_y]];
+kol_dociski = [[kol_x + 6, (kol_y[0] + kol_y[1]) / 2], [kol_x - 3, kol_y[2] - kol_h / 2 + 1]];
+
+// ---------- komponenty prototypu (ZMIERZ i popraw, jeśli Twoje są inne) ----------
+// [nazwa, x0, y0, z0, dx, dy, dz, kolor]; z od frontu. Wymiary typowych modułów z Allegro/AliExpress.
+xl = -W / 2 + sciana_tylu;       // wewnętrzna lewa ściana tyłu
+xr = W / 2 - sciana_tylu;
+yt = H / 2 - sciana_tylu;
+yb = -H / 2 + sciana_tylu;
+esp = [69.0, 25.5];              // YD-ESP32-S3 N16R8 (klon DevKitC-1), USB-C x2 na krótkim boku
+esp_y = -15.3;                   // dolna krawędź płytki
+esp_z = 29.0;                    // przednia powierzchnia płytki: elementy do dna, piny z Dupontami w stronę frontu
+esp_usb_dy = [-6.3, 6.3];        // środki gniazd USB-C od osi płytki (COM i USB)
+tp = [27.5, 17.0];               // TP4056 z USB-C
+tp_y = 12.0; tp_z = 17.0;
+bat = [77.0, 21.0, 20.0];        // koszyczek 18650 (ogniwo 65 x 18,5)
+bat_x = sruby[0][0] + 3.2 + 0.5; // tuż obok słupka wkrętu
+sim = [23.0, 25.0];              // SIM800L (płytka; gniazdo SIM i piny od spodu)
+sim_x = 13.5;
+gl_d = 28; gl_h = 5.0;           // głośnik 8 Ω 0,5 W
+gl_c = [36.0, -2.0];
+enk = [19.0, 32.0];              // KY-040: płytka 32 x 19 (stoi przy prawej ścianie, oś przez ścianę)
+enk_c = [-6.0, 25.0];            // środek osi: [y, z]
+enk_wys = 9.0;                   // od ściany do tylnej strony płytki enkodera (korpus 6,5 + płytka + zapas)
+rtc = [22.0, 15.0, 12.0];        // DS3231 mini z baterią
+zas_x = -45.0;                   // przycisk zasilania 6x6 na kawałku płytki pod górną ścianą
+zas_z = 26.0;
+
+komponenty = [
+  ["Listwa ekranu (Dupont)", pcb_x0 + listwa_x - dupont_dl, (pcb_y0 + pcb_y1) / 2 - listwa_n * 2.54 / 2, pcb_z + ekran_pcb_t, dupont_dl - listwa_x, listwa_n * 2.54, 2.6, "#444444"],
+  ["ESP32-S3", xl + 0.3, esp_y, esp_z - dupont_dl, esp[0], esp[1], dupont_dl + 1.6 + 3.2, "#1f5fbf"],
+  ["TP4056", xl + 0.3, tp_y, tp_z, tp[0], tp[1], 5.0, "#2e8b57"],
+  ["Koszyczek 18650", bat_x, yb + 0.3, z_dno - bat[2], bat[0], bat[1], bat[2], "#d9a400"],
+  ["SIM800L", sim_x, yt - 0.3 - sim[1], esp_z - dupont_dl + 1, sim[0], sim[1], z_dno - (esp_z - dupont_dl + 1) - 0.4, "#b03030"],
+  ["Antena SIM800L", sim_x + sim[0], 27.0, z_dno - 6.4, 17.0, 6.0, 6.0, "#b06060"],
+  ["Kondensatory 2x1000uF", sim_x - 18.5, 15.0, z_dno - 20.5, 16.0, 21.0, 10.0, "#5a3d8a"],
+  ["DS3231", sim_x - 18.5 - 3 - rtc[0], yt - 0.3 - rtc[1], z_dno - 20.5, rtc[0], rtc[1], rtc[2], "#7a7a7a"],
+  ["Przycisk zasilania", zas_x - 6, yt - 5.5, zas_z - 6, 12, 5.5, 12, "#999999"],
+  ["Glosnik", gl_c[0] - gl_d / 2, gl_c[1] - gl_d / 2, z_dno - gl_h, gl_d, gl_d, gl_h, "#303030", "o"],  // "o" = okrągły
+  ["Enkoder KY-040", xr - enk_wys, enk_c[0] - enk[1] / 2, enk_c[1] - enk[0] / 2, enk_wys, enk[1], enk[0], "#5a6a7a"],
+];
+// stałe elementy obudowy i przedniej strony (też nie mogą kolidować z komponentami)
+struktury = concat(
+  [["Modul ekranu", pcb_x0, pcb_y0, szklo_wglebienie, ekran_pcb[0], ekran_pcb[1], ekran_modul_h, "#111111"],
+   ["Pasek kolumny", kol_pasek[0], kol_pasek[1], plytka_z, kol_pasek[2], kol_pasek[3], pcb_t + nozki, "#3c7a3c"],
+   ["Pasek dolny", dol_pasek[0], dol_pasek[1], plytka_z, dol_pasek[2], dol_pasek[3], pcb_t + nozki, "#3c7a3c"],
+   ["Mikrofon", mikrofon[0] - 4.9, mikrofon[1] - 4.9, plyta, 9.8, 9.8, 6.8, "#222222"]],
+  [for (s = sruby) ["Slupek wkretu", s[0] - 3.2, s[1] - 3.2, 0, 6.4, 6.4, GL, "#cccccc"]],
+  [for (p = kol_dociski) ["Docisk kolumny", p[0] - 2.5, p[1] - 2.5, plytka_z + pcb_t, 5, 5, GL - plytka_z - pcb_t, "#cccccc"]],
+  [for (p = dol_slupki) ["Slupek paska", p[0] - 2.75, p[1] - 2.75, plyta, 5.5, 5.5, plytka_z - plyta, "#cccccc"]]
+);
+wszystko = concat(komponenty, struktury);
+
+// otwory w ścianach z położenia części: [ściana, wzdłuż ściany, z od frontu, długość, wysokość]
+esp_usb_z = esp_z + 1.6 + 1.6;
+otwory = prototyp ? concat(
+  [for (d = esp_usb_dy) ["lewa", esp_y + esp[1] / 2 + d, esp_usb_z, 11.0, 5.0]],   // USB-C ESP32 (COM i USB)
+  [["lewa", tp_y + tp[1] / 2, tp_z + 1.2 + 1.6, 11.0, 5.0],                     // ładowanie TP4056
+   ["gora", zas_x, zas_z, 5.0, 5.0]]                                             // przycisk zasilania
+) : [];
+enk_otwor = 7.4;                 // gwint M7 enkodera
 
 module zaokr2d(size, r) { offset(r) offset(-r) square(size, center = true); }
 module skorupa(h, w, hh, r) { linear_extrude(h) zaokr2d([w, hh], r); }
-module skorupa_frontu(h) {        // przednia krawędź ścięta łagodnie jak w v2.2
+module skorupa_frontu(h) {
   hull() {
     linear_extrude(0.01) zaokr2d([W - 2 * faza_frontu, H - 2 * faza_frontu], R - faza_frontu);
     translate([0, 0, faza_frontu]) linear_extrude(h - faza_frontu) zaokr2d([W, H], R);
   }
 }
 
-module szczelina(dlugosc, wys) {  // otwór o zaokrąglonych końcach, oś Y = wzdłuż ściany
-  hull() for (s = [-1, 1]) translate([0, s * (dlugosc - wys) / 2, 0]) rotate([0, 90, 0]) cylinder(h = 10, d = wys, center = true);
+module szczelina(dlugosc, wys) {  // otwór o zaokrąglonych końcach, oś Y = wzdłuż ściany, przez ścianę wzdłuż X
+  hull() for (s = [-1, 1]) translate([0, s * max(dlugosc - wys, 0) / 2, 0]) rotate([0, 90, 0]) cylinder(h = 10, d = wys, center = true);
 }
 
-module wyciecie(w) {
-  sc = w[0]; c = w[1]; d = max(w[2], wyc_h);
-  if (sc == "gora") translate([c, H / 2 - sciana / 2, wyc_z]) rotate([0, 0, 90]) szczelina(d, wyc_h);
-  if (sc == "dol") translate([c, -H / 2 + sciana / 2, wyc_z]) rotate([0, 0, 90]) szczelina(d, wyc_h);
-  if (sc == "lewa") translate([-W / 2 + sciana / 2, c, wyc_z]) szczelina(d, wyc_h);
-  if (sc == "prawa") translate([W / 2 - sciana / 2, c, wyc_z]) szczelina(d, wyc_h);
+// wszystkie otwory w ścianach w układzie "od frontu" - wycinane z frontu i z tyłu
+module otwory_scian() {
+  for (o = otwory) {
+    sc = o[0]; c = o[1]; z = o[2]; d = o[3]; h = o[4];
+    if (sc == "lewa") translate([-W / 2, c, z]) szczelina(d, h);
+    if (sc == "prawa") translate([W / 2, c, z]) szczelina(d, h);
+    if (sc == "gora") translate([c, H / 2, z]) rotate([0, 0, 90]) szczelina(d, h);
+    if (sc == "dol") translate([c, -H / 2, z]) rotate([0, 0, 90]) szczelina(d, h);
+  }
+  if (prototyp) translate([W / 2, enk_c[0], enk_c[1]]) rotate([0, 90, 0]) cylinder(h = 12, d = enk_otwor, center = true);
+  for (x = kratka_x) translate([x, -H / 2 + sciana / 2, kratka_z]) rotate([0, 0, 90]) szczelina(kratka_h, kratka_w);
 }
 
 // ---------- front (układ od frontu; do druku odbity, frontem w dół) ----------
@@ -116,28 +186,29 @@ module przod_uklad() {
         skorupa_frontu(przod_h);
         translate([0, 0, plyta]) skorupa(przod_h, W - 2 * sciana, H - 2 * sciana, R - sciana);
       }
-      // narożne słupki na wkręty od tyłu: krótkie, przy krawędzi (płytki przycisków są głębiej w środku)
       for (s = sruby) translate([s[0], s[1], przod_h - 6]) cylinder(h = 6, d = 6.4);
-      // półki pod płytki z przyciskami: przy prawej i dolnej ścianie, na głębokości płytek
+      // półka pod prawą kolumnę (bez narożnika ze słupkiem wkrętu) i pod dolny pasek
       kol_dol = kol_y[2] - kol_h / 2 - 2; kol_gora = kol_y[0] + kol_h / 2 + 1;
-      translate([W / 2 - sciana - 2.2, kol_dol, plytka_z - 3]) cube([2.2, kol_gora - kol_dol - 6, 3]);  // bez narożnika (słupek wkrętu)
+      translate([W / 2 - sciana - 2.2, kol_dol, plytka_z - 3]) cube([2.2, kol_gora - kol_dol - 6, 3]);
       translate([-(W / 2 - 9), -H / 2 + sciana, plytka_z - 3]) cube([W - 18, 2.2, 3]);
-      // słupki modułu ekranu (gdy znane otwory) albo narożne kątowniki ustawiające płytkę
+      // słupki pod wkręty M2 dolnego paska
+      for (p = dol_slupki) translate([p[0], p[1], plyta]) cylinder(h = plytka_z - plyta, d = 5.5);
+      // moduł ekranu: słupki (gdy znane otwory) albo narożne kątowniki
       for (o = ekran_otwory) translate([pcb_x0 + o[0], pcb_y0 + o[1], plyta]) cylinder(h = pcb_z - plyta, d = 5.5);
       if (len(ekran_otwory) == 0)
         for (cx = [0, 1], cy = [0, 1]) {
           x = pcb_x0 + cx * ekran_pcb[0]; y = pcb_y0 + cy * ekran_pcb[1];
           sx = cx == 0 ? -1 : 1; sy = cy == 0 ? -1 : 1;
-          h = pcb_z + ekran_pcb_t - plyta;  // do tylnej powierzchni płytki
-          // podkładka pod narożnikiem płytki, tylko gdy nie wchodzi w ramkę ekranu (ramka leży przed płytką)
+          h = pcb_z + ekran_pcb_t - plyta;
           px = x - sx * 1.5; py = y - sy * 1.5;
           wolne = abs(px - okno_c[0]) > okno[0] / 2 + 1.25 || abs(py - okno_c[1]) > okno[1] / 2 + 1.25;
           if (wolne) translate([px - 1.25, py - 1.25, plyta]) cube([2.5, 2.5, pcb_z - plyta]);
-          // prawe kątowniki bez części przy prawej krawędzi: tam od środka są kołnierze nasadek kolumny
           difference() {
             translate([x + sx * 0.3, y + sy * 0.3, plyta]) mirror([cx, 0, 0]) mirror([0, cy, 0])
               translate([-1.6, -1.6, 0]) difference() { cube([8, 8, h]); translate([1.6, 1.6, -0.1]) cube([8, 8, h + 0.2]); }
             if (cx == 1) translate([pcb_x0 + ekran_pcb[0] - 0.5, -H, 0]) cube([20, 2 * H, przod_h]);
+            // lewe kątowniki z wycięciem na listwę kątową ekranu
+            if (cx == 0) translate([x - 10, (pcb_y0 + pcb_y1) / 2 - listwa_n * 2.54 / 2 - 1, plyta]) cube([12, listwa_n * 2.54 + 2, przod_h]);
           }
         }
     }
@@ -145,16 +216,14 @@ module przod_uklad() {
     for (y = kol_y) translate([kol_x, y, -0.1]) linear_extrude(plyta + 0.2) zaokr2d([kol_w, kol_h], r_otwor);
     for (x = dol_x) translate([x, dol_y, -0.1]) linear_extrude(plyta + 0.2) zaokr2d([dol_w, dol_h], r_otwor);
     for (h = [mikrofon, dioda]) translate([h[0], h[1], -0.1]) cylinder(h = plyta + 0.2, d = h[2]);
-    for (w = wyciecia) wyciecie(w);
-    for (x = kratka_x) translate([x, -H / 2 + sciana / 2, wyc_z]) rotate([0, 0, 90]) szczelina(wyc_h, kratka_w);
+    otwory_scian();
     for (s = sruby) translate([s[0], s[1], przod_h - 6.1]) cylinder(h = 6.2, d = 2.6);  // M3 samogwintujący
+    for (p = dol_slupki) translate([p[0], p[1], plyta + 1]) cylinder(h = plytka_z, d = 1.8);  // M2 samogwintujący
     for (o = ekran_otwory) translate([pcb_x0 + o[0], pcb_y0 + o[1], plyta]) cylinder(h = ekran_lcd_t, d = ekran_otwor_d);
-    // kątowniki nie mogą wchodzić w okno ani w otwory przycisków (przy dużym przesunięciu obrazu)
-
   }
 }
 
-module przod() { mirror([1, 0, 0]) przod_uklad(); }  // front patrzy w -Z: odbicie, żeby układ był jak od frontu
+module przod() { mirror([1, 0, 0]) przod_uklad(); }
 
 // ---------- tył ----------
 module tyl() {
@@ -162,40 +231,47 @@ module tyl() {
     union() {
       difference() {
         skorupa(tyl_h, W, H, R);
-        translate([0, 0, tyl_dno]) skorupa(tyl_h, W - 2 * 2.7, H - 2 * 2.7, R - 2.7);
+        translate([0, 0, tyl_dno]) skorupa(tyl_h, W - 2 * sciana_tylu, H - 2 * sciana_tylu, R - sciana_tylu);
       }
-      // kołnierz wchodzący we front: 4 proste odcinki, narożniki wolne na słupki wkrętów (jak w v2.2)
       translate([0, 0, tyl_h]) intersection() {
         difference() {
           skorupa(kolnierz_tylu + 1, W - 2 * sciana - 0.4, H - 2 * sciana - 0.4, R - sciana);
           translate([0, 0, -0.1]) skorupa(kolnierz_tylu + 1.2, W - 2 * sciana - 0.4 - 2 * kolnierz_tylu, H - 2 * sciana - 0.4 - 2 * kolnierz_tylu, R - sciana - 1);
         }
         union() {
-          translate([0, 0, 5]) cube([2 * 46.2, H, 10], center = true);
-          translate([0, 0, 5]) cube([W, 2 * 33.7, 10], center = true);
+          translate([0, 0, 5]) cube([W - 2 * 8, H, 10], center = true);
+          translate([0, 0, 5]) cube([W, H - 2 * 6.3, 10], center = true);
         }
       }
       for (s = sruby) translate([s[0], s[1], 0]) cylinder(h = tyl_h, d = 6.4);
-      // dociski płytek z przyciskami: słupki od dna do tylnej strony płytek
-      g = przod_h + tyl_h - plytka_z - pcb_t;  // od dna tyłu do płytki
-      // dociski narożników płytki ekranu (gdy mocowanie bez otworów); 3 mm od krawędzi płytki
+      // dociski narożników płytki ekranu
       if (len(ekran_otwory) == 0) {
-        ge = przod_h + tyl_h - (pcb_z + ekran_pcb_t);
-        for (cx = [0, 1], cy = [0, 1])
-          translate([pcb_x0 + 3 + cx * (ekran_pcb[0] - 6), pcb_y0 + 3 + cy * (ekran_pcb[1] - 6), 0]) cylinder(h = ge, d = 4);
+        ge = GL - (pcb_z + ekran_pcb_t);
+        for (cx = [0, 1], cy = [0, 1]) {
+          p = [pcb_x0 + 3 + cx * (ekran_pcb[0] - 6), pcb_y0 + 3 + cy * (ekran_pcb[1] - 6)];
+          if (!w_komponencie(p)) translate([p[0], p[1], 0]) cylinder(h = ge, d = 4);
+        }
       }
-      for (p = [[kol_x + 6, (kol_y[0] + kol_y[1]) / 2], [kol_x + 6, (kol_y[1] + kol_y[2]) / 2],
-                [(dol_x[0] + dol_x[1]) / 2, dol_y], [(dol_x[1] + dol_x[2]) / 2, dol_y]])
-        translate([p[0], p[1], 0]) difference() { cylinder(h = g, d = 5); translate([0, 0, g - 1.5]) cylinder(h = 2, d = 2); }
+      // dociski prawej kolumny
+      g = GL - plytka_z - pcb_t;
+      for (p = concat(kol_dociski, dol_dociski)) translate([p[0], p[1], 0]) difference() { cylinder(h = g, d = 5); translate([0, 0, g - 1.5]) cylinder(h = 2, d = 2); }
     }
     for (s = sruby) translate([s[0], s[1], -0.1]) {
       cylinder(h = tyl_h + 0.2, d = 3.4);
-      cylinder(h = 1.8, d1 = 6.6, d2 = 3.4);  // łeb stożkowy M3
+      cylinder(h = 1.8, d1 = 6.6, d2 = 3.4);
     }
-    // szczeliny głośnika w dnie (jak w v2.2: 6 x 22 x 1,6 mm, co 4 mm)
-    for (i = [0 : 5]) translate([28.5, -25.2 + i * 4, -0.1]) linear_extrude(tyl_dno + 0.2) square([22, 1.6], center = true);
+    // otwory ścian w układzie od frontu -> układ tyłu (dno na z = 0)
+    translate([0, 0, GL]) mirror([0, 0, 1]) otwory_scian();
+    // kratka głośnika nad głośnikiem: koncentryczne otwory
+    if (prototyp) translate([gl_c[0], gl_c[1], -0.1]) {
+      cylinder(h = tyl_dno + 0.2, d = 3);
+      for (r = [6, 10.5], i = [0 : (r == 6 ? 5 : 9)]) rotate([0, 0, i * 360 / (r == 6 ? 6 : 10)]) translate([r, 0, 0]) cylinder(h = tyl_dno + 0.2, d = 2.6);
+    } else for (i = [0 : 5]) translate([28.5, -25.2 + i * 4, -0.1]) linear_extrude(tyl_dno + 0.2) square([22, 1.6], center = true);
   }
 }
+
+// czy punkt [x, y] na głębokości z leży w którymś komponencie (dociski ekranu go omijają)
+function w_komponencie(p) = len([for (c = komponenty) if (p[0] > c[1] - 2.5 && p[0] < c[1] + c[4] + 2.5 && p[1] > c[2] - 2.5 && p[1] < c[2] + c[5] + 2.5 && c[3] + c[6] > pcb_z + ekran_pcb_t) 1]) > 0;
 
 // ---------- nasadki (drukować wierzchem w dół) ----------
 module nasadka(w, h, znak = "") {
@@ -219,27 +295,49 @@ module przyciski() {
 }
 
 // ---------- złożenie (front w stronę +Z) ----------
-module zlozenie() {
-  Z = przod_h + tyl_h;
-  color("#d9c9a8") translate([0, 0, Z]) rotate([0, 180, 0]) przod();
-  color("#cbb994") tyl();
-  color("#2a2a2a") translate([okno_c[0], okno_c[1], Z - szklo_wglebienie - 0.2]) linear_extrude(0.2) square(rama, center = true);
-  color("#0b0b0d") translate([pcb_x0 + aktywny_off[0] + aktywny[0] / 2, pcb_y0 + aktywny_off[1] + aktywny[1] / 2, Z - szklo_wglebienie]) linear_extrude(0.1) square(aktywny, center = true);
-  for (y = kol_y) color("#6b6f76") translate([kol_x, y, Z]) linear_extrude(wystaje) zaokr2d([kol_w - 2 * luz, kol_h - 2 * luz], r_otwor - luz);
-  for (i = [0 : 2]) color(i == 2 ? "#45c08a" : "#6b6f76") translate([dol_x[i], dol_y, Z]) linear_extrude(wystaje) zaokr2d([dol_w - 2 * luz, dol_h - 2 * luz], r_otwor - luz);
+module czesci(lista) {
+  for (c = lista) color(c[7]) translate([c[1], c[2], GL - c[3] - c[6]]) cube([c[4], c[5], c[6]]);
+}
+
+module zlozenie(bez_tylu = false) {
+  color("#d9c9a8") translate([0, 0, GL]) rotate([0, 180, 0]) przod();
+  if (!bez_tylu) color("#cbb994") tyl();
+  color("#2a2a2a") translate([okno_c[0], okno_c[1], GL - szklo_wglebienie - 0.2]) linear_extrude(0.2) square(rama, center = true);
+  color("#0b0b0d") translate([pcb_x0 + aktywny_off[0] + aktywny[0] / 2, pcb_y0 + aktywny_off[1] + aktywny[1] / 2, GL - szklo_wglebienie]) linear_extrude(0.1) square(aktywny, center = true);
+  for (y = kol_y) color("#6b6f76") translate([kol_x, y, GL]) linear_extrude(wystaje) zaokr2d([kol_w - 2 * luz, kol_h - 2 * luz], r_otwor - luz);
+  for (i = [0 : 2]) color(i == 2 ? "#45c08a" : "#6b6f76") translate([dol_x[i], dol_y, GL]) linear_extrude(wystaje) zaokr2d([dol_w - 2 * luz, dol_h - 2 * luz], r_otwor - luz);
+  if (prototyp) color("#888888") translate([W / 2 + 6, enk_c[0], GL - enk_c[1]]) rotate([0, 90, 0]) cylinder(h = 12, d = 15, center = true);  // gałka enkodera
 }
 
 if (czesc == "przod") przod();
 else if (czesc == "tyl") tyl();
 else if (czesc == "przyciski") przyciski();
+else if (czesc == "wnetrze") { zlozenie(true); if (prototyp) czesci(komponenty); }
 else zlozenie();
 
-// kontrola: przyciski nie mogą naciskać na płytkę ekranu ani nachodzić na siebie
+// ---------- kontrola ----------
+function pudla(a, b) = a[1] < b[1] + b[4] && b[1] < a[1] + a[4] && a[2] < b[2] + b[5] && b[2] < a[2] + a[5] && a[3] < b[3] + b[6] && b[3] < a[3] + a[6];
+// okrągła część (głośnik): koło wpisane w podstawę zamiast całego prostokąta
+function okragly(c) = len(c) > 8 && c[8] == "o";
+function kolo_pudlo(o, b) = let(r = o[4] / 2, cx = o[1] + r, cy = o[2] + r,
+  dx = max(b[1] - cx, 0, cx - (b[1] + b[4])), dy = max(b[2] - cy, 0, cy - (b[2] + b[5]))) dx * dx + dy * dy < r * r;
+function nachodzi(a, b) = pudla(a, b) && (okragly(a) ? kolo_pudlo(a, b) : okragly(b) ? kolo_pudlo(b, a) : true);
+kolizje = prototyp ? [for (i = [0 : len(komponenty) - 1]) for (j = [0 : len(wszystko) - 1]) if (j > i && nachodzi(komponenty[i], wszystko[j])) str(komponenty[i][0], " + ", wszystko[j][0])] : [];
+for (k = kolizje) echo(str("UWAGA: kolizja ", k));
+poza = prototyp ? [for (c = komponenty) if (c[1] < -W / 2 + sciana - 0.01 || c[1] + c[4] > W / 2 - sciana + 0.01 || c[2] < -H / 2 + sciana - 0.01 || c[2] + c[5] > H / 2 - sciana + 0.01 || c[3] < plyta || c[3] + c[6] > z_dno + 0.01) c[0]] : [];
+for (p = poza) echo(str("UWAGA: poza wnetrzem ", p));
+// elementy frontu i tyłu nie mogą wystawać przez ściany (np. słupki paska przy węższej obudowie)
+for (c = struktury) if (!(c[0] == "Slupek wkretu") && (c[1] < -W / 2 + sciana - 0.01 || c[1] + c[4] > W / 2 - sciana + 0.01 || c[2] < -H / 2 + sciana - 0.01 || c[2] + c[5] > H / 2 - sciana + 0.01)) echo(str("UWAGA: przez sciane ", c[0]));
 if (kol_x - kol_w / 2 - kolnierz_wysieg < pcb_x0 + ekran_pcb[0] + 0.2) echo("UWAGA: kolumna przyciskow nad plytka ekranu");
 if (dol_y + dol_h / 2 + kolnierz_wysieg > pcb_y0 - 0.2) echo("UWAGA: dolny rzad pod plytka ekranu");
 if (kol_y[2] - kol_h / 2 - kolnierz_wysieg < dol_y + dol_h / 2 + kolnierz_wysieg + 0.4) echo("UWAGA: kolumna nachodzi na dolny rzad");
-if (dol_x[2] + dol_w / 2 + kolnierz_wysieg > W / 2 - sciana) echo("UWAGA: dolny rzad nie miesci sie w szerokosci");
-if (okno_c[0] - okno[0] / 2 < pcb_x0 - 0.2 || okno_c[0] + okno[0] / 2 > pcb_x0 + ekran_pcb[0] + 0.2) echo("UWAGA: ramka ekranu wychodzi poza plytke w poziomie - sprawdz aktywny_off i rama_off");
-if (okno_c[1] - okno[1] / 2 < pcb_y0 - 0.2 || okno_c[1] + okno[1] / 2 > pcb_y0 + ekran_pcb[1] + 0.2) echo("UWAGA: ramka ekranu wychodzi poza plytke w pionie - sprawdz aktywny_off i rama_off");
-if (okno_c[0] + okno[0] / 2 > kol_x - kol_w / 2 - kolnierz_wysieg - 0.5) echo("UWAGA: otwor ekranu za blisko kolumny przyciskow");
-echo(str("LUMI v3 (", wariant, "): ", W, " x ", H, " x ", przod_h + tyl_h, " mm; wnetrze ok. ", przod_h + tyl_h - plyta - tyl_dno, " mm"));
+if (okno_c[0] - okno[0] / 2 < pcb_x0 - 0.2 || okno_c[0] + okno[0] / 2 > pcb_x0 + ekran_pcb[0] + 0.2) echo("UWAGA: ramka ekranu wychodzi poza plytke w poziomie");
+if (okno_c[1] - okno[1] / 2 < pcb_y0 - 0.2 || okno_c[1] + okno[1] / 2 > pcb_y0 + ekran_pcb[1] + 0.2) echo("UWAGA: ramka ekranu wychodzi poza plytke w pionie");
+for (o = otwory) if (o[2] - o[4] / 2 < przod_h + 0.8 && o[2] + o[4] / 2 > przod_h - 0.8) echo(str("UWAGA: otwor na laczeniu frontu z tylem: ", o));
+// dane dla tools/uklad.py (rysunek wnętrza z opisami)
+if (prototyp) for (c = wszystko) echo(str("UKLAD;", c[0], ";", c[1], ";", c[2], ";", c[3], ";", c[4], ";", c[5], ";", c[6], ";", c[7]));
+echo(str("UKLAD_OBUDOWA;", W, ";", H, ";", GL, ";", pcb_x0, ";", pcb_y0, ";", okno_c[0], ";", okno_c[1], ";", okno[0], ";", okno[1]));
+for (o = otwory) echo(str("UKLAD_OTWOR;", o[0], ";", o[1], ";", o[2], ";", o[3], ";", o[4]));
+dociski_ekranu = len([for (cx = [0, 1], cy = [0, 1]) if (!w_komponencie([pcb_x0 + 3 + cx * (ekran_pcb[0] - 6), pcb_y0 + 3 + cy * (ekran_pcb[1] - 6)])) 1]);
+if (len(ekran_otwory) == 0 && dociski_ekranu < 2) echo(str("INFO: dociskow ekranu z tylu: ", dociski_ekranu, " (miejsce zajete przez moduly) - plytke ekranu przyklej do podkladek klejem na goraco"));
+echo(str("LUMI v3 (", wariant, "): ", W, " x ", H, " x ", GL, " mm"));

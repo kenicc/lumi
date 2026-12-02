@@ -28,28 +28,36 @@ Do radia i muzyki (później, wersja z dokumentacji): RDA5807M, PCM5102A, PAM830
 
 ESP32-S3 DevKitC-1 zasilany na razie z USB komputera. Stabilizator na DevKicie potrzebuje ok. 4,4 V, więc z ogniwa 18650 (3,0-4,2 V) nie ruszy. Do noszenia trzeba dodać stabilizator LDO 3,3 V (HT7333 / ME6211) na pin 3V3 albo przetwornicę 5 V na pin 5V.
 
+![Pinout prototypu](../../hardware/pinout/pinout.png)
+
+Obrazek powstaje z `firmware/src/hw/Board.h` (`python3 hardware/pinout/pinout.py`), więc zgadza się z oprogramowaniem. Rozmieszczenie w obudowie: [hardware/obudowa_v3](../../hardware/obudowa_v3/README.md).
+
+Numery dla płytki YD-ESP32-S3 z diodą RGB na GPIO48 (flaga `LUMI_DEVKIT_V10`). Przy DevKicie v1.1 TXD i DTR modemu zamieniają się miejscami (48 i 38).
+
 | Moduł | Pin modułu | Gdzie |
 | --- | --- | --- |
 | **SIM800L** | VCC | + ogniwa (wyjście OUT+ z TP4056), **krótki gruby przewód** |
 | | GND | - ogniwa i GND ESP32 (wspólna masa!) |
 | | VCC-GND | 2 x 1000 µF równolegle, jak najbliżej modułu |
 | | RXD | GPIO47 przez dzielnik: GPIO47 - 10 kΩ - RXD - 20 kΩ - GND (SIM800L ma logikę 2,8 V) |
-| | TXD | GPIO48 (DevKit v1.1) albo GPIO38 (v1.0, flaga `LUMI_DEVKIT_V10`) |
+| | TXD | GPIO38 |
+| | DTR | GPIO48 (dioda RGB będzie mrugać - to normalne) |
 | | RST | GPIO42 |
 | | RING | GPIO3 |
-| | DTR | GPIO38 (v1.1) albo GPIO48 (v1.0) |
 | | SPK+ / SPK- | głośnik 8 Ω |
 | | MIC+ / MIC- | mikrofon elektretowy (+ do MIC+) |
 | **Ekran 2,8" ST7789** | VCC / GND | 3V3 / GND |
-| | CS / DC / RESET | GPIO10 / GPIO9 / EN (pin RST na DevKicie) |
-| | SDI (MOSI) / SCK | GPIO11 / GPIO12 |
-| | LED | GPIO13 |
+| | CS / DC / RESET | GPIO10 / GPIO9 / RST (EN) na płytce ESP32 |
+| | SDA (SDI, MOSI) / SCL (SCK) | GPIO11 / GPIO12 |
+| | LED (BLK) | GPIO13 |
 | | SDO | niepodłączony |
-| **Przyciski 6x6** (drugą nóżką do GND) | prawy górny / środkowy / dolny | GPIO15 / 16 / 17 |
-| | Muzyka / Home / Dzwoń | GPIO18 / 21 / 39 |
-| | włącznik | GPIO2 |
-| **Enkoder** | CLK / DT | GPIO40 / GPIO41 |
+| **Przyciski 12 x 12** (druga nóżka po przekątnej do GND) | prawy górny / środkowy / dolny | GPIO15 / 16 / 17 |
+| | Muzyka / Dom / Dzwoń | GPIO18 / 21 / 39 |
+| **Przycisk zasilania 6 x 6** | | GPIO2 (druga nóżka do GND) |
+| **Enkoder KY-040** | CLK / DT | GPIO40 / GPIO41 |
+| | SW | niepodłączony |
 | | + / GND | **3V3** (nie 5 V - moduł ma rezystory podciągające do swojego zasilania) / GND |
+| **DS3231 mini** (opcja) | VCC / GND / SDA / SCL | 3V3 / GND / GPIO4 / GPIO5 |
 | **TP4056** | B+ / B- | koszyczek 18650 |
 | | OUT+ / OUT- | SIM800L VCC / GND |
 
