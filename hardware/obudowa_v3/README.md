@@ -79,6 +79,9 @@ Moduły z Allegro różnią się między sprzedawcami. Popraw sekcję `komponent
 | `przod_prototyp.stl` / `przod_docelowy.stl` | frontem w dół, bez podpór |
 | `tyl_prototyp.stl` / `tyl_docelowy.stl` | dnem w dół, bez podpór |
 | `przyciski.stl` | 6 nasadek, wierzchem w dół (wspólne dla obu wariantów) |
+| **`lumi_v3_prototyp.3mf`** | front, tył i nasadki jako 3 osobne obiekty, już ułożone do druku na stole 220 x 220 mm (Creality Print, Orca, Bambu Studio) |
+
+Podgląd 3D w przeglądarce (obracanie, bez tyłu, rozsunięta, moduły w środku): `podglad3d/index.html`. Pliki podglądu i 3MF odtwarza `python3 eksport.py` po każdej zmianie modelu.
 
 **Druk:** PETG albo PLA, warstwa 0,2 mm, 3 obrysy, wypełnienie 25%. Nasadki warstwą 0,12 mm, wtedy znaki dotykowe wychodzą wyraźnie.
 

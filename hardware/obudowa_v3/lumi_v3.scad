@@ -309,7 +309,20 @@ module zlozenie(bez_tylu = false) {
   if (prototyp) color("#888888") translate([W / 2 + 6, enk_c[0], GL - enk_c[1]]) rotate([0, 90, 0]) cylinder(h = 12, d = 15, center = true);  // gałka enkodera
 }
 
+// części w położeniu złożenia (podgląd 3D: podglad3d/, eksport.py)
+module nasadka_zl(w, h) { linear_extrude(plyta + wystaje) zaokr2d([w - 2 * luz, h - 2 * luz], r_otwor - luz); }
+module ekran_zl() {
+  translate([pcb_x0, pcb_y0, GL - pcb_z - ekran_pcb_t]) cube([ekran_pcb[0], ekran_pcb[1], ekran_pcb_t]);
+  translate([okno_c[0], okno_c[1], GL - pcb_z]) linear_extrude(ekran_lcd_t - 0.01) square(rama, center = true);
+}
+module galka_zl() { translate([W / 2 + 6, enk_c[0], GL - enk_c[1]]) rotate([0, 90, 0]) cylinder(h = 12, d = 15, center = true); }
+
 if (czesc == "przod") przod();
+else if (czesc == "przod_zl") translate([0, 0, GL]) rotate([0, 180, 0]) przod();
+else if (czesc == "dzwon_zl") translate([dol_x[2], dol_y, GL - plyta]) nasadka_zl(dol_w, dol_h);
+else if (czesc == "szare_zl") { for (y = kol_y) translate([kol_x, y, GL - plyta]) nasadka_zl(kol_w, kol_h); for (i = [0, 1]) translate([dol_x[i], dol_y, GL - plyta]) nasadka_zl(dol_w, dol_h); }
+else if (czesc == "ekran_zl") ekran_zl();
+else if (czesc == "galka_zl") galka_zl();
 else if (czesc == "tyl") tyl();
 else if (czesc == "przyciski") przyciski();
 else if (czesc == "wnetrze") { zlozenie(true); if (prototyp) czesci(komponenty); }
