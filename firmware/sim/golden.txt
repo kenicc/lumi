@@ -38,4 +38,4 @@
 34_ustawienia_sim cb0ec8097a0612d8
 35_ustawienia_usun 2a124d3f869008e0
 36_ustawienia_wifi 5a362cb3fd947753
-37_ustawienia_haslo 37543aa60d1aab34
+37_ustawienia_haslo cac94fb5ee84b870

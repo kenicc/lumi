@@ -56,6 +56,16 @@ const char* const NAME_UPPER[] = {"A", "Ą", "B", "C", "Ć", "D", "E", "Ę", "F"
 // hasło: małe litery, cyfry, wielkie, znaki - kolejność według tego, czego w hasłach najwięcej
 const char PASS_CHARS[] = "abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%&*-_.+=?/:;,()[]{}<>'\"^~|\\` ";
 
+// grupy znaków: górny/dolny przycisk skacze na początek poprzedniej/następnej grupy (rolka - po znaku)
+struct Grupa {
+  int od;
+  const char* nazwa;
+};
+const Grupa GRUPY_HASLO[] = {{0, "a-z"}, {26, "0-9"}, {36, "A-Z"}, {62, "!?#"}};
+const Grupa GRUPY_IMIE[] = {{0, "a-ż"}, {32, "q v x"}, {35, "spacja"}};
+const Grupa* grupy(int& n);
+int grupaZnaku(int idx);
+
 const char* const PRESETS[] = {"Córka", "Syn", "Wnuczka", "Wnuk", "Żona", "Mąż", "Siostra", "Brat", "Sąsiadka", "Sąsiad", "Lekarz", "Przychodnia"};
 constexpr int NPRESETS = sizeof(PRESETS) / sizeof(PRESETS[0]);
 const char* const SIZES[] = {"Normalny", "Duży", "Bardzo duży"};
@@ -332,9 +342,55 @@ void renderEntry(lv_obj_t* col) {
   ui::label(cur, &lumi_b48, P.text, disp(charIdx).c_str());
   ui::label(r, &lumi_b24, P.dim, disp(charIdx + 1).c_str());
   ui::label(col, &lumi_b20, P.dim, IC_HOME " usuń   " IC_PHONE " gotowe");
-  ui::setRail(0, IC_UP, "Zmień", ui::Tone::Neutral);
+  int ng;
+  const Grupa* g = grupy(ng);
+  if (g) {  // przyciski skaczą między grupami - na etykiecie, dokąd
+    int k = grupaZnaku(charIdx);
+    int prev = charIdx != g[k].od ? k : (k + ng - 1) % ng;
+    ui::setRail(0, IC_UP, g[prev].nazwa, ui::Tone::Neutral);
+    ui::setRail(2, IC_DOWN, g[(k + 1) % ng].nazwa, ui::Tone::Neutral);
+  } else {
+    ui::setRail(0, IC_UP, "Zmień", ui::Tone::Neutral);
+    ui::setRail(2, IC_DOWN, "Zmień", ui::Tone::Neutral);
+  }
   ui::setRail(1, IC_CHECK, "Dodaj", ui::Tone::Yes);
-  ui::setRail(2, IC_DOWN, "Zmień", ui::Tone::Neutral);
+}
+
+// grupy bieżącej strony z wpisywaniem; numer ma tylko jedną (cyfry), więc tam przyciski idą po znaku
+const Grupa* grupy(int& n) {
+  if (page == Page::WifiPass) {
+    n = count(GRUPY_HASLO);
+    return GRUPY_HASLO;
+  }
+  if (page == Page::NameType) {
+    n = count(GRUPY_IMIE);
+    return GRUPY_IMIE;
+  }
+  n = 0;
+  return nullptr;
+}
+
+int grupaZnaku(int idx) {
+  int n;
+  const Grupa* g = grupy(n);
+  int k = 0;
+  for (int i = 0; i < n; i++)
+    if (g[i].od <= idx) k = i;
+  return k;
+}
+
+// d = -1: początek poprzedniej grupy (albo bieżącej, gdy jesteśmy w jej środku), +1: następnej
+void skocz(int d) {
+  int n;
+  const Grupa* g = grupy(n);
+  if (!g) {
+    charIdx = ((charIdx + d) % charCount() + charCount()) % charCount();
+    return;
+  }
+  int k = grupaZnaku(charIdx);
+  bool wSrodku = charIdx != g[k].od;
+  if (!(d < 0 && wSrodku)) k = ((k + d) % n + n) % n;  // w górę ze środka grupy: najpierw na jej początek
+  charIdx = g[k].od;
 }
 
 void startEntry(Page p, const std::string& initial = "") {
@@ -587,9 +643,13 @@ bool onKey(Key k, Ev type) {
   if (k == Key::Home && type == Ev::KeyLong) return true;  // przytrzymany Dom: do zegara
   if (type != Ev::KeyShort) return false;
   switch (k) {
-    case Key::Top: move(-1); break;
+    case Key::Top:
+      if (isEntry()) skocz(-1);
+      else move(-1);
+      break;
     case Key::Bottom:
       if (!isList() && !isEntry() && page != Page::Ring) back();  // ekrany z samym "Wróć"
+      else if (isEntry()) skocz(1);
       else move(1);
       break;
     case Key::Mid:
@@ -619,7 +679,14 @@ bool onKey(Key k, Ev type) {
   return false;
 }
 
-void onWheel(int d) { move(d > 0 ? 1 : -1); }
+// Rolka: jeden ząbek = jeden krok. Szybki obrót (kilka ząbków w jednym odczycie) przy wpisywaniu
+// przyspiesza x3 - hasło nie wymaga dziesiątek obrotów. Listy zawsze po jednej pozycji.
+void onWheel(int d) {
+  if (d == 0) return;
+  int krok = isEntry() && (d > 1 || d < -1) ? d * 3 : d;
+  if (!isEntry()) krok = d > 0 ? 1 : -1;
+  move(krok);
+}
 
 void onEvent(Ev e) {
   if (e == Ev::WifiScan) scanning = false;

@@ -571,13 +571,19 @@ int main() {
   key(Key::Mid);  // "a"
   wheel(1);
   key(Key::Mid);  // "b"
-  wheel(26);
+  key(Key::Bottom);  // skok do grupy 0-9
+  wheel(1);
   key(Key::Mid);  // "1"
+  key(Key::Bottom);  // skok do A-Z
   shot("37_ustawienia_haslo");
+  key(Key::Mid);  // "A"
+  bus::post(Event(Ev::Wheel, 2));  // szybki obrót: 2 ząbki naraz = 6 znaków dalej
+  run(100);
+  key(Key::Mid);  // "G"
   key(Key::Call);
-  check(identity::wifi().size() == 1 && identity::wifi()[0].ssid == "Dom" && identity::wifi()[0].pass == "ab1" &&
+  check(identity::wifi().size() == 1 && identity::wifi()[0].ssid == "Dom" && identity::wifi()[0].pass == "ab1AG" &&
             net::networksChangedCalls == 1,
-        "Wi-Fi ustawione na LUMI: sieć z listy, hasło rolką");
+        "Wi-Fi ustawione na LUMI: hasło rolką, skoki między grupami i szybki obrót");
   // wielkość tekstu: Duży, potem z powrotem Normalny
   wheel(2);
   key(Key::Mid);
