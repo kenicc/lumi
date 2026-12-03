@@ -79,7 +79,8 @@ Moduły z Allegro różnią się między sprzedawcami. Popraw sekcję `komponent
 | `przod_prototyp.stl` / `przod_docelowy.stl` | frontem w dół, bez podpór |
 | `tyl_prototyp.stl` / `tyl_docelowy.stl` | dnem w dół, bez podpór |
 | `przyciski.stl` | 6 nasadek, wierzchem w dół (wspólne dla obu wariantów) |
-| **`lumi_v3_prototyp.3mf`** | front, tył i nasadki jako 3 osobne obiekty, już ułożone do druku na stole 220 x 220 mm (Creality Print, Orca, Bambu Studio) |
+| `galka.stl` | gałka enkodera (śr. 22 mm, żebrowana, ze znacznikiem): czołem w dół, bez podpór. Oś KY-040 6 mm z płaskim ścięciem; z tyłu wgłębienie na nakrętkę M7. Z gałką prototyp ma 141 mm szerokości |
+| **`lumi_v3_prototyp.3mf`** | front, tył, nasadki i gałka jako 4 osobne obiekty, już ułożone do druku na stole 220 x 220 mm (Creality Print, Orca, Bambu Studio) |
 
 Podgląd 3D w przeglądarce (obracanie, bez tyłu, rozsunięta, moduły w środku): `podglad3d/index.html`. Pliki podglądu i 3MF odtwarza `python3 eksport.py` po każdej zmianie modelu.
 
@@ -115,6 +116,7 @@ openscad -D 'czesc="tyl"' -D 'wariant="prototyp"' -o tyl_prototyp.stl lumi_v3.sc
 openscad -D 'czesc="przod"' -D 'wariant="docelowy"' -o przod_docelowy.stl lumi_v3.scad
 openscad -D 'czesc="tyl"' -D 'wariant="docelowy"' -o tyl_docelowy.stl lumi_v3.scad
 openscad -D 'czesc="przyciski"' -o przyciski.stl lumi_v3.scad
+openscad -D 'czesc="galka"' -o galka.stl lumi_v3.scad
 openscad -D 'czesc="wnetrze"' --imgsize=1400,1000 -o wnetrze.png lumi_v3.scad   # bez tyłu, z modułami
 python3 uklad.py                                                                  # rysunek rozmieszczenia
 ```

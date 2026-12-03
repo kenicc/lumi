@@ -151,6 +151,12 @@ otwory = prototyp ? concat(
    ["gora", zas_x, zas_z, 5.0, 5.0]]                                             // przycisk zasilania
 ) : [];
 enk_otwor = 7.4;                 // gwint M7 enkodera
+// gałka enkodera do druku: duża i żebrowana (łatwo chwycić), z tyłu wgłębienie na nakrętkę M7
+galka_d = 22; galka_h = 14;
+os_d = 6.2; os_plaska = 4.7;     // oś KY-040: 6 mm z płaskim ścięciem (4,5 mm), z luzem do druku
+os_gl = 10;                      // jak głęboko wchodzi oś
+nakretka_d = 12.5; nakretka_h = 3.5;
+odsuniecie = 0.8;                // gałka nie trze o ścianę
 
 module zaokr2d(size, r) { offset(r) offset(-r) square(size, center = true); }
 module skorupa(h, w, hh, r) { linear_extrude(h) zaokr2d([w, hh], r); }
@@ -306,7 +312,7 @@ module zlozenie(bez_tylu = false) {
   color("#0b0b0d") translate([pcb_x0 + aktywny_off[0] + aktywny[0] / 2, pcb_y0 + aktywny_off[1] + aktywny[1] / 2, GL - szklo_wglebienie]) linear_extrude(0.1) square(aktywny, center = true);
   for (y = kol_y) color("#6b6f76") translate([kol_x, y, GL]) linear_extrude(wystaje) zaokr2d([kol_w - 2 * luz, kol_h - 2 * luz], r_otwor - luz);
   for (i = [0 : 2]) color(i == 2 ? "#45c08a" : "#6b6f76") translate([dol_x[i], dol_y, GL]) linear_extrude(wystaje) zaokr2d([dol_w - 2 * luz, dol_h - 2 * luz], r_otwor - luz);
-  if (prototyp) color("#888888") translate([W / 2 + 6, enk_c[0], GL - enk_c[1]]) rotate([0, 90, 0]) cylinder(h = 12, d = 15, center = true);  // gałka enkodera
+  if (prototyp) color("#888888") galka_zl();
 }
 
 // części w położeniu złożenia (podgląd 3D: podglad3d/, eksport.py)
@@ -315,7 +321,25 @@ module ekran_zl() {
   translate([pcb_x0, pcb_y0, GL - pcb_z - ekran_pcb_t]) cube([ekran_pcb[0], ekran_pcb[1], ekran_pcb_t]);
   translate([okno_c[0], okno_c[1], GL - pcb_z]) linear_extrude(ekran_lcd_t - 0.01) square(rama, center = true);
 }
-module galka_zl() { translate([W / 2 + 6, enk_c[0], GL - enk_c[1]]) rotate([0, 90, 0]) cylinder(h = 12, d = 15, center = true); }
+// gałka: z = 0 to strona od obudowy (z wgłębieniem), z = galka_h to czoło ze znacznikiem
+module galka() {
+  difference() {
+    union() {
+      cylinder(h = galka_h - 1, d = galka_d);
+      translate([0, 0, galka_h - 1]) cylinder(h = 1, d1 = galka_d, d2 = galka_d - 2);  // łagodna krawędź czoła
+      for (i = [0 : 17]) rotate([0, 0, i * 20]) translate([galka_d / 2, 0, 0]) cylinder(h = galka_h - 1.5, d = 1.6, $fn = 12);
+    }
+    translate([0, 0, -0.1]) cylinder(h = nakretka_h + 0.1, d = nakretka_d);
+    // otwór na oś w kształcie D
+    translate([0, 0, nakretka_h - 0.1]) intersection() {
+      cylinder(h = os_gl + 0.1, d = os_d, $fn = 40);
+      translate([-os_d / 2, -os_d / 2, 0]) cube([os_plaska, os_d, os_gl + 0.1]);
+    }
+    // znacznik na czole (wyczuwalny palcem) - od osi do krawędzi, nad płaskim ścięciem osi
+    translate([galka_d / 2 - 7, -1, galka_h - 0.8]) cube([6, 2, 1]);
+  }
+}
+module galka_zl() { translate([W / 2 + odsuniecie, enk_c[0], GL - enk_c[1]]) rotate([0, 90, 0]) galka(); }
 
 if (czesc == "przod") przod();
 else if (czesc == "przod_zl") translate([0, 0, GL]) rotate([0, 180, 0]) przod();
@@ -323,6 +347,7 @@ else if (czesc == "dzwon_zl") translate([dol_x[2], dol_y, GL - plyta]) nasadka_z
 else if (czesc == "szare_zl") { for (y = kol_y) translate([kol_x, y, GL - plyta]) nasadka_zl(kol_w, kol_h); for (i = [0, 1]) translate([dol_x[i], dol_y, GL - plyta]) nasadka_zl(dol_w, dol_h); }
 else if (czesc == "ekran_zl") ekran_zl();
 else if (czesc == "galka_zl") galka_zl();
+else if (czesc == "galka") translate([0, 0, galka_h]) rotate([180, 0, 0]) galka();  // do druku czołem w dół
 else if (czesc == "tyl") tyl();
 else if (czesc == "przyciski") przyciski();
 else if (czesc == "wnetrze") { zlozenie(true); if (prototyp) czesci(komponenty); }

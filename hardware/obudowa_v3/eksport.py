@@ -4,7 +4,7 @@
 Użycie: python3 eksport.py   (wymaga openscad; STL do druku robią polecenia z README)
 - podglad3d/*.stl: części w położeniu złożenia (binarne, małe) i to samo w czesci.json (dla strony)
 - podglad3d/moduly.json: moduły i obudowa z tych samych liczb, którymi model sprawdza kolizje
-- lumi_v3_prototyp.3mf: front, tył i nasadki jako osobne obiekty na stole 220 x 220 mm
+- lumi_v3_prototyp.3mf: front, tył, nasadki i gałka enkodera jako osobne obiekty na stole 220 x 220 mm
 """
 import base64
 import json
@@ -104,17 +104,21 @@ def main():
         (OUT / "moduly.json").write_text(json.dumps({"obudowa": obud, "moduly": moduly}, ensure_ascii=False, indent=1), encoding="utf-8")
         # 3MF do druku: front frontem w dół, tył dnem w dół, nasadki wierzchem w dół
         obj = []
-        for czesc, nazwa in [("przod", "Front"), ("tyl", "Tyl"), ("przyciski", "Nasadki")]:
+        for czesc, nazwa in [("przod", "Front"), ("tyl", "Tyl"), ("przyciski", "Nasadki"), ("galka", "Galka enkodera")]:
             p = pathlib.Path(d) / f"{czesc}_druk.stl"
             scad(czesc, p)
             obj.append((nazwa, trojkaty(p.read_text())))
         rozm = [[max(pt[k] for t in tris for pt in t) - min(pt[k] for t in tris for pt in t) for k in range(2)] for _, tris in obj]
-        y, plan = 4.0, []
+        # układanie półkami: kolejne części w rzędzie, póki mieszczą się w 220 mm
+        x, y, wys_rzedu, plan = 4.0, 4.0, 0.0, []
         for (nazwa, tris), (sx, sy) in zip(obj, rozm):
-            plan.append((nazwa, tris, ((220 - sx) / 2, y)))
-            y += sy + 6
-        if y - 6 > 220:
-            print(f"UWAGA: części zajmują {y - 6:.0f} mm - nie zmieszczą się na stole 220 mm")
+            if x + sx > 216:
+                x, y, wys_rzedu = 4.0, y + wys_rzedu + 6, 0.0
+            plan.append((nazwa, tris, (x, y)))
+            x += sx + 8
+            wys_rzedu = max(wys_rzedu, sy)
+        if y + wys_rzedu > 216:
+            print(f"UWAGA: części zajmują {y + wys_rzedu:.0f} mm - nie zmieszczą się na stole 220 mm")
         trzy_mf(plan, TU / "lumi_v3_prototyp.3mf")
     print("zapisano", OUT, "i", TU / "lumi_v3_prototyp.3mf")
 
