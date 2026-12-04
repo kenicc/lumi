@@ -1,7 +1,5 @@
 # LUMI Pocket
 
-[![CI](https://github.com/kenicc/lumi/actions/workflows/ci.yml/badge.svg?branch=claude/prototyp-allegro)](https://github.com/kenicc/lumi/actions/workflows/ci.yml)
-
 Kieszonkowe urządzenie dla seniora i osoby z niepełnosprawnością: rozmowy przez kartę SIM, radio FM i internetowe, muzyka od rodziny, zegar i pogoda. Rodzina ustawia wszystko zdalnie z telefonu, a użytkownik niczego nie konfiguruje.
 
 | Katalog | Co to jest |
