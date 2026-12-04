@@ -1,0 +1,298 @@
+<title>LUMI v3 w 3D</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+  /* Układ: pasek z nazwą i przełącznikami, pod nim duża scena 3D, pod sceną lista modułów jako legenda. */
+  :root {
+    --bg: #f3f4f6;          /* chłodna szarość warsztatu, nie kremowa */
+    --panel: #ffffff;
+    --fg: #16181d;
+    --muted: #5d6370;
+    --line: #d9dce2;
+    --accent: #1f7a5a;      /* zieleń przycisku Dzwoń z obudowy */
+    --scene: #e8eaee;
+    --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+    --font-body: "Inter", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121418; --panel: #1b1e24; --fg: #eceef2; --muted: #9aa1ad; --line: #2c313a; --accent: #45c08a; --scene: #1a1d23;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #121418; --panel: #1b1e24; --fg: #eceef2; --muted: #9aa1ad; --line: #2c313a; --accent: #45c08a; --scene: #1a1d23;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.5;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 16px 32px;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 14px; }
+  header { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; }
+  h1 { font-family: var(--font-display); font-size: 28px; line-height: 1.1; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+  .dims { font-family: var(--font-mono); font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); }
+  .seg button, .btn {
+    font: 500 14px var(--font-body); color: var(--fg); background: transparent; border: 0; padding: 9px 14px; cursor: pointer; min-height: 40px;
+  }
+  .seg button + button { border-left: 1px solid var(--line); }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .btn { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+  .btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .scene {
+    position: relative; width: 100%; height: min(66vh, 620px); min-height: 340px; border-radius: 14px; overflow: hidden;
+    background: var(--scene); border: 1px solid var(--line); touch-action: none;
+  }
+  .scene canvas { display: block; width: 100%; height: 100%; }
+  .status { position: absolute; inset: auto 12px 12px 12px; font-size: 13px; color: var(--muted); pointer-events: none; }
+  .info {
+    position: absolute; top: 12px; left: 12px; max-width: calc(100% - 24px); background: var(--panel); border: 1px solid var(--line);
+    border-radius: 10px; padding: 8px 12px; font-size: 14px;
+  }
+  .info b { font-family: var(--font-display); }
+  .info .mono { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+  .legend { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px; }
+  .legend button {
+    display: grid; grid-template-columns: 14px 1fr auto; gap: 10px; align-items: center; text-align: left;
+    font: 14px var(--font-body); color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 8px 12px; cursor: pointer; min-width: 0;
+  }
+  .legend button[aria-pressed="true"] { border-color: var(--fg); }
+  .legend .sw { width: 14px; height: 14px; border-radius: 4px; }
+  .legend .z { font-family: var(--font-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .legend span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  h2 { font-family: var(--font-display); font-size: 17px; margin: 6px 0 0; }
+  p.note { color: var(--muted); margin: 0; max-width: 70ch; }
+  code { font-family: var(--font-mono); font-size: 13px; }
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>LUMI v3 - obudowa prototypu</h1>
+      <div class="dims" id="dims">126 × 79 × 38,5 mm</div>
+    </div>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Widok">
+        <button id="v-zl" aria-pressed="true">Złożona</button>
+        <button id="v-bez" aria-pressed="false">Bez tyłu</button>
+        <button id="v-roz" aria-pressed="false">Rozsunięta</button>
+      </div>
+      <button class="btn" id="t-mod" aria-pressed="true">Moduły w środku</button>
+      <button class="btn" id="reset">Od frontu</button>
+    </div>
+  </header>
+
+  <div class="scene" id="scene">
+    <div class="info" id="info" hidden></div>
+    <div class="status" id="status">Wczytuję model…</div>
+  </div>
+
+  <p class="note">Przeciągnij, żeby obrócić. Kółko myszy albo dwa palce przybliżają. Stuknij moduł na liście, żeby go wyróżnić i zobaczyć wymiary.</p>
+
+  <h2>Moduły w środku</h2>
+  <div class="legend" id="legend"></div>
+  <p class="note">Liczby to głębokość od frontu w mm. Moduły są pudełkami o wymiarach przyjętych w modelu (do zmierzenia). Pliki do druku: <code>hardware/obudowa_v3/lumi_v3_prototyp.3mf</code> albo STL obok.</p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js"></script>
+<script>
+(async function () {
+  const NAZWY = {
+    "Listwa ekranu (Dupont)": "Listwa ekranu (Dupont)", "ESP32-S3": "ESP32-S3 z wtykami", "TP4056": "Ładowarka TP4056",
+    "Koszyczek 18650": "Ogniwo 18650", "SIM800L": "Modem SIM800L", "Antena SIM800L": "Antena modemu",
+    "Kondensatory 2x1000uF": "Kondensatory 2 × 1000 µF", "DS3231": "Zegar DS3231", "Przycisk zasilania": "Przycisk zasilania",
+    "Glosnik": "Głośnik 28 mm", "Enkoder KY-040": "Enkoder (rolka)", "Pasek kolumny": "Pasek prawej kolumny",
+    "Pasek dolny": "Pasek dolnego rzędu", "Mikrofon": "Mikrofon",
+  };
+  const sceneEl = document.getElementById("scene");
+  const status = document.getElementById("status");
+  const info = document.getElementById("info");
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  sceneEl.prepend(renderer.domElement);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(32, 1, 1, 2000);
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f99, 0.75));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.7);
+  sun.position.set(120, 160, 260);
+  scene.add(sun);
+  const back = new THREE.DirectionalLight(0xffffff, 0.35);
+  back.position.set(-150, -80, -200);
+  scene.add(back);
+
+  function tlo() { scene.background = new THREE.Color(css("--scene") || "#e8eaee"); }
+  tlo();
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", tlo);
+  new MutationObserver(tlo).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+  function resize() {
+    const w = sceneEl.clientWidth, h = sceneEl.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(sceneEl);
+  resize();
+
+  // dane z modelu
+  let dane;
+  try {
+    dane = await (await fetch("moduly.json")).json();
+  } catch (e) {
+    status.textContent = "Nie udało się wczytać danych modelu (moduly.json).";
+    return;
+  }
+  const { W, H, GL } = dane.obudowa;
+  document.getElementById("dims").textContent = `${W} × ${H} × ${GL} mm · prototyp`;
+  const srodek = new THREE.Vector3(0, 0, GL / 2);
+  controls.target.copy(srodek);
+
+  function odFrontu() {
+    camera.position.set(0, -40, GL + 230);
+    controls.target.copy(srodek);
+    controls.update();
+  }
+  // na start z ukosa: od razu widać grubość i otwory w lewej ścianie
+  camera.position.set(-150, -95, GL + 165);
+  controls.target.copy(srodek);
+  controls.update();
+
+  const grupy = { przod: new THREE.Group(), tyl: new THREE.Group(), moduly: new THREE.Group() };
+  Object.values(grupy).forEach((g) => scene.add(g));
+
+  // części obudowy (STL w położeniu złożenia)
+  const pliki = [
+    ["przod.stl", "przod", 0xd9c9a8], ["tyl.stl", "tyl", 0xc4b28c], ["szare.stl", "przod", 0x5f646c],
+    ["dzwon.stl", "przod", 0x3fb37f], ["ekran.stl", "przod", 0x0d0e10], ["galka.stl", "tyl", 0x9aa0a8],
+  ];
+  const loader = new THREE.STLLoader();
+  // wszystkie części w jednym pliku (base64 binarnych STL) - z postępem w kB
+  let stl = {};
+  try {
+    const odp = await fetch("czesci.json");
+    const czytnik = odp.body.getReader();
+    const kawalki = [];
+    let bajty = 0;
+    for (;;) {
+      const { done, value } = await czytnik.read();
+      if (done) break;
+      kawalki.push(value);
+      bajty += value.length;
+      status.textContent = `Wczytuję model… ${Math.round(bajty / 1024)} kB`;
+    }
+    stl = JSON.parse(await new Blob(kawalki).text());
+  } catch (e) {
+    status.textContent = "Nie udało się wczytać części obudowy (czesci.json).";
+  }
+  const zBase64 = (b) => Uint8Array.from(atob(b), (c) => c.charCodeAt(0)).buffer;
+  await Promise.all(pliki.map(async ([plik, grupa, kolor]) => {
+    try {
+      const nazwa = plik.replace(".stl", "");
+      if (!stl[nazwa]) return;
+      const geo = loader.parse(zBase64(stl[nazwa]));
+      geo.computeVertexNormals();
+      const mat = new THREE.MeshStandardMaterial({ color: kolor, roughness: 0.7, metalness: 0.02, side: THREE.DoubleSide });
+      grupy[grupa].add(new THREE.Mesh(geo, mat));
+    } catch (e) {
+      console.error(plik, e);
+    }
+  }));
+  status.textContent = "";
+
+  // moduły jako pudełka (te same liczby, którymi model sprawdza kolizje)
+  const meshe = [];
+  for (const m of dane.moduly) {
+    let geo;
+    if (m.nazwa === "Glosnik") {
+      geo = new THREE.CylinderGeometry(m.dx / 2, m.dx / 2, m.dz, 40);
+      geo.rotateX(Math.PI / 2);
+    } else {
+      geo = new THREE.BoxGeometry(m.dx, m.dy, m.dz);
+    }
+    const mat = new THREE.MeshStandardMaterial({ color: m.kolor, roughness: 0.6, transparent: true, opacity: 0.92 });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(m.x + m.dx / 2, m.y + m.dy / 2, GL - m.z - m.dz / 2);
+    mesh.userData = m;
+    grupy.moduly.add(mesh);
+    meshe.push(mesh);
+  }
+
+  // legenda
+  const legend = document.getElementById("legend");
+  let wybrany = null;
+  function wyroznij(mesh) {
+    wybrany = wybrany === mesh ? null : mesh;
+    for (const x of meshe) {
+      x.material.opacity = !wybrany || x === wybrany ? 0.92 : 0.18;
+      x.material.needsUpdate = true;
+    }
+    legend.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b._mesh === wybrany)));
+    if (wybrany) {
+      const m = wybrany.userData;
+      info.hidden = false;
+      info.innerHTML = `<b>${NAZWY[m.nazwa] || m.nazwa}</b><div class="mono">${m.dx.toFixed(1)} × ${m.dy.toFixed(1)} × ${m.dz.toFixed(1)} mm · głębokość ${m.z.toFixed(1)}-${(m.z + m.dz).toFixed(1)} mm od frontu</div>`;
+      if (!modulyWidoczne) przelaczModuly();
+      if (widok === "zl") ustawWidok("bez");
+    } else {
+      info.hidden = true;
+    }
+  }
+  for (const mesh of [...meshe].sort((a, b) => a.userData.z - b.userData.z)) {
+    const m = mesh.userData;
+    const b = document.createElement("button");
+    b._mesh = mesh;
+    b.setAttribute("aria-pressed", "false");
+    b.innerHTML = `<i class="sw" style="background:${m.kolor}"></i><span>${NAZWY[m.nazwa] || m.nazwa}</span><em class="z">${Math.round(m.z)}-${Math.round(m.z + m.dz)}</em>`;
+    b.addEventListener("click", () => wyroznij(mesh));
+    legend.append(b);
+  }
+
+  // widoki
+  let widok = "zl", modulyWidoczne = true;
+  const cel = { przod: 0, tyl: 0 };
+  const przyciski = { zl: "v-zl", bez: "v-bez", roz: "v-roz" };
+  function ustawWidok(v) {
+    widok = v;
+    for (const [k, id] of Object.entries(przyciski)) document.getElementById(id).setAttribute("aria-pressed", String(k === v));
+    grupy.tyl.visible = v !== "bez";
+    cel.przod = v === "roz" ? 45 : 0;
+    cel.tyl = v === "roz" ? -45 : 0;
+    if (v === "bez") {  // widok od strony otwartego tyłu
+      camera.position.set(-90, -110, -170);
+      controls.target.copy(srodek);
+    }
+  }
+  function przelaczModuly() {
+    modulyWidoczne = !modulyWidoczne;
+    grupy.moduly.visible = modulyWidoczne;
+    document.getElementById("t-mod").setAttribute("aria-pressed", String(modulyWidoczne));
+  }
+  document.getElementById("v-zl").onclick = () => ustawWidok("zl");
+  document.getElementById("v-bez").onclick = () => ustawWidok("bez");
+  document.getElementById("v-roz").onclick = () => ustawWidok("roz");
+  document.getElementById("t-mod").onclick = przelaczModuly;
+  document.getElementById("reset").onclick = () => { ustawWidok(widok === "bez" ? "zl" : widok); odFrontu(); };
+
+  const ruch = matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 0.15;
+  (function klatka() {
+    for (const k of ["przod", "tyl"]) grupy[k].position.z += (cel[k] - grupy[k].position.z) * ruch;
+    controls.update();
+    renderer.render(scene, camera);
+    requestAnimationFrame(klatka);
+  })();
+})();
+</script>
