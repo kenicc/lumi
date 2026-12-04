@@ -6,6 +6,31 @@
 
 Model `lumi_v3.scad` (OpenSCAD) przenosi projekt **lumi_p_v2.2** (Creality Print, 23.11.2026) i dopasowuje go do części. Pinout wszystkich modułów: [../pinout/pinout.png](../pinout/pinout.png).
 
+## Wersja z 04.12: ekran za płytą, wszystko z zapasem
+
+**Ekran nie wchodził w otwór.** Otwór był liczony dla ramki leżącej na środku obrazu, a w panelach 2,8" ramka zwykle jest przesunięta (po stronie taśmy szersza o kilka mm). Teraz:
+- **szkło leży za płytą frontu**, a okno ma wymiar obrazu + 1,5 mm z każdej strony (z fazą od frontu, żeby krawędź nie zasłaniała obrazu z boku). Położenie ramki na płytce przestaje mieć znaczenie, liczy się tylko położenie obrazu (C = 8, D = 7 mm);
+- płytka ekranu ma **0,8 mm luzu** w kątownikach (było 0,3);
+- między szkłem a płytą idzie taśma piankowa 0,5 mm.
+
+Jeśli wolisz szkło równo z frontem (ramka w otworze, jak w v2.2): ustaw `ekran_montaz = "w_otworze"` i wpisz `rama_lewo`, `rama_dol` - odległość od lewej i dolnej krawędzi płytki do krawędzi szklanej ramki.
+
+**Najpierw wydrukuj `test_ekranu.stl`** (ok. 20 min): kawałek płyty z oknem i kątownikami. Jeśli moduł ekranu w nim pasuje, front też będzie pasował.
+
+![Próbka ekranu od środka](test_ekranu.png)
+
+**Luzy pod druk FDM** (otwory wychodzą zwykle 0,2-0,3 mm mniejsze):
+
+| Co | Luz z każdej strony |
+| --- | --- |
+| nasadki przycisków w otworach | 0,45 mm (było 0,3) |
+| płytka ekranu w kątownikach | 0,8 mm (było 0,3) |
+| kołnierz tyłu we froncie | 0,4 mm (było 0,2) |
+| otwory USB-C | 13 x 7 mm (wtyczka ma ok. 12 x 6,5) |
+| oś enkodera | otwór 7,8 mm na gwint M7 |
+
+**Części z zapasem 1 mm:** model sprawdza kolizje tak, jakby każdy moduł był o 1 mm większy z każdej strony niż w tabeli. Żeby to się zmieściło, prototyp urósł do 127 x 86 x 41 mm (był 126 x 80 x 37).
+
 ## Wersja z 02.12: większa z lewej, wszystkie komponenty w środku
 
 ![Rozmieszczenie części](uklad.png)
@@ -19,8 +44,8 @@ Gdy coś jest nie tak, w konsoli pojawia się `UWAGA: ...`.
 
 | Wariant | Wymiary | Co w środku |
 | --- | --- | --- |
-| **prototyp** | **126 x 80 x 37 mm** | moduły z Allegro: ESP32 na goldpinach, SIM800L, 18650, TP4056, enkoder, DS3231 |
-| docelowy | 108 x 80 x 22,5 mm | własna płytka PCB i płaski akumulator (bez zapasu z lewej) |
+| **prototyp** | **127 x 86 x 41 mm** (z gałką enkodera 142 mm szerokości) | moduły z Allegro: ESP32 na goldpinach, SIM800L, 18650, TP4056, enkoder, DS3231 |
+| docelowy | 109 x 80 x 22,5 mm | własna płytka PCB i płaski akumulator (bez zapasu z lewej) |
 
 **Dlaczego szersza z lewej (+18 mm w prototypie):** listwa 9 pinów ekranu jest przy lewej krawędzi płytki. Wtyki Dupont wbite prosto w tył weszłyby w przewody ESP32. Dlatego w prototypie listwa jest kątowa (piny w lewo), a wtyki leżą płasko w pasie przy lewej ścianie. Wystarcza też miejsca na gniazda USB-C w lewej ścianie.
 
@@ -28,20 +53,20 @@ Gdy coś jest nie tak, w konsoli pojawia się `UWAGA: ...`.
 
 | Część | Wymiary przyjęte w modelu | Położenie | Głębokość od frontu |
 | --- | --- | --- | --- |
-| Ekran 2,8" ST7789 | płytka 81 x 55, moduł 7 mm | za oknem | 0,5-7,5 mm |
-| Listwa ekranu (kątowa + Dupont) | 16 mm w lewo od płytki | pas przy lewej ścianie | 6-9 mm |
-| Paski z przyciskami 12 x 12 | płytka uniwersalna | prawa kolumna i dolny rząd | 11-15 mm |
-| **YD-ESP32-S3** | 69 x 25,5 mm | środek-lewo, USB-C w lewej ścianie | elementy do dna, piny z wtykami w stronę frontu: 12,5-34 mm |
-| **Ogniwo 18650 w koszyczku** | 77 x 21 x 20 mm | na dole, za dolnym rzędem | 15-35 mm |
-| **TP4056 (USB-C)** | 27,5 x 17 mm | lewy górny róg, gniazdo w lewej ścianie | 17-22 mm |
-| **SIM800L** | 23 x 25 mm (+ piny z wtykami) | prawy górny róg, elementy do dna | 13,5-35 mm |
-| Antena SIM800L (sprężynka) | ok. 17 x 6 mm | w prawo od SIM800L | 29-35 mm |
-| Kondensatory 2 x 1000 µF | śr. 10 x 16 mm, na leżąco | obok SIM800L | 14,5-24,5 mm |
-| DS3231 mini | 22 x 15 x 12 mm | u góry, środek | 14,5-26,5 mm |
-| Głośnik 8 Ω | śr. 28 x 5 mm | przy dnie, prawa część, pod kratką | 30-35 mm |
-| **Enkoder KY-040** | płytka 32 x 19 mm | przy prawej ścianie, oś przez ścianę (M7) | 15,5-34,5 mm |
+| Ekran 2,8" ST7789 | płytka 81 x 55, moduł 7 mm | szkłem za płytą frontu, okno = obraz + 1,5 mm | 2,5-9,5 mm |
+| Listwa ekranu (kątowa + Dupont) | 16 mm w lewo od płytki | pas przy lewej ścianie | 8,3-10,9 mm |
+| Paski z przyciskami 12 x 12 | płytka uniwersalna | prawa kolumna i dolny rząd | 10,7-14,8 mm |
+| **YD-ESP32-S3** | 69 x 25,5 mm | środek-lewo, USB-C w lewej ścianie | elementy do dna, piny z wtykami w stronę frontu: 15,7-37 mm |
+| **Ogniwo 18650 w koszyczku** | 77 x 21 x 20 mm | na dole, za dolnym rzędem | 19-39 mm |
+| **TP4056 (USB-C)** | 27,5 x 17 mm | lewy górny róg, gniazdo w lewej ścianie | 17,5-22,5 mm |
+| **SIM800L** | 23 x 25 mm (+ piny z wtykami) | prawy górny róg, elementy do dna | 16,7-38,6 mm |
+| Antena SIM800L (sprężynka) | ok. 17 x 6 mm | w prawo od SIM800L | 32,6-38,6 mm |
+| Kondensatory 2 x 1000 µF | śr. 10 x 16 mm, na leżąco | obok SIM800L | 18,5-28,5 mm |
+| DS3231 mini | 22 x 15 x 12 mm | u góry, środek | 18,5-30,5 mm |
+| Głośnik 8 Ω | śr. 28 x 5 mm | przy dnie, prawa część, pod kratką | 34-39 mm |
+| **Enkoder KY-040** | płytka 32 x 19 mm | przy prawej ścianie, oś przez ścianę (M7) | 18,5-37,5 mm |
 | Przycisk zasilania 6 x 6 | na kawałku płytki 12 x 12 | pod górną ścianą, z lewej | 20-32 mm |
-| Mikrofon | śr. 9,7 mm | za otworem obok prawej kolumny | 2-9 mm |
+| Mikrofon | śr. 9,7 mm | za otworem obok prawej kolumny | 2-8,8 mm |
 
 ### Otwory w ścianach (liczone od części)
 
@@ -69,18 +94,20 @@ Moduły z Allegro różnią się między sprzedawcami. Popraw sekcję `komponent
 | `enk`, `enk_wys` | płytka enkodera; od ściany do tylnej strony płytki | 32 x 19; 9 |
 | `rtc` | DS3231 z baterią | 22 x 15 x 12 |
 | `gl_d`, `gl_h` | głośnik: średnica i grubość | 28 x 5 |
-| `aktywny_off`, `rama` | ekran: położenie obrazu i ramka | 8 / 7; 70 x 50 (zmierzone) |
+| `aktywny_off` | ekran: od lewego-dolnego rogu płytki do lewego-dolnego rogu **świecącego obrazu** | 8 / 7 (zmierzone) - od tego zależy okno |
+| `rama_lewo`, `rama_dol` | tylko dla `ekran_montaz = "w_otworze"`: od lewej/dolnej krawędzi płytki do szklanej ramki | nie zmierzone |
 | `lewy_zapas` | pas przy lewej ścianie | 18 mm (listwa kątowa + Dupont); przy przewodach lutowanych wystarczy 8 |
 
 ## Pliki
 
 | Plik | Druk |
 | --- | --- |
+| **`test_ekranu.stl`** | **wydrukuj najpierw**: próbka okna i kątowników ekranu, ok. 20 min |
 | `przod_prototyp.stl` / `przod_docelowy.stl` | frontem w dół, bez podpór |
 | `tyl_prototyp.stl` / `tyl_docelowy.stl` | dnem w dół, bez podpór |
 | `przyciski.stl` | 6 nasadek, wierzchem w dół (wspólne dla obu wariantów) |
-| `galka.stl` | gałka enkodera (śr. 22 mm, żebrowana, ze znacznikiem): czołem w dół, bez podpór. Oś KY-040 6 mm z płaskim ścięciem; z tyłu wgłębienie na nakrętkę M7. Z gałką prototyp ma 141 mm szerokości |
-| **`lumi_v3_prototyp.3mf`** | front, tył, nasadki i gałka jako 4 osobne obiekty, już ułożone do druku na stole 220 x 220 mm (Creality Print, Orca, Bambu Studio) |
+| `galka.stl` | gałka enkodera (śr. 22 mm, żebrowana, ze znacznikiem): czołem w dół, bez podpór. Oś KY-040 6 mm z płaskim ścięciem; z tyłu wgłębienie na nakrętkę M7. Z gałką prototyp ma 142 mm szerokości |
+| **`lumi_v3_prototyp.3mf`** | front, tył, nasadki i gałka jako 4 osobne obiekty, już ułożone do druku na stole 220 x 220 mm (front i tył obrócone obok siebie) (Creality Print, Orca, Bambu Studio) |
 
 Podgląd 3D w przeglądarce (obracanie, bez tyłu, rozsunięta, moduły w środku): `podglad3d/index.html`. Pliki podglądu i 3MF odtwarza `python3 eksport.py` po każdej zmianie modelu.
 
@@ -91,7 +118,7 @@ Podgląd 3D w przeglądarce (obracanie, bez tyłu, rozsunięta, moduły w środk
 ## Składanie prototypu
 
 1. **Nasadki** włóż od środka frontu.
-2. **Ekran:** przylutuj listwę **kątową** (piny w lewo, równolegle do płytki). Włóż moduł ramką w otwór frontu, między kątowniki, płytką na podkładki. W prototypie miejsce na dociski z tyłu zajmują moduły, więc **przyklej płytkę do podkładek klejem na gorąco w 3 narożnikach**.
+2. **Ekran:** przylutuj listwę **kątową** (piny w lewo, równolegle do płytki). Na brzeg szklanej ramki (poza świecącym obrazem) naklej cienką taśmę piankową. Włóż moduł szkłem do płyty frontu, między kątowniki; obraz ma wypaść równo w oknie. W prototypie miejsce na dociski z tyłu zajmują moduły, więc **przyklej płytkę do kątowników klejem na gorąco w 3 narożnikach**.
 3. **Przyciski 12 x 12** przylutuj do dwóch pasków płytki uniwersalnej w położeniach otworów (środek obudowy w 0,0, patrząc od frontu):
    - prawa kolumna: x 49,3, y 28,6 / 9,5 / -9,6;
    - dolny rząd: y -29,7, x -33,3 / 0 / 33,3.
@@ -106,11 +133,12 @@ Podgląd 3D w przeglądarce (obracanie, bez tyłu, rozsunięta, moduły w środk
    - enkoder gwintem przez prawą ścianę, przykręcony nakrętką;
    - głośnik nad kratką (klej albo taśma piankowa).
 6. **Przewody** według [pinoutu](../pinout/pinout.png). Kondensatory 1000 µF przylutuj tuż przy SIM800L.
-7. Zamknij tył 4 wkrętami M3 x 28.
+7. Zamknij tył 4 wkrętami M3 x 30 (wariant docelowy: M3 x 12).
 
 ## Polecenia
 
 ```
+openscad -D 'czesc="test_ekranu"' -o test_ekranu.stl lumi_v3.scad
 openscad -D 'czesc="przod"' -D 'wariant="prototyp"' -o przod_prototyp.stl lumi_v3.scad
 openscad -D 'czesc="tyl"' -D 'wariant="prototyp"' -o tyl_prototyp.stl lumi_v3.scad
 openscad -D 'czesc="przod"' -D 'wariant="docelowy"' -o przod_docelowy.stl lumi_v3.scad

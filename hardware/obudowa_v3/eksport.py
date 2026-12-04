@@ -108,17 +108,28 @@ def main():
             p = pathlib.Path(d) / f"{czesc}_druk.stl"
             scad(czesc, p)
             obj.append((nazwa, trojkaty(p.read_text())))
-        rozm = [[max(pt[k] for t in tris for pt in t) - min(pt[k] for t in tris for pt in t) for k in range(2)] for _, tris in obj]
-        # układanie półkami: kolejne części w rzędzie, póki mieszczą się w 220 mm
-        x, y, wys_rzedu, plan = 4.0, 4.0, 0.0, []
-        for (nazwa, tris), (sx, sy) in zip(obj, rozm):
-            if x + sx > 216:
-                x, y, wys_rzedu = 4.0, y + wys_rzedu + 6, 0.0
-            plan.append((nazwa, tris, (x, y)))
-            x += sx + 8
-            wys_rzedu = max(wys_rzedu, sy)
-        if y + wys_rzedu > 216:
-            print(f"UWAGA: części zajmują {y + wys_rzedu:.0f} mm - nie zmieszczą się na stole 220 mm")
+        def obroc(tris):  # 90 stopni wokół osi Z (obrót, nie odbicie - część zostaje sobą)
+            return [[(-pt[1], pt[0], pt[2]) for pt in t] for t in tris]
+
+        def rozmiar(tris):
+            return [max(pt[k] for t in tris for pt in t) - min(pt[k] for t in tris for pt in t) for k in range(2)]
+
+        def uloz(obiekty):  # półkami: kolejne części w rzędzie, póki mieszczą się w 220 mm
+            x, y, wys_rzedu, plan = 4.0, 4.0, 0.0, []
+            for nazwa, tris in obiekty:
+                sx, sy = rozmiar(tris)
+                if x + sx > 216:
+                    x, y, wys_rzedu = 4.0, y + wys_rzedu + 6, 0.0
+                plan.append((nazwa, tris, (x, y)))
+                x += sx + 8
+                wys_rzedu = max(wys_rzedu, sy)
+            return plan, y + wys_rzedu
+
+        plan, zajete = uloz(obj)
+        if zajete > 216:  # front i tył obrócone obok siebie, reszta pod nimi
+            plan, zajete = uloz([(n, obroc(t)) if n in ("Front", "Tyl") else (n, t) for n, t in obj])
+        if zajete > 216:
+            print(f"UWAGA: części zajmują {zajete:.0f} mm - nie zmieszczą się na stole 220 mm")
         trzy_mf(plan, TU / "lumi_v3_prototyp.3mf")
     print("zapisano", OUT, "i", TU / "lumi_v3_prototyp.3mf")
 
