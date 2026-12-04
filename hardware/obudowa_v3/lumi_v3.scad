@@ -82,9 +82,11 @@ kol_y0 = H / 2 - sciana - pcb_luz - kolnierz_wysieg - kol_h / 2;
 kol_y = [for (i = [0 : 2]) kol_y0 - i * (kol_h + przerwa)];
 dol_y = -H / 2 + sciana + pcb_luz + kolnierz_wysieg + dol_h / 2;
 dol_x = [for (i = [-1 : 1]) i * (dol_w + przerwa)];           // Muzyka, Dom, Dzwoń (wyśrodkowane na obudowie)
-pas_y = (kol_y[2] - kol_h / 2 - kolnierz_wysieg + dol_y + dol_h / 2 + kolnierz_wysieg) / 2;
-mikrofon = [kol_x + 4, pas_y, 1.6];
-dioda = [kol_x - 3, pas_y, 1.0];
+// Mikrofon w wolnym pasie z lewej strony frontu, pod listwą ekranu (między prawą kolumną a dolnym
+// rzędem jest tylko ok. 1 mm - kapsuła 9,7 mm się tam nie mieści). Prototyp nie ma diody, więc bez otworu.
+mik_d = 9.7;
+listwa_y0 = (pcb_y0 + pcb_y1) / 2 - listwa_n * 2.54 / 2;
+mikrofon = [(-W / 2 + sciana + pcb_x0) / 2, listwa_y0 - zapas_kolizji - 1 - mik_d / 2, 1.6];
 sruby = [for (sx = [-1, 1], sy = [-1, 1]) [sx * (W / 2 - 3.9), sy * (H / 2 - 3.9)]];
 r_otwor = 2.7; r_okno = 0.6;
 faza_frontu = 1.3;
@@ -160,17 +162,33 @@ komponenty = [
   ["DS3231", sim_x - 18.5 - 3 - rtc[0], yt - 0.3 - rtc[1], z_dno - 20.5, rtc[0], rtc[1], rtc[2], "#7a7a7a"],
   ["Przycisk zasilania", zas_x - zas[0] / 2, yt - zas[1], zas_z - zas[2] / 2, zas[0], zas[1], zas[2], "#999999"],
   ["Glosnik", gl_c[0] - gl_d / 2, gl_c[1] - gl_d / 2, z_dno - gl_h, gl_d, gl_d, gl_h, "#303030", "o"],  // "o" = okrągły
+  ["Mikrofon", mikrofon[0] - mik_d / 2, mikrofon[1] - mik_d / 2, plyta, mik_d, mik_d, 6.8, "#222222"],
   ["Enkoder KY-040", xr - enk_wys, enk_c[0] - enk[1] / 2, enk_c[1] - enk[0] / 2, enk_wys, enk[1], enk[0], "#5a6a7a"],
 ];
+// Ustalenie modułów w tyle obudowy (z = od frontu). Gniazda USB-C są w lewej ścianie, więc wkładanie
+// wtyczki pcha płytkę w głąb - ogranicznik na drugim końcu ESP32 przejmuje tę siłę.
+esp_x1 = xl + 0.3 + esp[0];
+esp_oparcie_z = esp_z + 0.6;      // ogranicznik obejmuje 0,6 mm krawędzi płytki
+mocowania = prototyp ? [
+  ["Ogranicznik ESP32", esp_x1 + 0.4, esp_y + 3, esp_oparcie_z, 1.6, esp[1] - 6, z_dno - esp_oparcie_z, "#bbbbbb"],
+  ["Prowadnica ESP32", xl + 0.3 + 10, esp_y + esp[1] + 0.4, esp_oparcie_z, 6, 1.2, z_dno - esp_oparcie_z, "#bbbbbb"],
+  ["Prowadnica ESP32", esp_x1 - 8, esp_y + esp[1] + 0.4, esp_oparcie_z, 6, 1.2, z_dno - esp_oparcie_z, "#bbbbbb"],
+  // niska listwa między koszyczkiem a ESP32: przechodzi pod elementami ESP32
+  ["Listwa 18650", bat_x + 5, yb + 0.3 + bat[1] + 0.1, z_dno - 1.8, bat[0] - 10, 1.0, 1.8, "#bbbbbb"],
+] : [];
 // stałe elementy obudowy i przedniej strony (też nie mogą kolidować z komponentami)
 struktury = concat(
   [["Modul ekranu", pcb_x0, pcb_y0, szklo_z, ekran_pcb[0], ekran_pcb[1], ekran_modul_h, "#111111"],
    ["Pasek kolumny", kol_pasek[0], kol_pasek[1], plytka_z, kol_pasek[2], kol_pasek[3], pcb_t + nozki, "#3c7a3c"],
    ["Pasek dolny", dol_pasek[0], dol_pasek[1], plytka_z, dol_pasek[2], dol_pasek[3], pcb_t + nozki, "#3c7a3c"],
-   ["Mikrofon", mikrofon[0] - 4.9, mikrofon[1] - 4.9, plyta, 9.8, 9.8, 6.8, "#222222"]],
+   ],
+  // przyciski: nasadka w otworze + przycisk 12 x 12 do paska (żeby nic za frontem na nie nie wpadło)
+  [for (y = kol_y) ["Przycisk", kol_x - kol_w / 2 - kolnierz_wysieg, y - kol_h / 2 - kolnierz_wysieg, plyta, kol_w + 2 * kolnierz_wysieg, kol_h + 2 * kolnierz_wysieg, plytka_z - plyta, "#888888"]],
+  [for (x = dol_x) ["Przycisk", x - dol_w / 2 - kolnierz_wysieg, dol_y - dol_h / 2 - kolnierz_wysieg, plyta, dol_w + 2 * kolnierz_wysieg, dol_h + 2 * kolnierz_wysieg, plytka_z - plyta, "#888888"]],
   [for (s = sruby) ["Slupek wkretu", s[0] - 3.2, s[1] - 3.2, 0, 6.4, 6.4, GL, "#cccccc"]],
   [for (p = kol_dociski) ["Docisk kolumny", p[0] - 2.5, p[1] - 2.5, plytka_z + pcb_t, 5, 5, GL - plytka_z - pcb_t, "#cccccc"]],
-  [for (p = dol_slupki) ["Slupek paska", p[0] - 2.75, p[1] - 2.75, plyta, 5.5, 5.5, plytka_z - plyta, "#cccccc"]]
+  [for (p = dol_slupki) ["Slupek paska", p[0] - 2.75, p[1] - 2.75, plyta, 5.5, 5.5, plytka_z - plyta, "#cccccc"]],
+  mocowania
 );
 wszystko = concat(komponenty, struktury);
 
@@ -257,7 +275,7 @@ module przod_uklad() {
     }
     for (y = kol_y) translate([kol_x, y, -0.1]) linear_extrude(plyta + 0.2) zaokr2d([kol_w, kol_h], r_otwor);
     for (x = dol_x) translate([x, dol_y, -0.1]) linear_extrude(plyta + 0.2) zaokr2d([dol_w, dol_h], r_otwor);
-    for (h = [mikrofon, dioda]) translate([h[0], h[1], -0.1]) cylinder(h = plyta + 0.2, d = h[2]);
+    translate([mikrofon[0], mikrofon[1], -0.1]) cylinder(h = plyta + 0.2, d = mikrofon[2]);
     otwory_scian();
     for (s = sruby) translate([s[0], s[1], przod_h - 6.1]) cylinder(h = 6.2, d = 2.6);  // M3 samogwintujący
     for (p = dol_slupki) translate([p[0], p[1], plyta + 1]) cylinder(h = plytka_z, d = 1.8);  // M2 samogwintujący
@@ -303,6 +321,8 @@ module tyl() {
           if (!w_komponencie(p)) translate([p[0], p[1], 0]) cylinder(h = ge, d = 4);
         }
       }
+      // mocowania modułów (ogranicznik i prowadnice ESP32, listwa koszyczka) - od dna
+      for (m = mocowania) translate([m[1], m[2], GL - m[3] - m[6]]) cube([m[4], m[5], m[6]]);
       // dociski prawej kolumny
       g = GL - plytka_z - pcb_t;
       for (p = concat(kol_dociski, dol_dociski)) translate([p[0], p[1], 0]) difference() { cylinder(h = g, d = 5); translate([0, 0, g - 1.5]) cylinder(h = 2, d = 2); }
@@ -407,7 +427,8 @@ function kolo_pudlo(o, b) = let(r = o[4] / 2, cx = o[1] + r, cy = o[2] + r,
   dx = max(b[1] - cx, 0, cx - (b[1] + b[4])), dy = max(b[2] - cy, 0, cy - (b[2] + b[5]))) dx * dx + dy * dy < r * r;
 function nachodzi(a, b) = pudla(a, b) && (okragly(a) ? kolo_pudlo(a, b) : okragly(b) ? kolo_pudlo(b, a) : true);
 // części połączone ze sobą z natury (listwa jest przylutowana do ekranu, antena do modemu): bez zapasu
-polaczone = [["Listwa ekranu (Dupont)", "Modul ekranu"], ["SIM800L", "Antena SIM800L"]];
+polaczone = [["Listwa ekranu (Dupont)", "Modul ekranu"], ["SIM800L", "Antena SIM800L"],
+  ["ESP32-S3", "Ogranicznik ESP32"], ["ESP32-S3", "Prowadnica ESP32"], ["Koszyczek 18650", "Listwa 18650"], ["ESP32-S3", "Listwa 18650"]];
 function para(a, b) = len([for (p = polaczone) if ((p[0] == a[0] && p[1] == b[0]) || (p[0] == b[0] && p[1] == a[0])) 1]) > 0;
 kolizje = prototyp ? [for (i = [0 : len(komponenty) - 1]) for (j = [0 : len(wszystko) - 1])
   if (j > i && (para(komponenty[i], wszystko[j]) ? pudla(komponenty[i], wszystko[j], 0) : nachodzi(komponenty[i], wszystko[j])))
@@ -419,7 +440,9 @@ for (p = poza) echo(str("UWAGA: poza wnetrzem ", p));
 for (c = struktury) if (!(c[0] == "Slupek wkretu") && (c[1] < -W / 2 + sciana - 0.01 || c[1] + c[4] > W / 2 - sciana + 0.01 || c[2] < -H / 2 + sciana - 0.01 || c[2] + c[5] > H / 2 - sciana + 0.01)) echo(str("UWAGA: przez sciane ", c[0]));
 if (kol_x - kol_w / 2 - kolnierz_wysieg < pcb_x0 + ekran_pcb[0] + 0.2) echo("UWAGA: kolumna przyciskow nad plytka ekranu");
 if (dol_y + dol_h / 2 + kolnierz_wysieg > pcb_y0 - 0.2) echo("UWAGA: dolny rzad pod plytka ekranu");
-if (kol_y[2] - kol_h / 2 - kolnierz_wysieg < dol_y + dol_h / 2 + kolnierz_wysieg + 0.4) echo("UWAGA: kolumna nachodzi na dolny rzad");
+// między dolnym przyciskiem kolumny a Dzwoń taki sam odstęp jak między pozostałymi (żeby nie
+// nacisnąć dwóch naraz); kolumna i dolny rząd zachodzą na siebie w poziomie
+if (kol_y[2] - kol_h / 2 < dol_y + dol_h / 2 + przerwa - 0.01) echo("UWAGA: kolumna nachodzi na dolny rzad (odstep przyciskow < przerwa)");
 if (okno_c[0] - okno[0] / 2 < pcb_x0 - 0.2 || okno_c[0] + okno[0] / 2 > pcb_x0 + ekran_pcb[0] + 0.2) echo("UWAGA: ramka ekranu wychodzi poza plytke w poziomie");
 if (okno_c[1] - okno[1] / 2 < pcb_y0 - 0.2 || okno_c[1] + okno[1] / 2 > pcb_y0 + ekran_pcb[1] + 0.2) echo("UWAGA: ramka ekranu wychodzi poza plytke w pionie");
 for (o = otwory) if (o[2] - o[4] / 2 < przod_h + 0.8 && o[2] + o[4] / 2 > przod_h - 0.8) echo(str("UWAGA: otwor na laczeniu frontu z tylem: ", o));

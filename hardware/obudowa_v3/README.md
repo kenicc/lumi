@@ -37,7 +37,13 @@ Jeśli wolisz szkło równo z frontem (ramka w otworze, jak w v2.2): ustaw `ekra
   - wysokość 78: prawa kolumna przycisków wchodzi na dolny rząd;
   - głębokość 38: enkoder (płytka 19 mm) wchodzi na paski z przyciskami.
 
-Żeby się zmniejszyła, głośnik stoi obok koszyczka 18650 (nie nad nim), a SIM800L tuż obok paska prawej kolumny. Po zmianie wymiarów części: `python3 minimalizuj.py --zapisz`, potem `python3 eksport.py`.
+Żeby się zmniejszyła, głośnik stoi obok koszyczka 18650 (nie nad nim), a SIM800L tuż obok paska prawej kolumny.
+
+**Moduły mają oparcie w tyle obudowy:**
+- ESP32: dwie prowadnice wzdłuż górnej krawędzi i **ogranicznik** na końcu naprzeciw USB-C - przy wkładaniu wtyczki płytka nie ucieknie w głąb;
+- koszyczek 18650: niska listwa (1,8 mm) od strony ESP32, przechodzi pod jego elementami.
+
+**Mikrofon** jest z lewej strony frontu: między prawą kolumną a dolnym rzędem jest tylko kilka mm, a kapsuła ma 9,7 mm. Kontrola kolizji obejmuje teraz też przyciski (nasadka z przyciskiem 12 x 12), a dolny przycisk kolumny i Dzwoń dzieli taki sam odstęp 3 mm jak pozostałe. Po zmianie wymiarów części: `python3 minimalizuj.py --zapisz`, potem `python3 eksport.py`.
 
 ## Wersja z 02.12: większa z lewej, wszystkie komponenty w środku
 
@@ -74,7 +80,7 @@ Gdy coś jest nie tak, w konsoli pojawia się `UWAGA: ...`.
 | Głośnik 8 Ω | śr. 28 x 5 mm | przy dnie, obok koszyczka 18650 (prawy dół), pod kratką | 31,5-36,5 mm |
 | **Enkoder KY-040** | płytka 32 x 19 mm | przy prawej ścianie, oś przez ścianę (M7) | 16-35 mm |
 | Przycisk zasilania 6 x 6 | na kawałku płytki 12 x 12 | pod górną ścianą, z lewej | 21-31 mm |
-| Mikrofon | śr. 9,7 mm | za otworem obok prawej kolumny | 2-8,8 mm |
+| Mikrofon | śr. 9,7 mm | z lewej strony frontu, pod listwą ekranu (otwór 1,6 mm) | 2-8,8 mm |
 
 ### Otwory w ścianach (liczone od części)
 
@@ -134,10 +140,10 @@ Podgląd 3D w przeglądarce (obracanie, bez tyłu, rozsunięta, moduły w środk
    W pasku prawej kolumny **zetnij prawy górny róg** (około 8 x 8 mm), bo jest tam słupek wkrętu.
 4. **Dolny pasek** przykręć dwoma wkrętami **M2 x 6** do słupków za skrajnymi przyciskami. Prawa kolumna leży na półce, a docisk z tyłu przytrzyma ją po zamknięciu.
 5. **Tył:**
-   - koszyczek 18650 na taśmie dwustronnej przy dolnej ścianie;
-   - ESP32 elementami do dna, gniazdami USB-C w otwory lewej ściany;
+   - koszyczek 18650 na taśmie dwustronnej przy dolnej ścianie, za niską listwą w dnie;
+   - ESP32 elementami do dna, gniazdami USB-C w otwory lewej ściany, górną krawędzią przy dwóch prowadnicach. Drugi koniec płytki opiera się o **ogranicznik** w dnie: przy wkładaniu wtyczki USB-C płytka nie ucieknie w głąb;
    - SIM800L w prawym górnym rogu;
-   - TP4056 gniazdem w otwór lewej ściany;
+   - TP4056 gniazdem w otwór lewej ściany, przyklejony klejem na gorąco (gniazdo musi wytrzymać wkładanie wtyczki; ogranicznika nie ma, bo obok stoi DS3231);
    - enkoder gwintem przez prawą ścianę, przykręcony nakrętką;
    - głośnik nad kratką (klej albo taśma piankowa).
 6. **Przewody** według [pinoutu](../pinout/pinout.png). Kondensatory 1000 µF przylutuj tuż przy SIM800L.
