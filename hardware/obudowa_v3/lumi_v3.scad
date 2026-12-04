@@ -12,6 +12,8 @@ czesc = "zlozenie";
 wariant = "prototyp";            // "prototyp": moduły z Allegro, głęboki tył | "docelowy": własna płytka, tył 7,5 mm
 $fn = 56;
 prototyp = wariant == "prototyp";
+// zapas_kolizji: części mogą być o tyle większe niż w tabeli (z każdej strony), a dalej się zmieszczą
+zapas_kolizji = 1.0;
 
 // ---------- moduł ekranu (Allegro, oferta 18880632600) ----------
 ekran_pcb = [81.0, 55.0];        // płytka modułu, poziomo, piny po lewej
@@ -43,11 +45,16 @@ listwa_x = 1.3;                  // oś pinów od lewej krawędzi płytki
 listwa_n = 9;
 dupont_dl = 14 + 2.5;            // wtyk 14 mm + plastik listwy
 // Zapas z lewej: prototyp mieści listwę kątową z wtykami Dupont; docelowa płytka ma złącze taśmowe.
-lewy_zapas = prototyp ? 18 : 0;
+// = wtyk Dupont z listwą + zapas kolizji + 0,3 mm do ściany (wynika z części, nie zaokrąglony)
+lewy_zapas = prototyp ? dupont_dl - listwa_x + zapas_kolizji + 0.3 : 0;
 
 // ---------- styl i przyciski z projektu v2.2 ----------
 // prototyp wyższy o 6 mm: moduły z Allegro mają rozrzut wymiarów, lepiej za duża niż za mała
-H = prototyp ? 86 : 80; R = 8;
+// Wysokość i głębokość prototypu: najmniejsze, przy których wszystko się mieści z zapasem -
+// wyszukuje je minimalizuj.py (próbuje coraz mniejsze i sprawdza kolizje tego modelu)
+H_prototyp = 79;
+tyl_h_prototyp = 23.5;
+H = prototyp ? H_prototyp : 80; R = 8;
 przod_h = 15;
 plyta = 2.0;
 sciana = 1.8;                    // ściany frontu
@@ -86,7 +93,7 @@ tyl_v22 = 7.5;
 kolnierz_tylu = 1.39;
 luz_tylu = 0.4;                  // kołnierz tyłu we froncie, z każdej strony (było 0,2 - za ciasno na FDM)
 
-tyl_h = prototyp ? 26.0 : tyl_v22;   // prototyp: ESP32 na goldpinach z wtykami, 18650, enkoder
+tyl_h = prototyp ? tyl_h_prototyp : tyl_v22;   // prototyp: ESP32 na goldpinach z wtykami, 18650, enkoder
 tyl_dno = 2.0;
 GL = przod_h + tyl_h;            // cała grubość
 z_dno = GL - tyl_dno;            // wewnętrzna powierzchnia dna tyłu (od frontu)
@@ -107,7 +114,9 @@ dol_pasek = [-(dol_x[2] + dol_w / 2 + kolnierz_wysieg + dol_zapas), dol_y - dol_
 // (docelowy: bez koszyczka, więc jak wcześniej - dociski od dna między przyciskami)
 dol_slupki = prototyp ? [for (s = [-1, 1]) [s * (dol_x[2] + dol_w / 2 + kolnierz_wysieg + 3), dol_y]] : [];
 dol_dociski = prototyp ? [] : [[(dol_x[0] + dol_x[1]) / 2, dol_y], [(dol_x[1] + dol_x[2]) / 2, dol_y]];
-kol_dociski = [[kol_x + 6, (kol_y[0] + kol_y[1]) / 2], [kol_x - 3, kol_y[2] - kol_h / 2 + 1]];
+// dociski prawej kolumny: między górnym a środkowym i między środkowym a dolnym przyciskiem
+// (niżej, pod dolnym przyciskiem, stoi głośnik)
+kol_dociski = [[kol_x + 6, (kol_y[0] + kol_y[1]) / 2], [kol_x - 3, (kol_y[1] + kol_y[2]) / 2]];
 
 // ---------- komponenty prototypu (ZMIERZ i popraw, jeśli Twoje są inne) ----------
 // [nazwa, x0, y0, z0, dx, dy, dz, kolor]; z od frontu. Wymiary typowych modułów z Allegro/AliExpress.
@@ -116,7 +125,7 @@ xr = W / 2 - sciana_tylu;
 yt = H / 2 - sciana_tylu;
 yb = -H / 2 + sciana_tylu;
 esp = [69.0, 25.5];              // YD-ESP32-S3 N16R8 (klon DevKitC-1), USB-C x2 na krótkim boku
-odstep = 2.5;                     // między sąsiednimi modułami
+odstep = zapas_kolizji + 0.3;     // między sąsiednimi modułami
 esp_y = -H / 2 + sciana_tylu + 0.3 + 21.0 + odstep;  // nad koszyczkiem 18650
 // przednia powierzchnia płytki: elementy w stronę dna (2 mm od niego), piny z Dupontami w stronę frontu
 esp_z = GL - tyl_dno - 2.0 - 3.2 - 1.6;
@@ -126,14 +135,18 @@ tp_y = esp_y + 25.5 + odstep; tp_z = przod_h + 2.5;   // nad ESP32; gniazdo w ty
 bat = [77.0, 21.0, 20.0];        // koszyczek 18650 (ogniwo 65 x 18,5)
 bat_x = sruby[0][0] + 3.2 + 1.5; // obok słupka wkrętu
 sim = [23.0, 25.0];              // SIM800L (płytka; gniazdo SIM i piny od spodu)
-sim_x = 13.5;
+// SIM800L tuż na lewo od paska prawej kolumny: jego wtyki Dupont sięgają głębokości paska
+sim_x = kol_pasek[0] - zapas_kolizji - 0.3 - sim[0];
 gl_d = 28; gl_h = 5.0;           // głośnik 8 Ω 0,5 W
-gl_c = [34.0, esp_y + 14.5];     // na wysokości ESP32, w prawej części, z dala od docisku kolumny
 enk = [19.0, 32.0];              // KY-040: płytka 32 x 19 (stoi przy prawej ścianie, oś przez ścianę)
 enk_c = [esp_y + 9.0, GL - tyl_dno - 1.5 - 19.0 / 2];   // środek osi: [y, z]; płytka 1,5 mm od dna
 enk_wys = 9.0;                   // od ściany do tylnej strony płytki enkodera (korpus 6,5 + płytka + zapas)
+// głośnik: obok koszyczka 18650 (w prawo od niego, przed enkoderem), przy dolnej ścianie -
+// nad koszyczkiem zabierałby wysokość (prawa strona: głośnik + SIM800L jeden nad drugim)
+gl_c = [((bat_x + bat[0] + odstep) + (xr - enk_wys - odstep)) / 2, yb + 0.3 + gl_d / 2];
 rtc = [22.0, 15.0, 12.0];        // DS3231 mini z baterią
-zas_x = -45.0;                   // przycisk zasilania 6x6 na kawałku płytki pod górną ścianą
+zas = [10.0, 5.5, 10.0];         // przycisk 6x6 na kawałku płytki 10 x 10 (x, y = z przyciskiem, z)
+zas_x = -45.0;                   // przycisk zasilania pod górną ścianą
 zas_z = przod_h + 11.0;
 
 komponenty = [
@@ -145,7 +158,7 @@ komponenty = [
   ["Antena SIM800L", sim_x + sim[0], yt - 0.3 - sim[1] + 15.0, z_dno - 6.4, 17.0, 6.0, 6.0, "#b06060"],
   ["Kondensatory 2x1000uF", sim_x - 18.5, yt - 0.3 - 21.0, z_dno - 20.5, 16.0, 21.0, 10.0, "#5a3d8a"],
   ["DS3231", sim_x - 18.5 - 3 - rtc[0], yt - 0.3 - rtc[1], z_dno - 20.5, rtc[0], rtc[1], rtc[2], "#7a7a7a"],
-  ["Przycisk zasilania", zas_x - 6, yt - 5.5, zas_z - 6, 12, 5.5, 12, "#999999"],
+  ["Przycisk zasilania", zas_x - zas[0] / 2, yt - zas[1], zas_z - zas[2] / 2, zas[0], zas[1], zas[2], "#999999"],
   ["Glosnik", gl_c[0] - gl_d / 2, gl_c[1] - gl_d / 2, z_dno - gl_h, gl_d, gl_d, gl_h, "#303030", "o"],  // "o" = okrągły
   ["Enkoder KY-040", xr - enk_wys, enk_c[0] - enk[1] / 2, enk_c[1] - enk[0] / 2, enk_wys, enk[1], enk[0], "#5a6a7a"],
 ];
@@ -387,8 +400,6 @@ else if (czesc == "wnetrze") { zlozenie(true); if (prototyp) czesci(komponenty);
 else zlozenie();
 
 // ---------- kontrola ----------
-// zapas_kolizji: części mogą być o tyle większe niż w tabeli (z każdej strony), a dalej się zmieszczą
-zapas_kolizji = 1.0;
 function pudla(a, b, m = zapas_kolizji) = a[1] - m < b[1] + b[4] && b[1] < a[1] + a[4] + m && a[2] - m < b[2] + b[5] && b[2] < a[2] + a[5] + m && a[3] - m < b[3] + b[6] && b[3] < a[3] + a[6] + m;
 // okrągła część (głośnik): koło wpisane w podstawę zamiast całego prostokąta
 function okragly(c) = len(c) > 8 && c[8] == "o";

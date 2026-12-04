@@ -29,7 +29,15 @@ Jeśli wolisz szkło równo z frontem (ramka w otworze, jak w v2.2): ustaw `ekra
 | otwory USB-C | 13 x 7 mm (wtyczka ma ok. 12 x 6,5) |
 | oś enkodera | otwór 7,8 mm na gwint M7 |
 
-**Części z zapasem 1 mm:** model sprawdza kolizje tak, jakby każdy moduł był o 1 mm większy z każdej strony niż w tabeli. Żeby to się zmieściło, prototyp urósł do 127 x 86 x 41 mm (był 126 x 80 x 37).
+**Części z zapasem 1 mm:** model sprawdza kolizje tak, jakby każdy moduł był o 1 mm większy z każdej strony niż w tabeli.
+
+**Najmniejsza obudowa, w której to się mieści: 126 x 79 x 38,5 mm.** Wymiary nie są zgadywane:
+- szerokość wynika z części: ściany + listwa ekranu z wtykiem (16,5 mm) + płytka ekranu + kolumna przycisków;
+- wysokość i głębokość wyszukuje `python3 minimalizuj.py` - próbuje coraz mniejsze i sprawdza kolizje modelu. Mniejsza się nie da:
+  - wysokość 78: prawa kolumna przycisków wchodzi na dolny rząd;
+  - głębokość 38: enkoder (płytka 19 mm) wchodzi na paski z przyciskami.
+
+Żeby się zmniejszyła, głośnik stoi obok koszyczka 18650 (nie nad nim), a SIM800L tuż obok paska prawej kolumny. Po zmianie wymiarów części: `python3 minimalizuj.py --zapisz`, potem `python3 eksport.py`.
 
 ## Wersja z 02.12: większa z lewej, wszystkie komponenty w środku
 
@@ -44,7 +52,7 @@ Gdy coś jest nie tak, w konsoli pojawia się `UWAGA: ...`.
 
 | Wariant | Wymiary | Co w środku |
 | --- | --- | --- |
-| **prototyp** | **127 x 86 x 41 mm** (z gałką enkodera 142 mm szerokości) | moduły z Allegro: ESP32 na goldpinach, SIM800L, 18650, TP4056, enkoder, DS3231 |
+| **prototyp** | **126 x 79 x 38,5 mm** (z gałką enkodera 141 mm szerokości) | moduły z Allegro: ESP32 na goldpinach, SIM800L, 18650, TP4056, enkoder, DS3231 |
 | docelowy | 109 x 80 x 22,5 mm | własna płytka PCB i płaski akumulator (bez zapasu z lewej) |
 
 **Dlaczego szersza z lewej (+18 mm w prototypie):** listwa 9 pinów ekranu jest przy lewej krawędzi płytki. Wtyki Dupont wbite prosto w tył weszłyby w przewody ESP32. Dlatego w prototypie listwa jest kątowa (piny w lewo), a wtyki leżą płasko w pasie przy lewej ścianie. Wystarcza też miejsca na gniazda USB-C w lewej ścianie.
@@ -56,16 +64,16 @@ Gdy coś jest nie tak, w konsoli pojawia się `UWAGA: ...`.
 | Ekran 2,8" ST7789 | płytka 81 x 55, moduł 7 mm | szkłem za płytą frontu, okno = obraz + 1,5 mm | 2,5-9,5 mm |
 | Listwa ekranu (kątowa + Dupont) | 16 mm w lewo od płytki | pas przy lewej ścianie | 8,3-10,9 mm |
 | Paski z przyciskami 12 x 12 | płytka uniwersalna | prawa kolumna i dolny rząd | 10,7-14,8 mm |
-| **YD-ESP32-S3** | 69 x 25,5 mm | środek-lewo, USB-C w lewej ścianie | elementy do dna, piny z wtykami w stronę frontu: 15,7-37 mm |
-| **Ogniwo 18650 w koszyczku** | 77 x 21 x 20 mm | na dole, za dolnym rzędem | 19-39 mm |
+| **YD-ESP32-S3** | 69 x 25,5 mm | środek-lewo, USB-C w lewej ścianie | elementy do dna, piny z wtykami w stronę frontu: 13,2-34,5 mm |
+| **Ogniwo 18650 w koszyczku** | 77 x 21 x 20 mm | na dole, za dolnym rzędem | 16,5-36,5 mm |
 | **TP4056 (USB-C)** | 27,5 x 17 mm | lewy górny róg, gniazdo w lewej ścianie | 17,5-22,5 mm |
-| **SIM800L** | 23 x 25 mm (+ piny z wtykami) | prawy górny róg, elementy do dna | 16,7-38,6 mm |
-| Antena SIM800L (sprężynka) | ok. 17 x 6 mm | w prawo od SIM800L | 32,6-38,6 mm |
-| Kondensatory 2 x 1000 µF | śr. 10 x 16 mm, na leżąco | obok SIM800L | 18,5-28,5 mm |
-| DS3231 mini | 22 x 15 x 12 mm | u góry, środek | 18,5-30,5 mm |
-| Głośnik 8 Ω | śr. 28 x 5 mm | przy dnie, prawa część, pod kratką | 34-39 mm |
-| **Enkoder KY-040** | płytka 32 x 19 mm | przy prawej ścianie, oś przez ścianę (M7) | 18,5-37,5 mm |
-| Przycisk zasilania 6 x 6 | na kawałku płytki 12 x 12 | pod górną ścianą, z lewej | 20-32 mm |
+| **SIM800L** | 23 x 25 mm (+ piny z wtykami) | prawy górny róg, elementy do dna | 14,2-36,1 mm |
+| Antena SIM800L (sprężynka) | ok. 17 x 6 mm | w prawo od SIM800L | 30,1-36,1 mm |
+| Kondensatory 2 x 1000 µF | śr. 10 x 16 mm, na leżąco | obok SIM800L | 16-26 mm |
+| DS3231 mini | 22 x 15 x 12 mm | u góry, środek | 16-28 mm |
+| Głośnik 8 Ω | śr. 28 x 5 mm | przy dnie, obok koszyczka 18650 (prawy dół), pod kratką | 31,5-36,5 mm |
+| **Enkoder KY-040** | płytka 32 x 19 mm | przy prawej ścianie, oś przez ścianę (M7) | 16-35 mm |
+| Przycisk zasilania 6 x 6 | na kawałku płytki 12 x 12 | pod górną ścianą, z lewej | 21-31 mm |
 | Mikrofon | śr. 9,7 mm | za otworem obok prawej kolumny | 2-8,8 mm |
 
 ### Otwory w ścianach (liczone od części)
@@ -106,7 +114,7 @@ Moduły z Allegro różnią się między sprzedawcami. Popraw sekcję `komponent
 | `przod_prototyp.stl` / `przod_docelowy.stl` | frontem w dół, bez podpór |
 | `tyl_prototyp.stl` / `tyl_docelowy.stl` | dnem w dół, bez podpór |
 | `przyciski.stl` | 6 nasadek, wierzchem w dół (wspólne dla obu wariantów) |
-| `galka.stl` | gałka enkodera (śr. 22 mm, żebrowana, ze znacznikiem): czołem w dół, bez podpór. Oś KY-040 6 mm z płaskim ścięciem; z tyłu wgłębienie na nakrętkę M7. Z gałką prototyp ma 142 mm szerokości |
+| `galka.stl` | gałka enkodera (śr. 22 mm, żebrowana, ze znacznikiem): czołem w dół, bez podpór. Oś KY-040 6 mm z płaskim ścięciem; z tyłu wgłębienie na nakrętkę M7. Z gałką prototyp ma 141 mm szerokości |
 | **`lumi_v3_prototyp.3mf`** | front, tył, nasadki i gałka jako 4 osobne obiekty, już ułożone do druku na stole 220 x 220 mm (front i tył obrócone obok siebie) (Creality Print, Orca, Bambu Studio) |
 
 Podgląd 3D w przeglądarce (obracanie, bez tyłu, rozsunięta, moduły w środku): `podglad3d/index.html`. Pliki podglądu i 3MF odtwarza `python3 eksport.py` po każdej zmianie modelu.
@@ -133,7 +141,7 @@ Podgląd 3D w przeglądarce (obracanie, bez tyłu, rozsunięta, moduły w środk
    - enkoder gwintem przez prawą ścianę, przykręcony nakrętką;
    - głośnik nad kratką (klej albo taśma piankowa).
 6. **Przewody** według [pinoutu](../pinout/pinout.png). Kondensatory 1000 µF przylutuj tuż przy SIM800L.
-7. Zamknij tył 4 wkrętami M3 x 30 (wariant docelowy: M3 x 12).
+7. Zamknij tył 4 wkrętami M3 x 28 (wariant docelowy: M3 x 12).
 
 ## Polecenia
 
