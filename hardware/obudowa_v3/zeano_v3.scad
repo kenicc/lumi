@@ -93,15 +93,18 @@ faza_frontu = 1.3;
 kratka_x = [16.7, 21.7, 26.7, 31.7, 36.7, 41.7]; kratka_w = 2.4; kratka_z = 10.4; kratka_h = 5.8;
 tyl_v22 = 7.5;
 kolnierz_tylu = 1.39;
-luz_tylu = 0.4;                  // kołnierz tyłu we froncie, z każdej strony (było 0,2 - za ciasno na FDM)
-luz_slupka = 0.6;                // kołnierz tyłu do słupków wkrętów frontu (wcześniej nachodził na nie o 0,8 mm)
-faza_kolnierza = 0.6;            // ścięcie górnej krawędzi kołnierza - naprowadza go do frontu
+// Złączenie frontu z tyłem: luzy celowo duże - lepiej lekki luz niż części, które się nie złożą
+// (ustawienie trzymają 4 wkręty M3, nie wcisk kołnierza)
+luz_tylu = 0.7;                  // kołnierz tyłu do ścian frontu, z każdej strony (było 0,2, potem 0,4)
+luz_slupka = 1.2;                // kołnierz tyłu do słupków wkrętów frontu (do 05.12 nachodził na nie o 0,8 mm)
+faza_kolnierza = 0.8;            // ścięcie górnej krawędzi kołnierza - naprowadza go do frontu
+luz_kolnierza = 1.0;             // kołnierz omija o tyle każdą część w swojej strefie (paski przycisków, moduły)
 
 tyl_h = prototyp ? tyl_h_prototyp : tyl_v22;   // prototyp: ESP32 na goldpinach z wtykami, 18650, enkoder
 tyl_dno = 2.0;
 GL = przod_h + tyl_h;            // cała grubość
 z_dno = GL - tyl_dno;            // wewnętrzna powierzchnia dna tyłu (od frontu)
-luz = 0.45;                      // luz nasadki w otworze z każdej strony (druk FDM: otwory wychodzą mniejsze)
+luz = 0.5;                       // luz nasadki w otworze z każdej strony (druk FDM: otwory wychodzą mniejsze)
 wystaje = 1.6;
 kolnierz = 1.4;
 sw_h = 7.3;                      // przycisk 12x12 THT: od płytki do wierzchu popychacza
@@ -120,6 +123,7 @@ dol_slupki = prototyp ? [for (s = [-1, 1]) [s * (dol_x[2] + dol_w / 2 + kolnierz
 dol_dociski = prototyp ? [] : [[(dol_x[0] + dol_x[1]) / 2, dol_y], [(dol_x[1] + dol_x[2]) / 2, dol_y]];
 // dociski prawej kolumny: między górnym a środkowym i między środkowym a dolnym przyciskiem
 // (niżej, pod dolnym przyciskiem, stoi głośnik)
+docisk_luz = 0.5;                // dociski pasków krótsze o tyle; szczelinę wypełnia taśma piankowa 1 mm na czubku
 kol_dociski = [[kol_x + 6, (kol_y[0] + kol_y[1]) / 2], [kol_x - 3, (kol_y[1] + kol_y[2]) / 2]];
 
 // ---------- komponenty prototypu (ZMIERZ i popraw, jeśli Twoje są inne) ----------
@@ -311,6 +315,7 @@ module tyl() {
         skorupa(tyl_h, W, H, R);
         translate([0, 0, tyl_dno]) skorupa(tyl_h, W - 2 * sciana_tylu, H - 2 * sciana_tylu, R - sciana_tylu);
       }
+      difference() {
       translate([0, 0, tyl_h]) intersection() {
         difference() {
           skorupa_faza(kolnierz_tylu + 1, W - 2 * sciana - 2 * luz_tylu, H - 2 * sciana - 2 * luz_tylu, R - sciana, faza_kolnierza);
@@ -322,6 +327,12 @@ module tyl() {
           translate([0, 0, 5]) cube([W - 2 * 8, H, 10], center = true);
           translate([0, 0, 5]) cube([W, H - 2 * 6.3, 10], center = true);
         }
+      }
+        // kołnierz wchodzi 2,4 mm we front - tam leżą m.in. paski z przyciskami (z lutem i przewodami);
+        // wycięcie wokół każdej części ze strefy kołnierza, z zapasem luz_kolnierza
+        k = luz_kolnierza;
+        for (c = wszystko) if (c[0] != "Slupek wkretu" && c[3] < przod_h + k && c[3] + c[6] > przod_h - kolnierz_tylu - 1 - k)
+          translate([c[1] - k, c[2] - k, GL - c[3] - c[6] - k]) cube([c[4] + 2 * k, c[5] + 2 * k, c[6] + 2 * k]);
       }
       for (s = sruby) translate([s[0], s[1], 0]) cylinder(h = tyl_h, d = 6.4);
       // dociski narożników płytki ekranu
@@ -335,7 +346,7 @@ module tyl() {
       // mocowania modułów (ogranicznik i prowadnice ESP32, listwa koszyczka) - od dna
       for (m = mocowania) translate([m[1], m[2], GL - m[3] - m[6]]) cube([m[4], m[5], m[6]]);
       // dociski prawej kolumny
-      g = GL - plytka_z - pcb_t;
+      g = GL - plytka_z - pcb_t - docisk_luz;
       for (p = concat(kol_dociski, dol_dociski)) translate([p[0], p[1], 0]) difference() { cylinder(h = g, d = 5); translate([0, 0, g - 1.5]) cylinder(h = 2, d = 2); }
     }
     for (s = sruby) translate([s[0], s[1], -0.1]) {
@@ -427,6 +438,11 @@ else if (czesc == "galka_zl") galka_zl();
 else if (czesc == "galka") translate([0, 0, galka_h]) rotate([180, 0, 0]) galka();  // do druku czołem w dół
 else if (czesc == "tyl") tyl();
 else if (czesc == "kolizja_zl") intersection() { translate([0, 0, GL]) rotate([0, 180, 0]) przod(); tyl(); }  // ma być puste
+// to samo z tyłem przesuniętym o 0,5 mm w 4 strony: puste = wszędzie co najmniej 0,5 mm luzu w bok
+else if (czesc == "kolizja_luz_zl") intersection() {
+  translate([0, 0, GL]) rotate([0, 180, 0]) przod();
+  for (d = [[0.5, 0], [-0.5, 0], [0, 0.5], [0, -0.5]]) translate([d[0], d[1], 0]) tyl();
+}
 else if (czesc == "przyciski") przyciski();
 else if (czesc == "wnetrze") { zlozenie(true); if (prototyp) czesci(komponenty); }
 else zlozenie();

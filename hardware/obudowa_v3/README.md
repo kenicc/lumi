@@ -8,13 +8,33 @@ Model `zeano_v3.scad` (OpenSCAD) przenosi projekt **zeano_p_v2.2** (Creality Pri
 
 ## Poprawka z 05.12: front i tył się nie składały
 
-**Przyczyna:** kołnierz tyłu (ten, który wchodzi we front) na krótkich bokach dochodził za blisko narożników i nachodził o ok. 0,8 mm na słupki wkrętów M3 frontu. Kołnierz opierał się o 4 słupki i tył nie wchodził.
+**Przyczyna:** kołnierz tyłu, czyli rant wchodzący 2,4 mm we front, zahaczał o kilka rzeczy:
+- nachodził ok. 0,8 mm na 4 słupki wkrętów M3 frontu (w narożnikach);
+- trafiał w paski z przyciskami (lut, przewody) przy prawej i dolnej ścianie;
+- trafiał we wtyki Dupont od ESP32 i SIM800L, które sięgają za linię łączenia.
 
-**Poprawka w modelu:** kołnierz omija słupki z luzem 0,6 mm (`luz_slupka`), a jego górna krawędź jest ścięta o 0,6 mm (`faza_kolnierza`), co ułatwia wprowadzenie. `eksport.py` sprawdza teraz złożenie: jeśli front i tył w złożeniu mają choć trochę wspólnej objętości, eksport kończy się błędem.
+**Teraz luzy są celowo duże.** Lepiej lekki luz niż części, które się nie złożą. Ustawienie trzymają 4 wkręty M3, a nie wcisk.
 
-**Wystarczy przedrukować tył** (`tyl_prototyp.stl`, albo nowy `zeano_v3_prototyp.3mf`). Front się nie zmienił.
+| Co | Luz |
+| --- | --- |
+| kołnierz tyłu do ścian frontu | 0,7 mm z każdej strony (było 0,4) |
+| kołnierz do słupków wkrętów | 1,2 mm |
+| kołnierz do pasków przycisków, wtyków i modułów | 1 mm (kołnierz jest w tych miejscach wycięty) |
+| górna krawędź kołnierza | faza 0,8 mm, sama się naprowadza |
+| dociski paska prawej kolumny | 0,5 mm krótsze; na czubek naklej kawałek taśmy piankowej 1 mm |
+| nasadki przycisków w otworach | 0,5 mm (było 0,45) |
 
-**Jeśli tył jest już wydrukowany:** na lewym i prawym (krótkim) boku tyłu kołnierz to dwa języczki. Każdy skróć nożykiem albo pilnikiem o ok. 2 mm na obu końcach, czyli tych przy narożnikach (4 cięcia). Potem gratuj górną krawędź kołnierza. Języczki na długich bokach nie kolidują.
+Kołnierz został na górnym boku, w dwóch odcinkach na lewym boku i w jednym na prawym, co w zupełności wystarcza do ustawienia części.
+
+**Kontrola w `eksport.py`:** przed eksportem model składa front z tyłem i sprawdza dwie rzeczy:
+- część wspólna obu połówek musi być pusta;
+- tak samo po przesunięciu tyłu o 0,5 mm w każdą z 4 stron, czyli wszędzie musi być co najmniej 0,5 mm luzu.
+
+Jeśli któryś warunek nie jest spełniony, eksport kończy się błędem. Kontrola sprawdzona na celowo za ciasnym kołnierzu (luz 0,3 mm): zgłasza błąd.
+
+**Wystarczy przedrukować tył** (`tyl_prototyp.stl`) i nasadki (`przyciski.stl`). Wszystko razem jest w `zeano_v3_prototyp.3mf`. **Front się nie zmienił.**
+
+Taśma piankowa na dociskach: 0,5 mm szczeliny dla tolerancji wydruku i płytki. Pianka ją wypełnia, więc pasek nie lata przy wciskaniu przycisków. Bez pianki obudowa też się złoży, tylko przyciski kolumny będą miały lekki luz.
 
 ## Wersja z 04.12: ekran za płytą, wszystko z zapasem
 
@@ -33,10 +53,9 @@ Jeśli wolisz szkło równo z frontem (ramka w otworze, jak w v2.2): ustaw `ekra
 
 | Co | Luz z każdej strony |
 | --- | --- |
-| nasadki przycisków w otworach | 0,45 mm (było 0,3) |
+| nasadki przycisków w otworach | 0,5 mm (było 0,3) |
 | płytka ekranu w kątownikach | 0,8 mm (było 0,3) |
-| kołnierz tyłu we froncie | 0,4 mm (było 0,2) |
-| kołnierz tyłu do słupków wkrętów frontu | 0,6 mm (wcześniej nachodził 0,8 mm) |
+| kołnierz tyłu we froncie | 0,7 mm (było 0,2) - szczegóły w poprawce z 05.12 |
 | otwory USB-C | 13 x 7 mm (wtyczka ma ok. 12 x 6,5) |
 | oś enkodera | otwór 7,8 mm na gwint M7 |
 

@@ -90,11 +90,12 @@ def sprawdz_zlozenie(d):
     wkrętów frontu - tak było do 05.12 i wydruku nie dało się złożyć)."""
     for wariant in ["prototyp", "docelowy"]:
         p = pathlib.Path(d) / f"kolizja_{wariant}.stl"
-        scad("kolizja_zl", p, wariant)
-        v = objetosc(trojkaty(p.read_text()))
-        if v > 0.01:
-            raise SystemExit(f"BŁĄD: front i tył ({wariant}) nachodzą na siebie: {v:.2f} mm3 - części się nie złożą")
-        print(f"złożenie {wariant}: front i tył bez kolizji")
+        for czesc, opis in [("kolizja_zl", "nachodzą na siebie"), ("kolizja_luz_zl", "mają gdzieś mniej niż 0,5 mm luzu w bok")]:
+            scad(czesc, p, wariant)
+            v = objetosc(trojkaty(p.read_text()))
+            if v > 0.01:
+                raise SystemExit(f"BŁĄD: front i tył ({wariant}) {opis}: {v:.2f} mm3 - części mogą się nie złożyć")
+        print(f"złożenie {wariant}: front i tył bez kolizji, wszędzie co najmniej 0,5 mm luzu")
 
 
 def main():
