@@ -6,6 +6,16 @@
 
 Model `zeano_v3.scad` (OpenSCAD) przenosi projekt **zeano_p_v2.2** (Creality Print, 23.11.2026) i dopasowuje go do części. Pinout wszystkich modułów: [../pinout/pinout.png](../pinout/pinout.png).
 
+## Poprawka z 05.12: front i tył się nie składały
+
+**Przyczyna:** kołnierz tyłu (ten, który wchodzi we front) na krótkich bokach dochodził za blisko narożników i nachodził o ok. 0,8 mm na słupki wkrętów M3 frontu. Kołnierz opierał się o 4 słupki i tył nie wchodził.
+
+**Poprawka w modelu:** kołnierz omija słupki z luzem 0,6 mm (`luz_slupka`), a jego górna krawędź jest ścięta o 0,6 mm (`faza_kolnierza`), co ułatwia wprowadzenie. `eksport.py` sprawdza teraz złożenie: jeśli front i tył w złożeniu mają choć trochę wspólnej objętości, eksport kończy się błędem.
+
+**Wystarczy przedrukować tył** (`tyl_prototyp.stl`, albo nowy `zeano_v3_prototyp.3mf`). Front się nie zmienił.
+
+**Jeśli tył jest już wydrukowany:** na lewym i prawym (krótkim) boku tyłu kołnierz to dwa języczki. Każdy skróć nożykiem albo pilnikiem o ok. 2 mm na obu końcach, czyli tych przy narożnikach (4 cięcia). Potem gratuj górną krawędź kołnierza. Języczki na długich bokach nie kolidują.
+
 ## Wersja z 04.12: ekran za płytą, wszystko z zapasem
 
 **Ekran nie wchodził w otwór.** Otwór był liczony dla ramki leżącej na środku obrazu, a w panelach 2,8" ramka zwykle jest przesunięta (po stronie taśmy szersza o kilka mm). Teraz:
@@ -26,6 +36,7 @@ Jeśli wolisz szkło równo z frontem (ramka w otworze, jak w v2.2): ustaw `ekra
 | nasadki przycisków w otworach | 0,45 mm (było 0,3) |
 | płytka ekranu w kątownikach | 0,8 mm (było 0,3) |
 | kołnierz tyłu we froncie | 0,4 mm (było 0,2) |
+| kołnierz tyłu do słupków wkrętów frontu | 0,6 mm (wcześniej nachodził 0,8 mm) |
 | otwory USB-C | 13 x 7 mm (wtyczka ma ok. 12 x 6,5) |
 | oś enkodera | otwór 7,8 mm na gwint M7 |
 

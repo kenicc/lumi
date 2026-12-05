@@ -94,6 +94,8 @@ kratka_x = [16.7, 21.7, 26.7, 31.7, 36.7, 41.7]; kratka_w = 2.4; kratka_z = 10.4
 tyl_v22 = 7.5;
 kolnierz_tylu = 1.39;
 luz_tylu = 0.4;                  // kołnierz tyłu we froncie, z każdej strony (było 0,2 - za ciasno na FDM)
+luz_slupka = 0.6;                // kołnierz tyłu do słupków wkrętów frontu (wcześniej nachodził na nie o 0,8 mm)
+faza_kolnierza = 0.6;            // ścięcie górnej krawędzi kołnierza - naprowadza go do frontu
 
 tyl_h = prototyp ? tyl_h_prototyp : tyl_v22;   // prototyp: ESP32 na goldpinach z wtykami, 18650, enkoder
 tyl_dno = 2.0;
@@ -210,6 +212,13 @@ odsuniecie = 0.8;                // gałka nie trze o ścianę
 
 module zaokr2d(size, r) { offset(r) offset(-r) square(size, center = true); }
 module skorupa(h, w, hh, r) { linear_extrude(h) zaokr2d([w, hh], r); }
+// jak skorupa, ale górna krawędź ścięta o f (do kołnierza, który wchodzi w drugą część)
+module skorupa_faza(h, w, hh, r, f) {
+  hull() {
+    linear_extrude(h - f) zaokr2d([w, hh], r);
+    translate([0, 0, h - 0.01]) linear_extrude(0.01) zaokr2d([w - 2 * f, hh - 2 * f], max(r - f, 0.5));
+  }
+}
 module skorupa_frontu(h) {
   hull() {
     linear_extrude(0.01) zaokr2d([W - 2 * faza_frontu, H - 2 * faza_frontu], R - faza_frontu);
@@ -304,8 +313,10 @@ module tyl() {
       }
       translate([0, 0, tyl_h]) intersection() {
         difference() {
-          skorupa(kolnierz_tylu + 1, W - 2 * sciana - 2 * luz_tylu, H - 2 * sciana - 2 * luz_tylu, R - sciana);
+          skorupa_faza(kolnierz_tylu + 1, W - 2 * sciana - 2 * luz_tylu, H - 2 * sciana - 2 * luz_tylu, R - sciana, faza_kolnierza);
           translate([0, 0, -0.1]) skorupa(kolnierz_tylu + 1.2, W - 2 * sciana - 2 * luz_tylu - 2 * kolnierz_tylu, H - 2 * sciana - 2 * luz_tylu - 2 * kolnierz_tylu, R - sciana - 1);
+          // słupki wkrętów frontu siedzą w narożnikach - kołnierz musi je omijać
+          for (s = sruby) translate([s[0], s[1], -0.1]) cylinder(h = kolnierz_tylu + 1.2, d = 6.4 + 2 * luz_slupka);
         }
         union() {
           translate([0, 0, 5]) cube([W - 2 * 8, H, 10], center = true);
@@ -415,6 +426,7 @@ else if (czesc == "ekran_zl") ekran_zl();
 else if (czesc == "galka_zl") galka_zl();
 else if (czesc == "galka") translate([0, 0, galka_h]) rotate([180, 0, 0]) galka();  // do druku czołem w dół
 else if (czesc == "tyl") tyl();
+else if (czesc == "kolizja_zl") intersection() { translate([0, 0, GL]) rotate([0, 180, 0]) przod(); tyl(); }  // ma być puste
 else if (czesc == "przyciski") przyciski();
 else if (czesc == "wnetrze") { zlozenie(true); if (prototyp) czesci(komponenty); }
 else zlozenie();

@@ -80,9 +80,27 @@ def trzy_mf(obiekty, path):
         z.writestr("3D/3dmodel.model", "\n".join(xml))
 
 
+def objetosc(tris):
+    return abs(sum(a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0])
+                   for a, b, c in tris)) / 6
+
+
+def sprawdz_zlozenie(d):
+    """Front i tył złożone razem nie mogą mieć wspólnej objętości (np. kołnierz tyłu na słupkach
+    wkrętów frontu - tak było do 05.12 i wydruku nie dało się złożyć)."""
+    for wariant in ["prototyp", "docelowy"]:
+        p = pathlib.Path(d) / f"kolizja_{wariant}.stl"
+        scad("kolizja_zl", p, wariant)
+        v = objetosc(trojkaty(p.read_text()))
+        if v > 0.01:
+            raise SystemExit(f"BŁĄD: front i tył ({wariant}) nachodzą na siebie: {v:.2f} mm3 - części się nie złożą")
+        print(f"złożenie {wariant}: front i tył bez kolizji")
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as d:
+        sprawdz_zlozenie(d)
         log = ""
         for czesc in ["przod_zl", "tyl", "szare_zl", "dzwon_zl", "ekran_zl", "galka_zl"]:
             p = pathlib.Path(d) / f"{czesc}.stl"
