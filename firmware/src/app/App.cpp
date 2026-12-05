@@ -35,8 +35,8 @@
 #include "../ui/Icons.h"
 #include "../ui/Ui.h"
 
-LV_FONT_DECLARE(lumi_b20);
-LV_FONT_DECLARE(lumi_r20);
+LV_FONT_DECLARE(zeano_b20);
+LV_FONT_DECLARE(zeano_r20);
 
 namespace app {
 
@@ -264,7 +264,7 @@ void startReadyReminder() {
 
 long remChecked = -1;  // ostatnia sprawdzona minuta (od 1970)
 // Kopia w pamięci RTC: przeżywa restart (watchdog, spadek napięcia), więc przypomnienie z minuty, w
-// której LUMI się restartowało, też zostanie pokazane. Suma kontrolna odrzuca śmieci po włączeniu zasilania.
+// której Zeano się restartowało, też zostanie pokazane. Suma kontrolna odrzuca śmieci po włączeniu zasilania.
 #ifndef RTC_NOINIT_ATTR
 #define RTC_NOINIT_ATTR
 #endif
@@ -497,7 +497,7 @@ void onKey(Key k, Ev type) {
     return;
   }
 
-  // menu ustawień na samym LUMI ma własne sterowanie (rolka i przyciski przesuwają, Dom = wstecz)
+  // menu ustawień na samym Zeano ma własne sterowanie (rolka i przyciski przesuwają, Dom = wstecz)
   if (scr == Screen::Service && call.phase == Phase::None && k != Key::Power) {
     if (type == Ev::KeyShort || type == Ev::KeyLong) audio::sound(audio::Sound::Key);
     if (localsetup::onKey(k, type)) go(haveConfig ? Screen::Home : Screen::Unpaired);
@@ -744,11 +744,11 @@ bool loadFile(const char* path, cfg::Config& out) {
   return true;
 }
 
-// LUMI usunięte z aplikacji: kontakty, przypomnienia i zdjęcia poprzedniej rodziny nie mogą
+// Zeano usunięte z aplikacji: kontakty, przypomnienia i zdjęcia poprzedniej rodziny nie mogą
 // zostać na urządzeniu (np. gdy trafi do kogoś innego). Sieć z pierwszego uruchomienia zostaje.
 // Nowa wersja oprogramowania jest zdrowa po 3 minutach pracy. Świeżo zainstalowana musi też połączyć
 // się z serwerem: przed restartem pobrała się przez sieć, więc sieć działała - wersja, która nie umie
-// się połączyć, nie dostałaby już żadnej poprawki. Bez połączenia przez 20 min restart (gdy LUMI nic
+// się połączyć, nie dostałaby już żadnej poprawki. Bez połączenia przez 20 min restart (gdy Zeano nic
 // nie robi); po 3 nieudanych startach ota::begin wraca do poprzedniej wersji.
 constexpr uint32_t HEALTHY_AFTER_MS = 3 * 60 * 1000UL;
 constexpr uint32_t PROOF_TIMEOUT_MS = 20 * 60 * 1000UL;
@@ -972,7 +972,7 @@ using namespace detail;
 void begin() {
   identity::begin();
   strlcpy(devId, identity::id(), sizeof devId);
-  prefs.begin("lumi", false);
+  prefs.begin("zeano", false);
   callVolume = prefs.getUChar("callVol", 7);
   ui::begin();
   bool ok = loadConfig();
@@ -997,7 +997,7 @@ void begin() {
   bool startTest = digitalRead(pins::BTN_HOME) == LOW;  // Home przytrzymany przy włączaniu = test sprzętu
   lastInput = millis();
   // zasada 5: użytkownik wie, że coś się zmieniło
-  if (ota::updatedThisBoot()) notices.push_back("LUMI ma nową wersję oprogramowania");
+  if (ota::updatedThisBoot()) notices.push_back("Zeano ma nową wersję oprogramowania");
   if (startTest) {
     render();
     selftest::start();

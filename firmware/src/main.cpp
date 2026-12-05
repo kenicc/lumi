@@ -1,4 +1,4 @@
-// LUMI Pocket - oprogramowanie prototypu (ESP32-S3)
+// Zeano Pocket - oprogramowanie prototypu (ESP32-S3)
 //
 // Zadania:
 //   rdzeń 0: pętla główna (interfejs LVGL, przyciski, logika), sieć (Wi-Fi, pogoda, konfiguracja)
@@ -71,7 +71,7 @@ void setup() {
   bus::begin();
   rtc::begin();  // godzina z zegara z baterią (jeśli jest) - zanim cokolwiek pokaże czas
   display::begin();
-#ifdef LUMI_WEB_PANEL
+#ifdef ZEANO_WEB_PANEL
   display::enableMirror();  // podgląd ekranu w panelu przeglądarki (150 KB w PSRAM)
 #endif
   input::begin();
@@ -79,13 +79,13 @@ void setup() {
   app::begin();
   panel::begin();
   // Strażnik: jeśli pętla główna zawiśnie na 15 s, urządzenie samo się zrestartuje
-  // (u seniora nikt nie naciśnie RESET, a zawieszone LUMI nie odbierze rozmowy)
+  // (u seniora nikt nie naciśnie RESET, a zawieszone Zeano nie odbierze rozmowy)
   esp_task_wdt_init(15, true);
   esp_task_wdt_add(nullptr);
-  Serial.printf("LUMI %s gotowe. Wpisz help.\n", LUMI_VARIANT);
+  Serial.printf("Zeano %s gotowe. Wpisz help.\n", ZEANO_VARIANT);
 }
 
-// Oszczędzanie energii: gdy LUMI nic nie robi (ekran zgaszony, bez rozmowy i muzyki), procesor
+// Oszczędzanie energii: gdy Zeano nic nie robi (ekran zgaszony, bez rozmowy i muzyki), procesor
 // zwalnia do 80 MHz, a ekran nie jest odświeżany. Przyciski, rolka i modem działają normalnie -
 // pierwsze naciśnięcie budzi urządzenie w ułamku sekundy.
 static bool lowPower = false;

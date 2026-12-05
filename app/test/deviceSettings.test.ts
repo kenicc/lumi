@@ -3,7 +3,7 @@ import { applySettingOp, canonicalNumber, fromLocal, sameNumber } from "@/lib/de
 import { defaultSettings } from "@/lib/schema";
 import { sample } from "./fixtures";
 
-describe("zmiany zrobione na samym LUMI", () => {
+describe("zmiany zrobione na samym Zeano", () => {
   it("numer porównywany w całości, bez względu na zapis", () => {
     expect(canonicalNumber("+48 600 100 200")).toBe("48600100200");
     expect(sameNumber("0048600100200", "600100200")).toBe(true);
@@ -33,7 +33,7 @@ describe("zmiany zrobione na samym LUMI", () => {
     expect(applySettingOp(s, { op: "ringVolume", value: s.sound.ringVolume })).toBeNull();
   });
 
-  it("parowanie zaczyna od ustawień z LUMI, bez duplikatów", () => {
+  it("parowanie zaczyna od ustawień z Zeano, bez duplikatów", () => {
     const s = fromLocal(defaultSettings(), {
       contacts: [{ id: "d1", name: "Córka", number: "605333444" }, { name: "Józef", number: "+48 601 200 300" }, { name: "Józef 2", number: "601200300" }],
       textSize: 1,

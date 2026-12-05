@@ -22,14 +22,14 @@ export default async function Messages({ params, searchParams }: { params: Promi
       <AutoRefresh />
       <Top back={{ href: `/d/${id}`, label: device.name ?? id }} />
       <h1>Wiadomości</h1>
-      <p className="dim">Krótki tekst pojawi się na LUMI na cały ekran. Gdy ktoś naciśnie „Dobrze”, zobaczysz tu godzinę przeczytania. Jeśli jesteś w kontaktach, LUMI pozwoli od razu do Ciebie oddzwonić.</p>
-      {ok === "1" && <div className="flash ok" role="status">Wysłano. LUMI pokaże wiadomość zwykle w kilkanaście sekund, najpóźniej w ciągu minuty.</div>}
+      <p className="dim">Krótki tekst pojawi się na Zeano na cały ekran. Gdy ktoś naciśnie „Dobrze”, zobaczysz tu godzinę przeczytania. Jeśli jesteś w kontaktach, Zeano pozwoli od razu do Ciebie oddzwonić.</p>
+      {ok === "1" && <div className="flash ok" role="status">Wysłano. Zeano pokaże wiadomość zwykle w kilkanaście sekund, najpóźniej w ciągu minuty.</div>}
       {err && <div className="flash err" role="alert">{err}</div>}
       <form action={sendMessage.bind(null, id)} className="card">
         <label htmlFor="text">Wiadomość</label>
         <input id="text" name="text" type="text" required maxLength={120} placeholder="np. Przyjadę o 15, nie gotuj obiadu" autoComplete="off" />
         <p className="dim small">Najwyżej 120 znaków - krótko i dużymi literami czyta się najłatwiej.</p>
-        <button className="btn primary block">Wyślij na LUMI</button>
+        <button className="btn primary block">Wyślij na Zeano</button>
       </form>
       <ul className="list card">
         {list.length === 0 && <li className="dim" style={{ padding: 8 }}>Jeszcze nie było wiadomości.</li>}

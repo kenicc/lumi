@@ -37,6 +37,6 @@ describe("summarize", () => {
     expect(summarize(a, b, "f")).toBe("dodała zdjęcie: Basia");
   });
   it("parowanie", () => {
-    expect(pairedText("f")).toBe("połączyła LUMI z aplikacją");
+    expect(pairedText("f")).toBe("połączyła Zeano z aplikacją");
   });
 });

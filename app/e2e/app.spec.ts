@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const D = "/d/LUMI-C3D4E5";
+const D = "/d/ZEANO-C3D4E5";
 
 test("lista urządzeń i pulpit z sekcją Dziś", async ({ page }) => {
   await page.goto("/");
@@ -44,17 +44,17 @@ test("przypomnienie: dodane jest na liście i w planie dnia", async ({ page }) =
 test("wiadomość: wysłana czeka na przeczytanie", async ({ page }) => {
   await page.goto(`${D}/wiadomosci`);
   await page.locator("input[name=text]").fill("Dzwonię wieczorem");
-  await page.getByRole("button", { name: "Wyślij na LUMI" }).click();
+  await page.getByRole("button", { name: "Wyślij na Zeano" }).click();
   await expect(page.locator(".flash.ok")).toContainText("Wysłano");
   await expect(page.locator("li", { hasText: "Dzwonię wieczorem" })).toContainText("czeka na przeczytanie");
 });
 
-test("wiadomość wysłana dwa razy pod rząd (podwójne stuknięcie) trafia na LUMI raz", async ({ page }) => {
+test("wiadomość wysłana dwa razy pod rząd (podwójne stuknięcie) trafia na Zeano raz", async ({ page }) => {
   await page.goto(`${D}/wiadomosci`);
   for (let k = 0; k < 2; k++) {
     await page.goto(`${D}/wiadomosci`);
     await page.locator("input[name=text]").fill("Zadzwonię o 18");
-    await page.getByRole("button", { name: "Wyślij na LUMI" }).click();
+    await page.getByRole("button", { name: "Wyślij na Zeano" }).click();
     await expect(page).toHaveURL(/ok=1/);
   }
   await page.goto(`${D}/wiadomosci`);
@@ -74,7 +74,7 @@ test("ekran główny: pora dnia znika z podglądu i trafia do historii zmian", a
 });
 
 test("API urządzenia bez sekretu jest zamknięte", async ({ request }) => {
-  const r = await request.get("/api/device/config", { headers: { "X-Lumi-Device": "LUMI-C3D4E5" } });
+  const r = await request.get("/api/device/config", { headers: { "X-Zeano-Device": "ZEANO-C3D4E5" } });
   expect(r.status()).toBe(401);
 });
 
@@ -84,7 +84,7 @@ test("propozycja kontaktu od znajomej: opiekun dodaje jednym przyciskiem", async
   await page.goto(`${D}/kontakty`);
   const sec = page.locator("section", { has: page.getByRole("heading", { name: "Propozycje od znajomych" }) });
   await expect(sec).toContainText("Pani Zosia");
-  await sec.getByRole("button", { name: "Dodaj do LUMI" }).click();
+  await sec.getByRole("button", { name: "Dodaj do Zeano" }).click();
   await expect(page.locator(".flash.ok")).toContainText("Zapisano");
   await expect(page.getByRole("heading", { name: "Propozycje od znajomych" })).toHaveCount(0);
   await expect(page.locator("li", { hasText: "Pani Zosia" }).first()).toBeVisible();

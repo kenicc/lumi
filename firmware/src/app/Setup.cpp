@@ -17,11 +17,11 @@
 #include "../ui/Icons.h"
 #include "../ui/Ui.h"
 
-LV_FONT_DECLARE(lumi_b20);
-LV_FONT_DECLARE(lumi_b24);
-LV_FONT_DECLARE(lumi_b28);
-LV_FONT_DECLARE(lumi_b48);
-LV_FONT_DECLARE(lumi_r20);
+LV_FONT_DECLARE(zeano_b20);
+LV_FONT_DECLARE(zeano_b24);
+LV_FONT_DECLARE(zeano_b28);
+LV_FONT_DECLARE(zeano_b48);
+LV_FONT_DECLARE(zeano_r20);
 
 namespace app {
 namespace detail {
@@ -137,7 +137,7 @@ std::string readConfig() {
   return s;
 }
 
-// Zapisuje zmianę na LUMI, a jeśli LUMI jest w aplikacji - wysyła ją też rodzinie (serwer nakłada
+// Zapisuje zmianę na Zeano, a jeśli Zeano jest w aplikacji - wysyła ją też rodzinie (serwer nakłada
 // ją na aktualne ustawienia, więc równoległa zmiana w aplikacji nie przepada).
 bool applyOp(const local::Op& op, std::string& err) {
   std::string out;
@@ -291,15 +291,15 @@ void renderList(lv_obj_t* col) {
       lv_obj_set_style_border_width(t, 3, 0);
       lv_obj_set_style_border_color(t, P.accent, 0);
     }
-    const lv_font_t* f = on && ui::fits(v[i].text.c_str(), &lumi_b28, w - 8) ? &lumi_b28 : &lumi_b24;  // ramka wybranej
+    const lv_font_t* f = on && ui::fits(v[i].text.c_str(), &zeano_b28, w - 8) ? &zeano_b28 : &zeano_b24;  // ramka wybranej
     oneLine(ui::label(t, f, on ? P.text : P.dim, v[i].text.c_str()), f, w);
-    if (on && !v[i].sub.empty()) oneLine(ui::label(t, &lumi_r20, P.dim, v[i].sub.c_str()), &lumi_r20, w);
+    if (on && !v[i].sub.empty()) oneLine(ui::label(t, &zeano_r20, P.dim, v[i].sub.c_str()), &zeano_r20, w);
   }
   // ile jeszcze w dół: senior widzi, że lista się nie kończy
   if (first + 3 < (int)v.size()) {
     char more[24];
     snprintf(more, sizeof more, IC_DOWN " jeszcze %d", (int)v.size() - first - 3);
-    ui::label(col, &lumi_b20, P.dim, more);
+    ui::label(col, &zeano_b20, P.dim, more);
   }
   ui::setRail(0, IC_UP, "Wyżej", ui::Tone::Neutral);
   ui::setRail(1, IC_CHECK, "Wybierz", ui::Tone::Yes);
@@ -312,14 +312,14 @@ void renderEntry(lv_obj_t* col) {
   const std::string& shown = entry;  // hasło też widać: senior wpisuje je sam, na swoim urządzeniu
   // koniec tekstu, gdy się nie mieści - widać to, co właśnie wpisujemy
   std::string tail = shown + "_";
-  while (local::utf8Len(tail) > 1 && !ui::fits(tail.c_str(), &lumi_b28, w)) {
+  while (local::utf8Len(tail) > 1 && !ui::fits(tail.c_str(), &zeano_b28, w)) {
     size_t i = 1;
     while (i < tail.size() && ((unsigned char)tail[i] & 0xC0) == 0x80) i++;
     tail.erase(0, i);
   }
   lv_obj_t* t = ui::tile(col);
   lv_obj_set_width(t, lv_pct(100));
-  ui::label(t, &lumi_b28, P.text, tail.c_str());
+  ui::label(t, &zeano_b28, P.text, tail.c_str());
   // bieżący znak duży, obok poprzedni i następny
   int n = charCount();
   auto disp = [&](int i) {
@@ -332,16 +332,16 @@ void renderEntry(lv_obj_t* col) {
   lv_obj_set_flex_flow(r, LV_FLEX_FLOW_ROW);
   lv_obj_set_flex_align(r, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER);
   lv_obj_set_style_pad_column(r, 12, 0);
-  ui::label(r, &lumi_b24, P.dim, disp(charIdx - 1).c_str());
+  ui::label(r, &zeano_b24, P.dim, disp(charIdx - 1).c_str());
   lv_obj_t* cur = ui::tile(r);
   lv_obj_set_flex_grow(cur, 0);
   lv_obj_set_size(cur, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
   lv_obj_set_style_pad_hor(cur, 14, 0);
   lv_obj_set_style_border_width(cur, 3, 0);
   lv_obj_set_style_border_color(cur, P.accent, 0);
-  ui::label(cur, &lumi_b48, P.text, disp(charIdx).c_str());
-  ui::label(r, &lumi_b24, P.dim, disp(charIdx + 1).c_str());
-  ui::label(col, &lumi_b20, P.dim, IC_HOME " usuń   " IC_PHONE " gotowe");
+  ui::label(cur, &zeano_b48, P.text, disp(charIdx).c_str());
+  ui::label(r, &zeano_b24, P.dim, disp(charIdx + 1).c_str());
+  ui::label(col, &zeano_b20, P.dim, IC_HOME " usuń   " IC_PHONE " gotowe");
   int ng;
   const Grupa* g = grupy(ng);
   if (g) {  // przyciski skaczą między grupami - na etykiecie, dokąd
@@ -548,7 +548,7 @@ void done() {
       break;
     }
     case Page::WifiPass:
-      identity::addWifi(ssid, entry);  // hasło zostaje w LUMI - nie idzie na serwer
+      identity::addWifi(ssid, entry);  // hasło zostaje w Zeano - nie idzie na serwer
       net::networksChanged();
       ui::toast(("Łączę z " + ssid).c_str());
       go(Page::Main, mainSel);
@@ -600,42 +600,42 @@ void render() {
   auto& P = ui::pal();
   auto& F = ui::fonts();
   lv_obj_t* col = ui::column(ui::content(), 4);
-  ui::label(col, &lumi_b20, P.accent, title());
+  ui::label(col, &zeano_b20, P.accent, title());
   ui::hideRails();
   if (isList()) {
     renderList(col);
   } else if (isEntry()) {
-    if (page == Page::WifiPass) ui::label(col, &lumi_r20, P.dim, ssid.c_str());
+    if (page == Page::WifiPass) ui::label(col, &zeano_r20, P.dim, ssid.c_str());
     renderEntry(col);
   } else if (page == Page::Ring) {
     lv_obj_t* t = pageTile(col);
     char b[8];
     snprintf(b, sizeof b, "%d", ringLevel);
     ui::label(t, F.huge, P.text, b);
-    ui::label(t, &lumi_r20, P.dim, "z 10");
+    ui::label(t, &zeano_r20, P.dim, "z 10");
     ui::setRail(0, IC_UP, "Głośniej", ui::Tone::Neutral);
     ui::setRail(1, IC_CHECK, "Zapisz", ui::Tone::Yes);
     ui::setRail(2, IC_DOWN, "Ciszej", ui::Tone::Neutral);
   } else if (page == Page::WifiPhone) {
     lv_obj_t* t = pageTile(col);
     qrBox(t, pairing::wifiQr(identity::id(), identity::apPassword()), 120);
-    ui::label(t, &lumi_r20, P.text, "potem 192.168.4.1");
+    ui::label(t, &zeano_r20, P.text, "potem 192.168.4.1");
     ui::setRail(2, IC_BACK, "Wróć", ui::Tone::Neutral);
   } else if (page == Page::Pair) {
     lv_obj_t* t = pageTile(col);
     net::Cloud c = net::cloud();
     if (haveConfig && C.version > 0 && c != net::Cloud::Unclaimed) {
-      ui::label(t, F.body, P.text, "LUMI jest już w aplikacji rodziny", true);
+      ui::label(t, F.body, P.text, "Zeano jest już w aplikacji rodziny", true);
     } else if (!net::wifiConnected()) {
-      ui::label(t, F.body, P.text, "Najpierw połącz LUMI z Wi-Fi", true);
+      ui::label(t, F.body, P.text, "Najpierw połącz Zeano z Wi-Fi", true);
     } else if (c == net::Cloud::Unclaimed) {
       qrBox(t, pairing::pairUrl(identity::server(), identity::id(), identity::pairCode()), 120);
       char code[24];
       snprintf(code, sizeof code, "Kod: %s", identity::pairCode());
-      ui::label(t, &lumi_r20, P.text, code);
+      ui::label(t, &zeano_r20, P.text, code);
     } else {
       ui::label(t, F.body, P.text, "Łączę z serwerem...", true);
-      ui::label(t, &lumi_r20, P.dim, net::cloudName(c), true);
+      ui::label(t, &zeano_r20, P.dim, net::cloudName(c), true);
     }
     ui::setRail(2, IC_BACK, "Wróć", ui::Tone::Neutral);
   } else if (page == Page::Info) {

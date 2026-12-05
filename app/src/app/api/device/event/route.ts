@@ -22,7 +22,7 @@ const MessageRead = z.object({
   status: z.literal("read"),
   at: z.number().int().optional(),
 });
-// zmiana zrobiona w menu LUMI (sparowane urządzenie); szczegóły sprawdza SettingOpSchema
+// zmiana zrobiona w menu Zeano (sparowane urządzenie); szczegóły sprawdza SettingOpSchema
 const Setting = z.object({ type: z.literal("setting"), op: z.string() }).passthrough();
 const Body = z.discriminatedUnion("type", [Reminder, MessageRead, Setting]);
 
@@ -50,7 +50,7 @@ export async function POST(req: Request) {
     await admin().from("messages").update({ read_at: at.toISOString() }).eq("id", e.id).eq("device_id", d.id).is("read_at", null);
     return NextResponse.json({ ok: true });
   }
-  // LUMI ponawia zdarzenie, dopóki nie dostanie odpowiedzi. Gdy odpowiedź zginęła po zapisie, ten sam
+  // Zeano ponawia zdarzenie, dopóki nie dostanie odpowiedzi. Gdy odpowiedź zginęła po zapisie, ten sam
   // wpis (ten sam czas z urządzenia co do sekundy) przyjdzie drugi raz - bez drugiego zapisu i powiadomienia.
   const row = { device_id: d.id, reminder_id: e.id, status: e.status, at: at.toISOString() };
   const { data: dup } = await admin()
@@ -69,7 +69,7 @@ export async function POST(req: Request) {
     if (r?.confirm !== false) {
       const hm = `${Math.floor(e.minute / 60)}:${String(e.minute % 60).padStart(2, "0")}`;
       await notifyDevice(d.id, {
-        title: `${d.name ?? "LUMI"}: przypomnienie bez potwierdzenia`,
+        title: `${d.name ?? "Zeano"}: przypomnienie bez potwierdzenia`,
         body: `„${e.text}” (${hm}) - nikt nie nacisnął „Zrobione”. Może warto zadzwonić.`,
       });
     }

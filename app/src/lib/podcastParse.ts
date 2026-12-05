@@ -37,7 +37,7 @@ export function parseFeed(xml: string, n: number): Episode[] {
     const url = attr(enc, "url") ?? attr(enc, "href");
     const type = attr(enc, "type") ?? "";
     if (!url || !/^https?:\/\//i.test(url)) continue;
-    if (type && !/^audio\//i.test(type)) continue;  // wideo pomijamy - LUMI gra tylko dźwięk
+    if (type && !/^audio\//i.test(type)) continue;  // wideo pomijamy - Zeano gra tylko dźwięk
     const titleRaw = item.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? "";
     const title = decode(titleRaw).slice(0, 80) || "Odcinek";
     out.push({ title, url });

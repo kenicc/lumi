@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Pliki do podglądu 3D (podglad3d/) i do druku (lumi_v3_prototyp.3mf) z lumi_v3.scad.
+"""Pliki do podglądu 3D (podglad3d/) i do druku (zeano_v3_prototyp.3mf) z zeano_v3.scad.
 
 Użycie: python3 eksport.py   (wymaga openscad; STL do druku robią polecenia z README)
 - podglad3d/*.stl: części w położeniu złożenia (binarne, małe) i to samo w czesci.json (dla strony)
 - podglad3d/moduly.json: moduły i obudowa z tych samych liczb, którymi model sprawdza kolizje
-- lumi_v3_prototyp.3mf: front, tył, nasadki i gałka enkodera jako osobne obiekty na stole 220 x 220 mm
+- zeano_v3_prototyp.3mf: front, tył, nasadki i gałka enkodera jako osobne obiekty na stole 220 x 220 mm
 """
 import base64
 import json
@@ -16,7 +16,7 @@ import tempfile
 import zipfile
 
 TU = pathlib.Path(__file__).resolve().parent
-SCAD = TU / "lumi_v3.scad"
+SCAD = TU / "zeano_v3.scad"
 OUT = TU / "podglad3d"
 
 
@@ -35,7 +35,7 @@ def trojkaty(stl_ascii):
 
 def binarny(tris, path):
     with open(path, "wb") as f:
-        f.write(b"LUMI v3".ljust(80, b" "))
+        f.write(b"Zeano v3".ljust(80, b" "))
         f.write(struct.pack("<I", len(tris)))
         for a, b, c in tris:
             u = [b[i] - a[i] for i in range(3)]
@@ -49,7 +49,7 @@ def trzy_mf(obiekty, path):
     """obiekty: [(nazwa, trojkaty, (tx, ty))] - każdy na stole od z = 0."""
     xml = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<model unit="millimeter" xml:lang="pl-PL" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02">',
-           '<metadata name="Title">LUMI v3 - prototyp</metadata><resources>']
+           '<metadata name="Title">Zeano v3 - prototyp</metadata><resources>']
     build = []
     for i, (nazwa, tris, (tx, ty)) in enumerate(obiekty, start=1):
         idx, vs, ts = {}, [], []
@@ -130,8 +130,8 @@ def main():
             plan, zajete = uloz([(n, obroc(t)) if n in ("Front", "Tyl") else (n, t) for n, t in obj])
         if zajete > 216:
             print(f"UWAGA: części zajmują {zajete:.0f} mm - nie zmieszczą się na stole 220 mm")
-        trzy_mf(plan, TU / "lumi_v3_prototyp.3mf")
-    print("zapisano", OUT, "i", TU / "lumi_v3_prototyp.3mf")
+        trzy_mf(plan, TU / "zeano_v3_prototyp.3mf")
+    print("zapisano", OUT, "i", TU / "zeano_v3_prototyp.3mf")
 
 
 if __name__ == "__main__":

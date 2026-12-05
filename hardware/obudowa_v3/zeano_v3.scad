@@ -1,11 +1,11 @@
-// LUMI Pocket - obudowa v3 na podstawie projektu lumi_p_v2.2 (Creality Print, 23.11.2026)
+// Zeano Pocket - obudowa v3 na podstawie projektu zeano_p_v2.2 (Creality Print, 23.11.2026)
 // Styl (narożniki, faza frontu, ściany, otwory przycisków, tył z kołnierzem) z v2.2; wymiary liczone
 // od części. Wersja z 02.12: zapas z lewej strony na listwę ekranu i przewody oraz pełna lista
 // komponentów prototypu z kontrolą kolizji - otwory w ścianach wynikają z położenia części.
 //
 // Układ "patrząc od frontu": x w prawo, y w górę, środek frontu w (0,0). Głębokość z liczona OD FRONTU
 // (front z = 0, dno tyłu z = przod_h + tyl_h). Te same liczby rysuje tools/uklad.py (rysunek wnętrza).
-// Eksport: openscad -D 'czesc="przod"' -o przod.stl lumi_v3.scad
+// Eksport: openscad -D 'czesc="przod"' -o przod.stl zeano_v3.scad
 //          (przod | tyl | przyciski | zlozenie | wnetrze)
 
 czesc = "zlozenie";
@@ -452,4 +452,4 @@ echo(str("UKLAD_OBUDOWA;", W, ";", H, ";", GL, ";", pcb_x0, ";", pcb_y0, ";", ok
 for (o = otwory) echo(str("UKLAD_OTWOR;", o[0], ";", o[1], ";", o[2], ";", o[3], ";", o[4]));
 dociski_ekranu = len([for (cx = [0, 1], cy = [0, 1]) if (!w_komponencie([pcb_x0 + 3 + cx * (ekran_pcb[0] - 6), pcb_y0 + 3 + cy * (ekran_pcb[1] - 6)])) 1]);
 if (len(ekran_otwory) == 0 && dociski_ekranu < 2) echo(str("INFO: dociskow ekranu z tylu: ", dociski_ekranu, " (miejsce zajete przez moduly) - plytke ekranu przyklej do podkladek klejem na goraco"));
-echo(str("LUMI v3 (", wariant, "): ", W, " x ", H, " x ", GL, " mm"));
+echo(str("Zeano v3 (", wariant, "): ", W, " x ", H, " x ", GL, " mm"));

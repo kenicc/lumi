@@ -1,7 +1,7 @@
 /*******************************************************************************
  * Size: 60 px
  * Bpp: 4
- * Opts: --bpp 4 --size 60 --no-compress --format lvgl --lv-include lvgl.h -o tools/../src/ui/fonts/lumi_d60.c --font <node_modules>/@fontsource/inter/files/inter-latin-600-normal.woff -r 0x20,0x2D,0x30-0x3A,0xB0
+ * Opts: --bpp 4 --size 60 --no-compress --format lvgl --lv-include lvgl.h -o tools/../src/ui/fonts/zeano_d60.c --font <node_modules>/@fontsource/inter/files/inter-latin-600-normal.woff -r 0x20,0x2D,0x30-0x3A,0xB0
  ******************************************************************************/
 
 #ifdef LV_LVGL_H_INCLUDE_SIMPLE
@@ -10,11 +10,11 @@
 #include "lvgl.h"
 #endif
 
-#ifndef LUMI_D60
-#define LUMI_D60 1
+#ifndef ZEANO_D60
+#define ZEANO_D60 1
 #endif
 
-#if LUMI_D60
+#if ZEANO_D60
 
 /*-----------------
  *    BITMAPS
@@ -1107,9 +1107,9 @@ static lv_font_fmt_txt_dsc_t font_dsc = {
 
 /*Initialize a public general font descriptor*/
 #if LVGL_VERSION_MAJOR >= 8
-const lv_font_t lumi_d60 = {
+const lv_font_t zeano_d60 = {
 #else
-lv_font_t lumi_d60 = {
+lv_font_t zeano_d60 = {
 #endif
     .get_glyph_dsc = lv_font_get_glyph_dsc_fmt_txt,    /*Function pointer to get glyph's data*/
     .get_glyph_bitmap = lv_font_get_bitmap_fmt_txt,    /*Function pointer to get glyph's bitmap*/
@@ -1131,5 +1131,5 @@ lv_font_t lumi_d60 = {
 
 
 
-#endif /*#if LUMI_D60*/
+#endif /*#if ZEANO_D60*/
 

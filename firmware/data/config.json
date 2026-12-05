@@ -15,7 +15,7 @@
     { "type": "fm", "name": "Jedynka", "freq": 99.4 },
     { "type": "fm", "name": "Radio Kraków", "freq": 101.6 },
     { "type": "web", "name": "Polskie Radio Chopin", "url": "http://stream.polskieradio.pl/chopin" },
-    { "type": "playlist", "name": "Piosenki od Ani", "from": "Ania", "urls": ["http://example.com/lumi/piosenka1.mp3"] }
+    { "type": "playlist", "name": "Piosenki od Ani", "from": "Ania", "urls": ["http://example.com/zeano/piosenka1.mp3"] }
   ],
   "weather": { "place": "Kraków", "lat": 50.06, "lon": 19.94 },
   "display": { "textSize": 0, "highContrast": false, "brightness": 80, "screenOffSec": 60 },

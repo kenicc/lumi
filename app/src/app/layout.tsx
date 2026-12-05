@@ -9,10 +9,10 @@ import "./globals.css";
 import { SwRegister } from "@/components/SwRegister";
 
 export const metadata: Metadata = {
-  title: "LUMI - aplikacja rodziny",
-  description: "Ustawienia LUMI Pocket dla rodziny i opiekunów",
+  title: "Zeano - aplikacja rodziny",
+  description: "Ustawienia Zeano Pocket dla rodziny i opiekunów",
   manifest: "/manifest.webmanifest",
-  appleWebApp: { capable: true, title: "LUMI", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "Zeano", statusBarStyle: "default" },
   icons: { icon: "/icons/icon-192.png", apple: "/icons/apple-touch-icon.png" },
 };
 

@@ -1,6 +1,6 @@
-// LUMI Pocket - obudowa prototypu (ekran 2,8" SPI na płytce ok. 86x50 mm, kwadratowe przyciski 12x12 THT)
+// Zeano Pocket - obudowa prototypu (ekran 2,8" SPI na płytce ok. 86x50 mm, kwadratowe przyciski 12x12 THT)
 // OpenSCAD. Wszystkie wymiary w mm. Najpierw zmierz swój moduł i popraw sekcję "ZMIERZ".
-// Eksport:  openscad -D 'czesc="przod"' -o przod.stl lumi_obudowa.scad   (przod | tyl | przyciski | zlozenie)
+// Eksport:  openscad -D 'czesc="przod"' -o przod.stl zeano_obudowa.scad   (przod | tyl | przyciski | zlozenie)
 
 czesc = "zlozenie";
 $fn = 48;

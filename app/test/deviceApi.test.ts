@@ -14,14 +14,14 @@ const { GET: photo } = await import("@/app/api/device/photo/route");
 const { GET: messages } = await import("@/app/api/device/messages/route");
 const { POST: event } = await import("@/app/api/device/event/route");
 
-const ID = "LUMI-C3D4E5";
+const ID = "ZEANO-C3D4E5";
 const SECRET = "a".repeat(64);
 const PAIR = "K7MPQ2XR";
 
 const headers = (secret = SECRET, version = 0) => ({
   Authorization: `Bearer ${secret}`,
-  "X-Lumi-Device": ID,
-  "X-Lumi-Version": String(version),
+  "X-Zeano-Device": ID,
+  "X-Zeano-Version": String(version),
   "Content-Type": "application/json",
 });
 const post = (url: string, body: unknown, h = headers()) =>
@@ -58,13 +58,13 @@ describe("API urządzenia", () => {
     expect((await r.json()).version).toBe(1);
     r = await config(get("/api/device/config", headers(SECRET, 1)));
     expect(r.status).toBe(304);
-    expect(r.headers.get("X-Lumi-Inbox")).toBe("0");
+    expect(r.headers.get("X-Zeano-Inbox")).toBe("0");
     // nowa wiadomość: 304 dalej, ale nagłówek mówi urządzeniu, że warto zapytać o wiadomości
     db.tables.messages.push({ id: 7, device_id: ID, author: "Ania", text: "Hej", created_at: new Date().toISOString(), read_at: null });
-    db.tables.messages.push({ id: 9, device_id: "LUMI-FFFFFF", author: "X", text: "cudza", created_at: new Date().toISOString(), read_at: null });
+    db.tables.messages.push({ id: 9, device_id: "ZEANO-FFFFFF", author: "X", text: "cudza", created_at: new Date().toISOString(), read_at: null });
     r = await config(get("/api/device/config", headers(SECRET, 1)));
     expect(r.status).toBe(304);
-    expect(r.headers.get("X-Lumi-Inbox")).toBe("7");
+    expect(r.headers.get("X-Zeano-Inbox")).toBe("7");
 
     r = await status(post("/api/device/status", { version: 1, battery: 76, signal: 3, registered: true, lte: false, modem: "SIM800 (2G)", operator: "Orange", sim: true, charging: false, batteryMv: 3950, wifiRssi: -60, uptime: 120, variant: "allegro", fw: "Nov 24 2026" }));
     expect(r.status).toBe(200);
@@ -76,7 +76,7 @@ describe("API urządzenia", () => {
   });
 
   it("po usunięciu z aplikacji i ponownym parowaniu wersje idą dalej, a nie od 1", async () => {
-    // LUMI ma na dysku ustawienia w wersji 15, a jego wiersz został usunięty z aplikacji
+    // Zeano ma na dysku ustawienia w wersji 15, a jego wiersz został usunięty z aplikacji
     let r: Response = await hello(post("/api/device/hello", { id: ID, secret: SECRET, pair: PAIR }, headers(SECRET, 15)));
     expect(await r.json()).toEqual({ claimed: false });
     expect(db.tables.devices[0].applied_version).toBe(15);
@@ -84,7 +84,7 @@ describe("API urządzenia", () => {
     expect(r.status).toBe(409);  // urządzenie po kilku takich odpowiedziach wraca do parowania
   });
 
-  it("serwer z niższą wersją niż LUMI (np. baza z kopii) podbija numer, zamiast odpowiadać 304", async () => {
+  it("serwer z niższą wersją niż Zeano (np. baza z kopii) podbija numer, zamiast odpowiadać 304", async () => {
     await hello(post("/api/device/hello", { id: ID, secret: SECRET, pair: PAIR }));
     db.tables.members.push({ device_id: ID, user_id: "u1", role: "guardian" });
     const { sample } = await import("./fixtures");
@@ -120,7 +120,7 @@ describe("API urządzenia", () => {
     const h = "0123456789abcdef";
     Object.assign(db.tables.devices[0], { settings: { contacts: [{ id: "a", name: "Ania", number: "600100200", color: "#3D8BFD", autoAnswer: false, photo: h }] } });
     await db.client.storage.from("photos").upload(`${ID}/${h}.565`, Buffer.alloc(18432, 7));
-    await db.client.storage.from("photos").upload(`LUMI-FFFFFF/fedcba9876543210.565`, Buffer.alloc(18432, 1));
+    await db.client.storage.from("photos").upload(`ZEANO-FFFFFF/fedcba9876543210.565`, Buffer.alloc(18432, 1));
     let r = await photo(get(`/api/device/photo?h=${h}`));
     expect(r.status).toBe(200);
     expect((await r.arrayBuffer()).byteLength).toBe(18432);
@@ -134,7 +134,7 @@ describe("API urządzenia", () => {
     await hello(post("/api/device/hello", { id: ID, secret: SECRET, pair: PAIR }));
     db.tables.messages.push(
       { id: 1, device_id: ID, author: "Ania", text: "Przyjadę o 15", created_at: new Date().toISOString(), read_at: null },
-      { id: 2, device_id: "LUMI-FFFFFF", author: "X", text: "cudza", created_at: new Date().toISOString(), read_at: null },
+      { id: 2, device_id: "ZEANO-FFFFFF", author: "X", text: "cudza", created_at: new Date().toISOString(), read_at: null },
     );
     let r: Response = await messages(get("/api/device/messages"));
     const list = await r.json();
@@ -163,11 +163,11 @@ describe("API urządzenia", () => {
     expect(db.tables.reminder_events).toHaveLength(2);
   });
 
-  it("ustawienia z menu LUMI: migawka przed parowaniem, zdarzenie po parowaniu", async () => {
+  it("ustawienia z menu Zeano: migawka przed parowaniem, zdarzenie po parowaniu", async () => {
     const local = { contacts: [{ id: "d1", name: "Córka", number: "605333444" }], textSize: 1 };
     await hello(post("/api/device/hello", { id: ID, secret: SECRET, pair: PAIR, local }));
     expect(db.tables.devices[0].local_settings).toMatchObject(local);
-    // po sparowaniu: senior dodaje osobę na LUMI, rodzina widzi to w aplikacji
+    // po sparowaniu: senior dodaje osobę na Zeano, rodzina widzi to w aplikacji
     const { sample } = await import("./fixtures");
     db.tables.members.push({ device_id: ID, user_id: "u1", role: "guardian" });
     Object.assign(db.tables.devices[0], { name: "Mama", settings: sample(), config: { version: 5 }, config_version: 5 });
@@ -177,7 +177,7 @@ describe("API urządzenia", () => {
     const dev = db.tables.devices[0] as { config_version: number; settings: { contacts: { name: string }[] }; config: { changedBy: string } };
     expect(dev.config_version).toBe(6);
     expect(dev.settings.contacts.at(-1)?.name).toBe("Wnuczka");
-    expect(dev.config.changedBy).toBe("");  // LUMI nie pokaże seniorowi jego własnej zmiany
+    expect(dev.config.changedBy).toBe("");  // Zeano nie pokaże seniorowi jego własnej zmiany
     expect(db.tables.changes.at(-1)).toMatchObject({ author: "Mama (na urządzeniu)", version: 6 });
     // ponowione (zgubiona odpowiedź): bez drugiej wersji
     r = await event(post("/api/device/event", e));
@@ -189,7 +189,7 @@ describe("API urządzenia", () => {
   });
 
   it("odrzuca zły format danych", async () => {
-    const r = await hello(post("/api/device/hello", { id: "LUMI-zz", secret: "x", pair: "1" }));
+    const r = await hello(post("/api/device/hello", { id: "ZEANO-zz", secret: "x", pair: "1" }));
     expect(r.status).toBe(400);
   });
 });

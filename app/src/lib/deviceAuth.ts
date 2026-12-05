@@ -11,11 +11,11 @@ export function safeEqualHex(a: string, b: string) {
   return x.length === y.length && timingSafeEqual(x, y);
 }
 
-export const ID_RE = /^LUMI-[0-9A-F]{6}$/;
+export const ID_RE = /^ZEANO-[0-9A-F]{6}$/;
 
-// Urządzenie podpisuje zapytania sekretem z NVS: Authorization: Bearer <sekret>, X-Lumi-Device: <id>
+// Urządzenie podpisuje zapytania sekretem z NVS: Authorization: Bearer <sekret>, X-Zeano-Device: <id>
 export async function authDevice(req: Request): Promise<DeviceRow | null> {
-  const id = req.headers.get("x-lumi-device") ?? "";
+  const id = req.headers.get("x-zeano-device") ?? "";
   const auth = req.headers.get("authorization") ?? "";
   const secret = auth.startsWith("Bearer ") ? auth.slice(7) : "";
   if (!ID_RE.test(id) || !/^[0-9a-f]{64}$/.test(secret)) return null;
@@ -25,7 +25,7 @@ export async function authDevice(req: Request): Promise<DeviceRow | null> {
   return d;
 }
 
-// Błąd bazy to nie "nikt nie dodał LUMI": urządzenie po kilku takich odpowiedziach kasuje
+// Błąd bazy to nie "nikt nie dodał Zeano": urządzenie po kilku takich odpowiedziach kasuje
 // ustawienia i wraca do parowania, więc przy błędzie rzucamy (500 = "serwer niedostępny").
 export async function isClaimed(deviceId: string) {
   const { count, error } = await admin()

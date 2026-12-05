@@ -1,4 +1,4 @@
-// Zdjęcie kontaktu w aplikacji - tylko dla osób z dostępem do tego LUMI
+// Zdjęcie kontaktu w aplikacji - tylko dla osób z dostępem do tego Zeano
 import { NextResponse } from "next/server";
 import { requireMember } from "@/lib/access";
 import { admin } from "@/lib/supabase/admin";

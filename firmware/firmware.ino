@@ -1,4 +1,4 @@
-// LUMI Pocket - plik szkicu dla Arduino IDE.
+// Zeano Pocket - plik szkicu dla Arduino IDE.
 // Cały program jest w folderze src/ (setup i loop w src/main.cpp). Ten plik musi istnieć, bo Arduino
 // IDE otwiera projekt przez plik .ino o tej samej nazwie co folder. PlatformIO go pomija.
 //

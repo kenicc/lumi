@@ -160,9 +160,9 @@ void test_cbc() {
 }
 
 void test_pairing() {
-  TEST_ASSERT_EQUAL_STRING("WIFI:T:WPA;S:LUMI-A1B2C3;P:12345678;;", pairing::wifiQr("LUMI-A1B2C3", "12345678").c_str());
+  TEST_ASSERT_EQUAL_STRING("WIFI:T:WPA;S:ZEANO-A1B2C3;P:12345678;;", pairing::wifiQr("ZEANO-A1B2C3", "12345678").c_str());
   TEST_ASSERT_EQUAL_STRING("WIFI:T:WPA;S:Dom\\;1\\:a;P:x\\\"y;;", pairing::wifiQr("Dom;1:a", "x\"y").c_str());
-  TEST_ASSERT_EQUAL_STRING("https://lumi.app/pair?d=LUMI-1&c=ABCD", pairing::pairUrl("https://lumi.app/", "LUMI-1", "ABCD").c_str());
+  TEST_ASSERT_EQUAL_STRING("https://zeano.app/pair?d=ZEANO-1&c=ABCD", pairing::pairUrl("https://zeano.app/", "ZEANO-1", "ABCD").c_str());
 }
 
 // --- kalendarz i pogoda ---

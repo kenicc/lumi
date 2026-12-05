@@ -1,7 +1,7 @@
 /*******************************************************************************
  * Size: 20 px
  * Bpp: 4
- * Opts: --bpp 4 --size 20 --no-compress --format lvgl --lv-include lvgl.h -o tools/../src/ui/fonts/lumi_r20.c --font <node_modules>/@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-400-normal.woff -r 0x20-0x7E,0xB0,0xB7,0xD3,0xF3 --font <node_modules>/@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-ext-400-normal.woff -r 0x104-0x107,0x118,0x119,0x141-0x144,0x15A,0x15B,0x179-0x17C
+ * Opts: --bpp 4 --size 20 --no-compress --format lvgl --lv-include lvgl.h -o tools/../src/ui/fonts/zeano_r20.c --font <node_modules>/@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-400-normal.woff -r 0x20-0x7E,0xB0,0xB7,0xD3,0xF3 --font <node_modules>/@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-ext-400-normal.woff -r 0x104-0x107,0x118,0x119,0x141-0x144,0x15A,0x15B,0x179-0x17C
  ******************************************************************************/
 
 #ifdef LV_LVGL_H_INCLUDE_SIMPLE
@@ -10,11 +10,11 @@
 #include "lvgl.h"
 #endif
 
-#ifndef LUMI_R20
-#define LUMI_R20 1
+#ifndef ZEANO_R20
+#define ZEANO_R20 1
 #endif
 
-#if LUMI_R20
+#if ZEANO_R20
 
 /*-----------------
  *    BITMAPS
@@ -1814,9 +1814,9 @@ static lv_font_fmt_txt_dsc_t font_dsc = {
 
 /*Initialize a public general font descriptor*/
 #if LVGL_VERSION_MAJOR >= 8
-const lv_font_t lumi_r20 = {
+const lv_font_t zeano_r20 = {
 #else
-lv_font_t lumi_r20 = {
+lv_font_t zeano_r20 = {
 #endif
     .get_glyph_dsc = lv_font_get_glyph_dsc_fmt_txt,    /*Function pointer to get glyph's data*/
     .get_glyph_bitmap = lv_font_get_bitmap_fmt_txt,    /*Function pointer to get glyph's bitmap*/
@@ -1838,5 +1838,5 @@ lv_font_t lumi_r20 = {
 
 
 
-#endif /*#if LUMI_R20*/
+#endif /*#if ZEANO_R20*/
 

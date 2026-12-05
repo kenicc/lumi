@@ -227,7 +227,7 @@ export async function renameDevice(id: string, fd: FormData) {
   redirect(p(id, "/osoby?ok=1"));
 }
 
-// Usunięcie z aplikacji: LUMI wraca do ekranu parowania przy następnym połączeniu
+// Usunięcie z aplikacji: Zeano wraca do ekranu parowania przy następnym połączeniu
 export async function deleteDevice(id: string, fd: FormData) {
   await requireMember(id, "people");
   if (str(fd, "confirm") !== id) redirect(p(id, `/osoby?err=${encodeURIComponent("Wpisz numer urządzenia, żeby potwierdzić")}`));
@@ -284,7 +284,7 @@ export async function sendMessage(id: string, fd: FormData) {
   // podwójne stuknięcie "Wyślij": senior nie powinien dostać tego samego dwa razy
   if (unread.some((m) => m.text === text && Date.now() - Date.parse(m.created_at) < MSG_DUP_MS)) redirect(p(id, "/wiadomosci?ok=1"));
   if (unread.length >= MAX_UNREAD_PER_PERSON)
-    redirect(p(id, `/wiadomosci?err=${encodeURIComponent(`Na LUMI czeka już ${MAX_UNREAD_PER_PERSON} Twoich nieprzeczytanych wiadomości`)}`));
+    redirect(p(id, `/wiadomosci?err=${encodeURIComponent(`Na Zeano czeka już ${MAX_UNREAD_PER_PERSON} Twoich nieprzeczytanych wiadomości`)}`));
   const profile = await getProfile(user.id);
   await db.from("messages").insert({ device_id: id, user_id: user.id, author: profile?.display_name ?? "Rodzina", text });
   revalidatePath(p(id, "/wiadomosci"));

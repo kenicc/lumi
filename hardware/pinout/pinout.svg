@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="2700" height="1790" font-family="Inter, DejaVu Sans, sans-serif">
 <rect width="100%" height="100%" fill="#fbfaf7"/>
-<text x="40" y="52" font-size="32" font-weight="700" fill="#1b1b1b">LUMI - pinout prototypu (YD-ESP32-S3 N16R8)</text>
-<text x="40" y="84" font-size="18" fill="#555">Widok od strony elementów, gniazda USB-C na dole. Numery GPIO z firmware/src/hw/Board.h (płytka z diodą RGB na GPIO48: flaga LUMI_DEVKIT_V10).</text>
+<text x="40" y="52" font-size="32" font-weight="700" fill="#1b1b1b">Zeano - pinout prototypu (YD-ESP32-S3 N16R8)</text>
+<text x="40" y="84" font-size="18" fill="#555">Widok od strony elementów, gniazda USB-C na dole. Numery GPIO z firmware/src/hw/Board.h (płytka z diodą RGB na GPIO48: flaga ZEANO_DEVKIT_V10).</text>
 <rect x="1100" y="150" width="500" height="1510" rx="18" fill="#1d2b44" stroke="#0f1726" stroke-width="3"/>
 <rect x="1250" y="164" width="200" height="120" rx="6" fill="#c9ccd2" stroke="#8d929b"/>
 <text x="1350" y="220" font-size="20" font-weight="700" fill="#333" text-anchor="middle">ESP32-S3</text>

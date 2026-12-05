@@ -4,7 +4,7 @@
 //   POST /api/device/hello   - rejestracja (id, sekret, kod parowania)
 //   GET  /api/device/config  - dokument konfiguracji, gdy jest nowsza wersja
 //   POST /api/device/status  - bateria, zasięg, wersja (rodzina widzi stan w aplikacji)
-// Gdy urządzenie nie zna żadnej sieci, wystawia własną (LUMI-XXXXXX) ze stroną konfiguracji Wi-Fi.
+// Gdy urządzenie nie zna żadnej sieci, wystawia własną (ZEANO-XXXXXX) ze stroną konfiguracji Wi-Fi.
 #include <string>
 #include <vector>
 
@@ -15,7 +15,7 @@ namespace net {
 
 enum class Cloud : uint8_t {
   NoWifi,        // nie zna żadnej sieci
-  Provisioning,  // wystawia sieć LUMI-XXXXXX do konfiguracji z telefonu
+  Provisioning,  // wystawia sieć ZEANO-XXXXXX do konfiguracji z telefonu
   Connecting,    // łączy z Wi-Fi
   NoServer,      // brak adresu serwera
   Offline,       // Wi-Fi jest, serwer nie odpowiada
@@ -30,13 +30,13 @@ struct Settings {
   bool weather = true;
   uint16_t syncIntervalSec = 20;
   int version = 0;
-  bool configured = false;          // są ustawienia (z aplikacji albo zrobione na samym LUMI)
+  bool configured = false;          // są ustawienia (z aplikacji albo zrobione na samym Zeano)
   std::vector<std::string> photos;  // skróty zdjęć kontaktów do pobrania
 };
 
 void begin();
 void apply(const Settings& s);
-// Wi-Fi ustawiane na samym LUMI: lista widocznych sieci (gotowa = zdarzenie Ev::WifiScan, od
+// Wi-Fi ustawiane na samym Zeano: lista widocznych sieci (gotowa = zdarzenie Ev::WifiScan, od
 // najsilniejszej) i "dodano sieć" - przerywa sieć konfiguracyjną i łączy od razu.
 void requestScan();
 std::vector<std::string> scanResults();
@@ -50,7 +50,7 @@ void refreshWeather();
 void reportSoon();  // wyślij stan przy najbliższej okazji (np. po zastosowaniu konfiguracji)
 void startProvisioning();
 void checkUpdateNow();
-// Własna sieć Wi-Fi "LUMI-PANEL" dla panelu przycisków (prototyp)
+// Własna sieć Wi-Fi "ZEANO-PANEL" dla panelu przycisków (prototyp)
 void setPanelAp(bool on);
 bool panelAp();
 

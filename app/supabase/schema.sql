@@ -1,4 +1,4 @@
--- LUMI - schemat bazy (Supabase / Postgres). Uruchom w SQL Editor nowego projektu.
+-- Zeano - schemat bazy (Supabase / Postgres). Uruchom w SQL Editor nowego projektu.
 --
 -- Zasada bezpieczeństwa: RLS włączone, a zasad (policies) brak. Przeglądarka nie czyta ani nie
 -- zapisuje tabel bezpośrednio - wszystko idzie przez serwer aplikacji (klucz serwisowy), który
@@ -13,9 +13,9 @@ create table if not exists profiles (
 );
 
 create table if not exists devices (
-  id text primary key check (id ~ '^LUMI-[0-9A-F]{6}$'),
+  id text primary key check (id ~ '^ZEANO-[0-9A-F]{6}$'),
   secret_hash text not null,          -- sha256 sekretu urządzenia
-  pair_hash text,                     -- sha256 kodu parowania z ekranu LUMI
+  pair_hash text,                     -- sha256 kodu parowania z ekranu Zeano
   name text,                          -- "Mama", "Dziadek Józef"
   settings jsonb,                     -- ustawienia edytowane w aplikacji (src/lib/schema.ts)
   config jsonb,                       -- dokument wysyłany do urządzenia
@@ -35,6 +35,11 @@ create table if not exists members (
   created_at timestamptz not null default now(),
   primary key (device_id, user_id)
 );
+-- zmiana nazwy LUMI -> Zeano: istniejąca baza dostaje nową regułę id (stare wiersze zostają,
+-- "not valid" nie sprawdza ich wstecz; nowe urządzenia muszą mieć id ZEANO-XXXXXX)
+alter table devices drop constraint if exists devices_id_check;
+alter table devices add constraint devices_id_check check (id ~ '^ZEANO-[0-9A-F]{6}$') not valid;
+
 create index if not exists members_user on members (user_id);
 
 create table if not exists invites (
@@ -68,10 +73,10 @@ alter table changes enable row level security;
 -- Zmiany schematu po pierwszej wersji (bezpieczne do ponownego uruchomienia)
 alter table devices add column if not exists fw_build int not null default 0;
 alter table devices add column if not exists offline_alerted boolean not null default false;
--- ustawienia zrobione na samym LUMI przed parowaniem (kontakty, tekst, dzwonek) - parowanie zaczyna od nich
+-- ustawienia zrobione na samym Zeano przed parowaniem (kontakty, tekst, dzwonek) - parowanie zaczyna od nich
 alter table devices add column if not exists local_settings jsonb;
 
--- Wiadomości od rodziny (krótki tekst na ekranie LUMI, z potwierdzeniem przeczytania)
+-- Wiadomości od rodziny (krótki tekst na ekranie Zeano, z potwierdzeniem przeczytania)
 create table if not exists messages (
   id bigserial primary key,
   device_id text not null references devices on delete cascade,
@@ -109,7 +114,7 @@ create table if not exists push_subscriptions (
 create index if not exists push_user on push_subscriptions (user_id);
 alter table push_subscriptions enable row level security;
 
--- Przypomnienia: co LUMI zgłosiło (potwierdzone, odłożone, bez potwierdzenia)
+-- Przypomnienia: co Zeano zgłosiło (potwierdzone, odłożone, bez potwierdzenia)
 create table if not exists reminder_events (
   id bigserial primary key,
   device_id text not null references devices on delete cascade,
@@ -121,7 +126,7 @@ create table if not exists reminder_events (
 );
 create index if not exists reminder_events_device on reminder_events (device_id, at desc);
 alter table reminder_events enable row level security;
--- 'nodata': LUMI nie dało znać o przypomnieniu (wyłączone?) - serwer zawiadomił rodzinę, raz
+-- 'nodata': Zeano nie dało znać o przypomnieniu (wyłączone?) - serwer zawiadomił rodzinę, raz
 alter table reminder_events drop constraint if exists reminder_events_status_check;
 alter table reminder_events add constraint reminder_events_status_check
   check (status in ('done', 'snoozed', 'missed', 'shown', 'nodata'));
@@ -147,7 +152,7 @@ insert into storage.buckets (id, name, public, file_size_limit)
 values ('firmware', 'firmware', true, 6291456)
 on conflict (id) do nothing;
 
--- Zdjęcia kontaktów: PRYWATNY kosz. LUMI pobiera je przez /api/device/photo (z sekretem urządzenia),
+-- Zdjęcia kontaktów: PRYWATNY kosz. Zeano pobiera je przez /api/device/photo (z sekretem urządzenia),
 -- aplikacja pokazuje je tylko członkom rodziny (/d/<id>/foto/<skrót>).
 insert into storage.buckets (id, name, public, file_size_limit)
 values ('photos', 'photos', false, 1048576)

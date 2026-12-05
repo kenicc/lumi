@@ -27,7 +27,7 @@ export default async function HomeScreen({ params, searchParams }: { params: Pro
         senior nie musi niczego czytać, żeby zadzwonić.
       </p>
       <Flash ok={ok} err={err} />
-      {/* podgląd: tak to wygląda na LUMI */}
+      {/* podgląd: tak to wygląda na Zeano */}
       <div className="card" style={{ background: "#0b0b0d", color: "#f4f1ea", border: 0, padding: 10, display: "grid", gap: 6 }}>
         <div style={{ background: "#1c1d21", borderRadius: 14, padding: "10px 12px", textAlign: "center" }}>
           <div style={{ fontSize: 64, fontWeight: 600, lineHeight: 1, letterSpacing: "-0.02em", fontVariantNumeric: "tabular-nums" }}>10:24</div>

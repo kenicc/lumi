@@ -6,7 +6,7 @@
 
 ## Czego brakuje w koszyku
 
-Z samym koszykiem LUMI **nie zadzwoni i nie zagra**. Trzeba dokupić:
+Z samym koszykiem Zeano **nie zadzwoni i nie zagra**. Trzeba dokupić:
 
 | Część | Po co | Ok. cena |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ Z samym koszykiem LUMI **nie zadzwoni i nie zagra**. Trzeba dokupić:
 | Adapter nano → micro SIM | SIM800L ma gniazdo micro SIM | 2 zł |
 | Karta SIM z 2G | Orange lub T-Mobile (2G zostaje tam najdłużej, ok. 2028-2030) | - |
 
-Do radia i muzyki (później, wersja z dokumentacji): RDA5807M, PCM5102A, PAM8302. Proponowany w "Dorzuć do przesyłki" PAM8403 to wzmacniacz stereo na 5 V z potencjometrem, więc do LUMI nie pasuje.
+Do radia i muzyki (później, wersja z dokumentacji): RDA5807M, PCM5102A, PAM8302. Proponowany w "Dorzuć do przesyłki" PAM8403 to wzmacniacz stereo na 5 V z potencjometrem, więc do Zeano nie pasuje.
 
 ## Co ten prototyp sprawdza, a czego nie
 
@@ -32,7 +32,7 @@ ESP32-S3 DevKitC-1 zasilany na razie z USB komputera. Stabilizator na DevKicie p
 
 Obrazek powstaje z `firmware/src/hw/Board.h` (`python3 hardware/pinout/pinout.py`), więc zgadza się z oprogramowaniem. Rozmieszczenie w obudowie: [hardware/obudowa_v3](../../hardware/obudowa_v3/README.md).
 
-Numery dla płytki YD-ESP32-S3 z diodą RGB na GPIO48 (flaga `LUMI_DEVKIT_V10`). Przy DevKicie v1.1 TXD i DTR modemu zamieniają się miejscami (48 i 38).
+Numery dla płytki YD-ESP32-S3 z diodą RGB na GPIO48 (flaga `ZEANO_DEVKIT_V10`). Przy DevKicie v1.1 TXD i DTR modemu zamieniają się miejscami (48 i 38).
 
 | Moduł | Pin modułu | Gdzie |
 | --- | --- | --- |
@@ -67,17 +67,17 @@ Poziom baterii odczytuje SIM800L (`AT+CBC`), więc dzielnik na GPIO1 nie jest po
 
 - **SIM800L resetuje się przy logowaniu do sieci.** Pobiera wtedy impulsy do 2 A. Cienkie przewody i styki płytki stykowej powodują spadek napięcia, a dioda NET mruga szybko w kółko. Kondensatory trzeba przylutować przy module, a VCC i GND poprowadzić krótkim grubszym przewodem prosto z ogniwa, z pominięciem płytki stykowej.
 - **ESP32-S3 DevKitC na płytce 830 pól** zostawia tylko jeden rząd wolnych otworów z każdej strony. Wygodniej użyć dwóch płytek stykowych obok siebie.
-- **Ekran pokazuje negatyw.** Zmień `-DLUMI_PANEL_INVERT=0` na `1` w środowisku `allegro`.
-- **Obraz jest obrócony.** Ustaw `LUMI_ROTATION` (0-3).
+- **Ekran pokazuje negatyw.** Zmień `-DZEANO_PANEL_INVERT=0` na `1` w środowisku `allegro`.
+- **Obraz jest obrócony.** Ustaw `ZEANO_ROTATION` (0-3).
 - **Dzwonek SIM800L** gra z głośnika modemu. Głośność ustawia aplikacja (`ringVolume`) albo rolka, a "Cisza" go wycisza.
 
 ## Test sprzętu
 
-Po złożeniu przytrzymaj **Home podczas włączania** (albo wpisz `selftest` w konsoli). LUMI przeprowadzi przez 7 kroków: ekran (kolory), każdy przycisk z numerem GPIO, kierunek rolki, modem z kartą SIM i siecią, dźwięk, baterię i Wi-Fi z serwerem. Na końcu pokaże wynik, a w konsoli USB wypisze dokładnie, który przewód albo pin sprawdzić.
+Po złożeniu przytrzymaj **Home podczas włączania** (albo wpisz `selftest` w konsoli). Zeano przeprowadzi przez 7 kroków: ekran (kolory), każdy przycisk z numerem GPIO, kierunek rolki, modem z kartą SIM i siecią, dźwięk, baterię i Wi-Fi z serwerem. Na końcu pokaże wynik, a w konsoli USB wypisze dokładnie, który przewód albo pin sprawdzić.
 
 ## Kolejność uruchamiania
 
 1. Najpierw sam SIM800L, ogniwo i ESP32: `pio device monitor`, potem `status` i `diag`. Modem ma zgłosić się jako "SIM800 (2G)", a `+CREG: 0,1` oznacza, że jest w sieci.
 2. `call <twój numer>`: rozmowa z głośnika i mikrofonu.
 3. Ekran, przyciski i enkoder. Bez przycisków interfejs da się klikać z konsoli: `key call`, `key mid`, `wheel 1`.
-4. Wi-Fi i aplikacja: `server https://<adres aplikacji>`, potem kroki z ekranu LUMI (kod Wi-Fi, następnie kod parowania).
+4. Wi-Fi i aplikacja: `server https://<adres aplikacji>`, potem kroki z ekranu Zeano (kod Wi-Fi, następnie kod parowania).

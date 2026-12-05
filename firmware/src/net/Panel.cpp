@@ -1,12 +1,12 @@
 #include "../BuildConfig.h"
 #include "Panel.h"
 
-#ifdef LUMI_WEB_PANEL
+#ifdef ZEANO_WEB_PANEL
 
-// Panel nie ma logowania: każdy w sieci domowej mógłby dzwonić z LUMI i czytać ekran (kontakty,
+// Panel nie ma logowania: każdy w sieci domowej mógłby dzwonić z Zeano i czytać ekran (kontakty,
 // wiadomości). Do urządzenia dla seniora nie może trafić.
-#ifdef LUMI_VARIANT_SERIES
-#error "LUMI_WEB_PANEL to narzędzie prototypu - nie włączaj go w wersji series"
+#ifdef ZEANO_VARIANT_SERIES
+#error "ZEANO_WEB_PANEL to narzędzie prototypu - nie włączaj go w wersji series"
 #endif
 
 #include <Arduino.h>
@@ -32,7 +32,7 @@ bool wasUp = false;  // czy w poprzednim obiegu była jakakolwiek sieć
 
 const char PAGE[] PROGMEM = R"HTML(<!doctype html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LUMI - przyciski</title>
+<title>Zeano - przyciski</title>
 <style>
 :root{--bg:#0b0b0d;--card:#1c1d21;--text:#f4f1ea;--dim:#a39e94;--acc:#f2b04b}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -53,10 +53,10 @@ small{display:block;font-weight:400;color:var(--dim);font-size:12px}
 button.on small{color:#000}
 #log{margin-top:14px;color:var(--dim);font-size:13px;min-height:20px}
 </style></head><body><main>
-<h1>LUMI - przyciski</h1>
+<h1>Zeano - przyciski</h1>
 <p>Krótko = naciśnięcie. Przytrzymaj ponad 1 s = długie naciśnięcie.</p>
 <div class="dev"><div class="shot">
- <div class="scr"><img id="scr" alt="ekran LUMI"></div>
+ <div class="scr"><img id="scr" alt="ekran Zeano"></div>
  <div class="rail">
   <button data-k="top">Górny<small>•</small></button>
   <button data-k="mid">Środek<small>&nbsp;</small></button>
@@ -71,12 +71,12 @@ button.on small{color:#000}
 <div id="log"></div>
 <script>
 const log=t=>document.getElementById('log').textContent=t;
-// podgląd ekranu: obraz pobierany tylko wtedy, gdy na LUMI coś się zmieniło
+// podgląd ekranu: obraz pobierany tylko wtedy, gdy na Zeano coś się zmieniło
 const img=document.getElementById('scr');let ver=-1,busy=false;
 async function poll(){if(busy)return;busy=true;try{const v=await (await fetch('/v')).text();
  if(v!==ver){ver=v;await new Promise(r=>{img.onload=img.onerror=r;img.src='/screen.bmp?'+v})}}catch(e){}busy=false}
 setInterval(poll,400);poll();
-const send=(u,t)=>fetch(u,{method:'POST'}).then(r=>{log(r.ok?t:'błąd '+r.status);setTimeout(poll,150)}).catch(()=>log('brak połączenia z LUMI'));
+const send=(u,t)=>fetch(u,{method:'POST'}).then(r=>{log(r.ok?t:'błąd '+r.status);setTimeout(poll,150)}).catch(()=>log('brak połączenia z Zeano'));
 document.querySelectorAll('[data-k]').forEach(b=>{
  let t0=0;
  b.addEventListener('pointerdown',e=>{t0=Date.now();b.classList.add('on');b.setPointerCapture(e.pointerId)});
@@ -208,7 +208,7 @@ std::string address() {
     r = std::string("w sieci domowej: http://") + WiFi.localIP().toString().c_str() + ":" + std::to_string(PORT);
   if (net::panelAp()) {
     if (!r.empty()) r += "\n";
-    r += std::string("albo polacz telefon z siecia LUMI-PANEL (haslo ") + identity::apPassword() +
+    r += std::string("albo polacz telefon z siecia ZEANO-PANEL (haslo ") + identity::apPassword() +
          ") i otworz http://192.168.4.1:" + std::to_string(PORT);
   }
   return r;

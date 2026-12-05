@@ -7,8 +7,8 @@
 #include <Preferences.h>
 #include <esp_random.h>
 
-#ifndef LUMI_SERVER
-#define LUMI_SERVER ""
+#ifndef ZEANO_SERVER
+#define ZEANO_SERVER ""
 #endif
 
 namespace identity {
@@ -41,8 +41,8 @@ void generate() {
 void begin() {
   mtx = xSemaphoreCreateMutex();
   uint64_t mac = ESP.getEfuseMac();
-  snprintf(devId, sizeof devId, "LUMI-%06X", (unsigned)((mac >> 24) & 0xFFFFFF));
-  p.begin("lumi-id", false);
+  snprintf(devId, sizeof devId, "ZEANO-%06X", (unsigned)((mac >> 24) & 0xFFFFFF));
+  p.begin("zeano-id", false);
   if (!p.isKey("sec")) {
     generate();
   } else {
@@ -64,7 +64,7 @@ bool srvLoaded = false;
 std::string server() {
   xSemaphoreTake(mtx, portMAX_DELAY);
   if (!srvLoaded) {
-    String s = p.isKey("srv") ? p.getString("srv", LUMI_SERVER) : String(LUMI_SERVER);
+    String s = p.isKey("srv") ? p.getString("srv", ZEANO_SERVER) : String(ZEANO_SERVER);
     srvCache = s.c_str();
     while (!srvCache.empty() && srvCache.back() == '/') srvCache.pop_back();
     srvLoaded = true;
@@ -132,7 +132,7 @@ void factoryReset() {
   LittleFS.remove("/config.json");
   LittleFS.remove("/config.bak");
   Preferences app;
-  app.begin("lumi", false);
+  app.begin("zeano", false);
   app.clear();
   app.end();
 }

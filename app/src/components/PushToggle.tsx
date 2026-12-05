@@ -62,7 +62,7 @@ export function PushToggle({ compact = false }: { compact?: boolean }) {
   if (state === "denied") return <p className="dim small">Powiadomienia są zablokowane w ustawieniach telefonu dla tej strony.</p>;
   return (
     <div className={compact ? "card row" : undefined}>
-      {compact && <span className="grow">Dostawaj powiadomienie, gdy LUMI ma słabą baterię albo traci połączenie.</span>}
+      {compact && <span className="grow">Dostawaj powiadomienie, gdy Zeano ma słabą baterię albo traci połączenie.</span>}
       {state === "off" ? (
         <button className="btn primary" onClick={enable} disabled={busy}>Włącz powiadomienia</button>
       ) : (

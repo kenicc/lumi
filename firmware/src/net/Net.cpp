@@ -27,12 +27,12 @@
 #include "Ota.h"
 #include "../hw/Rtc.h"
 
-extern "C" const uint8_t lumi_ca_bundle[];
+extern "C" const uint8_t zeano_ca_bundle[];
 
 namespace net {
 
-#if defined(LUMI_ALLOW_HTTP) && defined(LUMI_VARIANT_SERIES)
-#error "LUMI_ALLOW_HTTP (sekret urządzenia otwartym tekstem) tylko do testów w sieci domowej, nie w wersji series"
+#if defined(ZEANO_ALLOW_HTTP) && defined(ZEANO_VARIANT_SERIES)
+#error "ZEANO_ALLOW_HTTP (sekret urządzenia otwartym tekstem) tylko do testów w sieci domowej, nie w wersji series"
 #endif
 
 namespace {
@@ -42,7 +42,7 @@ Settings cfgNet;
 bool cfgDirty = true;
 std::atomic<bool> scanReq{false};
 std::atomic<bool> endProvision{false};
-std::atomic<bool> helloAgain{false};  // zmiana ustawień na niesparowanym LUMI: wyślij nową migawkę
+std::atomic<bool> helloAgain{false};  // zmiana ustawień na niesparowanym Zeano: wyślij nową migawkę
 bool scanning = false;
 uint32_t scanStarted = 0;
 std::vector<std::string> scanList;  // chroniona przez mtx
@@ -63,11 +63,11 @@ WiFiMulti* multi = nullptr;
 bool wifiOff = true;
 std::atomic<bool> ntpSynced{false};  // ustawiane z zadania SNTP, obsługiwane w zadaniu sieci
 
-// Własna sieć panelu przycisków (prototyp): telefon łączy się wprost z LUMI, więc panel działa także
+// Własna sieć panelu przycisków (prototyp): telefon łączy się wprost z Zeano, więc panel działa także
 // w sieciach, które blokują ruch między urządzeniami (szkolne, publiczne, część hotspotów).
 std::atomic<bool> panelApOn{false};
 bool apUp = false;
-constexpr const char* PANEL_SSID = "LUMI-PANEL";
+constexpr const char* PANEL_SSID = "ZEANO-PANEL";
 bool ntpStarted = false;
 bool helloDone = false;
 uint32_t lastWeather = 0, lastSync = 0, lastReport = 0, connectingSince = 0;
@@ -80,19 +80,19 @@ constexpr uint32_t PROVISION_AFTER_MS = 90UL * 1000;  // nieskonfigurowane i nie
 // to kilka sekund pracy radia, a radio Wi-Fi to największy pobór prądu po ekranie. Kolejne próby co
 // 15 s, 30 s, 1 min... do 5 min, radio wyłączone pomiędzy. Po powrocie do domu połączy się najpóźniej po 5 min.
 uint8_t wifiFails = 0;
-bool listOnFail = true;  // po zmianie sieci: przy pierwszej porażce pokaż, co LUMI widzi w eterze
+bool listOnFail = true;  // po zmianie sieci: przy pierwszej porażce pokaż, co Zeano widzi w eterze
 
 // Najczęstsze przyczyny "no matching wifi": sieć 5 GHz (ESP32 widzi tylko 2,4 GHz), literówka
 // w nazwie (wielkość liter ma znaczenie), wyłączony hotspot w telefonie.
 void listVisibleNetworks(const std::vector<cfg::Wifi>& known) {
   int n = WiFi.scanNetworks();
   if (n <= 0) {
-    Serial.println("[wifi] LUMI nie widzi zadnej sieci 2,4 GHz w poblizu");
+    Serial.println("[wifi] Zeano nie widzi zadnej sieci 2,4 GHz w poblizu");
     return;
   }
   Serial.print("[wifi] szukam:");
   for (const auto& w : known) Serial.printf(" \"%s\"", w.ssid.c_str());
-  Serial.printf("\n[wifi] LUMI widzi %d sieci (tylko 2,4 GHz; wielkosc liter ma znaczenie):\n", n);
+  Serial.printf("\n[wifi] Zeano widzi %d sieci (tylko 2,4 GHz; wielkosc liter ma znaczenie):\n", n);
   for (int i = 0; i < n && i < 15; i++)
     Serial.printf("[wifi]   \"%s\"  sygnal %d dBm\n", WiFi.SSID(i).c_str(), WiFi.RSSI(i));
   WiFi.scanDelete();
@@ -138,7 +138,7 @@ void rebuildWifi(const Settings& s) {
   for (const auto& w : allNetworks(s)) multi->addAP(w.ssid.c_str(), w.pass.c_str());
 }
 
-// ---------- konfiguracja Wi-Fi z telefonu (własna sieć LUMI) ----------
+// ---------- konfiguracja Wi-Fi z telefonu (własna sieć Zeano) ----------
 
 WebServer* web = nullptr;
 DNSServer* dns = nullptr;
@@ -159,7 +159,7 @@ String htmlEscape(const String& s) {
 
 const char* kPageHead =
     "<!doctype html><html lang=pl><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
-    "<title>LUMI</title><style>body{font:18px system-ui;margin:0;padding:20px;background:#0f1113;color:#f5f2ea}"
+    "<title>Zeano</title><style>body{font:18px system-ui;margin:0;padding:20px;background:#0f1113;color:#f5f2ea}"
     "h1{font-size:26px}label{display:block;margin:16px 0 6px}input,select,button{font:inherit;width:100%;"
     "padding:12px;border-radius:10px;border:1px solid #555;box-sizing:border-box;background:#262a30;color:#f5f2ea}"
     "button{background:#1e6b46;border:0;margin-top:22px;font-weight:700}small{color:#bdb8ad}</style>";
@@ -178,7 +178,7 @@ void pageRoot() {
   }
   String srv = htmlEscape(identity::server().c_str());
   String h = kPageHead;
-  h += "<h1>LUMI " + String(identity::id()) + "</h1><p>Podaj domową sieć Wi-Fi. LUMI zapamięta ją i połączy się sama.</p>"
+  h += "<h1>Zeano " + String(identity::id()) + "</h1><p>Podaj domową sieć Wi-Fi. Zeano zapamięta ją i połączy się sama.</p>"
        "<form method=post action=/save><label>Sieć</label><select name=s>" + ssids +
        "</select><small>Nie widać sieci? Wpisz nazwę:</small><input name=s2 autocomplete=off>"
        "<label>Hasło</label><input name=p type=password>"
@@ -197,8 +197,8 @@ void pageSave() {
   identity::addWifi(ssid.c_str(), web->arg("p").c_str());
   if (srv.length()) identity::setServer(srv.c_str());
   String h = kPageHead;
-  h += "<h1>Zapisano</h1><p>LUMI łączy się teraz z siecią <b>" + htmlEscape(ssid) +
-       "</b>. Wróć do zwykłego Wi-Fi w telefonie i zeskanuj kod z ekranu LUMI, żeby dodać je do aplikacji.</p>";
+  h += "<h1>Zapisano</h1><p>Zeano łączy się teraz z siecią <b>" + htmlEscape(ssid) +
+       "</b>. Wróć do zwykłego Wi-Fi w telefonie i zeskanuj kod z ekranu Zeano, żeby dodać je do aplikacji.</p>";
   web->send(200, "text/html; charset=utf-8", h);
   provisionSaved = true;
   provisionUntil = millis() + 3000;  // daj czas na wysłanie odpowiedzi
@@ -279,7 +279,7 @@ void stopAp() {
 struct Resp {
   int code = -1;
   String body;
-  long inbox = -1;  // X-Lumi-Inbox: id najnowszej nieprzeczytanej wiadomości (0 = brak), -1 = serwer nie podał
+  long inbox = -1;  // X-Zeano-Inbox: id najnowszej nieprzeczytanej wiadomości (0 = brak), -1 = serwer nie podał
 };
 
 // Wiadomości pobieramy tylko, gdy serwer zgłasza nowszą niż ostatnio widziana (starszy serwer: zawsze)
@@ -307,29 +307,29 @@ Resp requestOnce(const char* method, const std::string& url, const String& body,
   http.setReuse(true);
   if (https) {
     if (!tlsReady) {
-      tls.setCACertBundle(lumi_ca_bundle);  // weryfikacja certyfikatu serwera
+      tls.setCACertBundle(zeano_ca_bundle);  // weryfikacja certyfikatu serwera
       tlsReady = true;
     }
     if (!http.begin(tls, url.c_str())) return r;
   } else {
-#ifdef LUMI_ALLOW_HTTP
+#ifdef ZEANO_ALLOW_HTTP
     static WiFiClient plain;
     tlsReady = true;  // closeConnection zamknie też zwykłe połączenie
     if (!http.begin(plain, url.c_str())) return r;
 #else
-    Serial.println("[serwer] tylko HTTPS (LUMI_ALLOW_HTTP pozwala na HTTP do testow w sieci domowej)");
+    Serial.println("[serwer] tylko HTTPS (ZEANO_ALLOW_HTTP pozwala na HTTP do testow w sieci domowej)");
     return r;
 #endif
   }
   http.addHeader("Authorization", String("Bearer ") + identity::secret());
-  http.addHeader("X-Lumi-Device", identity::id());
-  http.addHeader("X-Lumi-Version", String(version));
+  http.addHeader("X-Zeano-Device", identity::id());
+  http.addHeader("X-Zeano-Version", String(version));
   http.addHeader("Content-Type", "application/json");
-  static const char* kCollect[] = {"X-Lumi-Inbox"};
+  static const char* kCollect[] = {"X-Zeano-Inbox"};
   http.collectHeaders(kCollect, 1);
   r.code = strcmp(method, "GET") == 0 ? http.GET() : http.POST(body);
   if (r.code > 0) r.body = http.getString();
-  if (http.hasHeader("X-Lumi-Inbox")) r.inbox = http.header("X-Lumi-Inbox").toInt();
+  if (http.hasHeader("X-Zeano-Inbox")) r.inbox = http.header("X-Zeano-Inbox").toInt();
   http.end();  // przy setReuse połączenie zostaje otwarte, jeśli serwer na to pozwala
   return r;
 }
@@ -347,7 +347,7 @@ Resp request(const char* method, const char* path, const String& body, int versi
   return r;
 }
 
-// Usunięcie z aplikacji: serwer mówi "nikt nie dodał tego LUMI", a my mamy ustawienia z
+// Usunięcie z aplikacji: serwer mówi "nikt nie dodał tego Zeano", a my mamy ustawienia z
 // poprzedniego parowania. Kasujemy je dopiero, gdy słyszymy to kilka razy z rzędu przez co
 // najmniej minutę - pojedyncza dziwna odpowiedź nie może wyczyścić seniorowi kontaktów.
 constexpr uint8_t UNPAIR_HITS = 3;
@@ -364,7 +364,7 @@ void noteClaimed(bool claimed, const Settings& s) {
   if (unclaimedHits < 255) unclaimedHits++;
   if (unclaimedHits >= UNPAIR_HITS && millis() - unclaimedSince >= UNPAIR_AFTER_MS) {
     unclaimedHits = 0;
-    diag::error("[serwer] LUMI usunieto z aplikacji - powrot do parowania");
+    diag::error("[serwer] Zeano usunieto z aplikacji - powrot do parowania");
     bus::post(Event(Ev::Unpaired));
   }
 }
@@ -374,10 +374,10 @@ void hello(const Settings& s) {
   d["id"] = identity::id();
   d["secret"] = identity::secret();
   d["pair"] = identity::pairCode();
-  d["variant"] = LUMI_VARIANT;
-  d["fw"] = LUMI_FW_VERSION;
-  d["build"] = LUMI_FW_BUILD;
-  // ustawione na samym LUMI przed parowaniem: aplikacja przejmie kontakty, tekst i dzwonek
+  d["variant"] = ZEANO_VARIANT;
+  d["fw"] = ZEANO_FW_VERSION;
+  d["build"] = ZEANO_FW_BUILD;
+  // ustawione na samym Zeano przed parowaniem: aplikacja przejmie kontakty, tekst i dzwonek
   if (s.version == 0 && s.configured) {
     File f = LittleFS.open("/config.json", "r");
     JsonDocument c;
@@ -461,9 +461,9 @@ void report(const Settings& s) {
   modem::Status m = modem::status();
   JsonDocument d;
   d["version"] = s.version;
-  d["variant"] = LUMI_VARIANT;
-  d["fw"] = LUMI_FW_VERSION;
-  d["build"] = LUMI_FW_BUILD;
+  d["variant"] = ZEANO_VARIANT;
+  d["fw"] = ZEANO_FW_VERSION;
+  d["build"] = ZEANO_FW_BUILD;
   d["reset"] = diag::resetReason();
   d["boots"] = diag::bootCount();
   JsonArray errs = d["errors"].to<JsonArray>();
@@ -505,10 +505,10 @@ void syncPhotos(const Settings& s) {
     HTTPClient http;
     http.setTimeout(10000);
     bool https = url.rfind("https://", 0) == 0;
-    if (https) secure.setCACertBundle(lumi_ca_bundle);
+    if (https) secure.setCACertBundle(zeano_ca_bundle);
     if (!(https ? http.begin(secure, url.c_str()) : http.begin(plain, url.c_str()))) continue;
     http.addHeader("Authorization", String("Bearer ") + identity::secret());
-    http.addHeader("X-Lumi-Device", identity::id());
+    http.addHeader("X-Zeano-Device", identity::id());
     int code = http.GET();
     if (code == 200 && (size_t)http.getSize() == PHOTO_BYTES) {
       File f = LittleFS.open("/ph/tmp", "w");
@@ -567,7 +567,7 @@ void fetchMessages(const Settings& s) {
 }
 
 // Kolejka zdarzeń przeżywa restart: "bez potwierdzenia" po zaniku zasilania nie może przepaść, bo
-// serwer go nie odtworzy (po restarcie LUMI znów jest w sieci). Kilka wpisów dziennie - flash to zniesie.
+// serwer go nie odtworzy (po restarcie Zeano znów jest w sieci). Kilka wpisów dziennie - flash to zniesie.
 constexpr const char* EVENTS_FILE = "/events.txt";
 
 void saveEvents() {  // wywoływać z zajętym mtx
@@ -632,7 +632,7 @@ void checkOffer(const Settings& s) {
   o.sha256 = d["sha256"] | "";
   o.sig = d["sig"] | "";
   o.size = d["size"] | 0;
-  if (o.build > LUMI_FW_BUILD) {
+  if (o.build > ZEANO_FW_BUILD) {
     offer = o;
     Serial.printf("[ota] dostepna wersja %s (build %d)\n", o.version.c_str(), o.build);
   }
@@ -687,7 +687,7 @@ void fetchWeather(const Settings& s) {
            s.lat, s.lon);
   // HTTPS: w adresie są współrzędne domu seniora - nie mogą iść otwartym tekstem
   WiFiClientSecure secure;
-  secure.setCACertBundle(lumi_ca_bundle);
+  secure.setCACertBundle(zeano_ca_bundle);
   HTTPClient http;
   http.setTimeout(8000);
   if (!http.begin(secure, url)) return;
@@ -723,7 +723,7 @@ void fetchWeather(const Settings& s) {
 
 // ---------- zadanie ----------
 
-// Skanowanie na życzenie menu na LUMI: w tle, żeby nie blokować pętli; wynik zdarzeniem
+// Skanowanie na życzenie menu na Zeano: w tle, żeby nie blokować pętli; wynik zdarzeniem
 void serviceScan() {
   if (scanReq.exchange(false)) {
     if (WiFi.getMode() == WIFI_OFF) {
@@ -787,7 +787,7 @@ void task(void*) {
     std::vector<cfg::Wifi> nets = allNetworks(s);
     bool unconfigured = s.version == 0 && !s.configured;
     if (scanning) continue;  // WiFiMulti skanuje po swojemu - nie wchodźmy sobie w drogę
-    // ustawione na samym LUMI i bez Wi-Fi (np. tylko rozmowy przez sieć komórkową): bez sieci
+    // ustawione na samym Zeano i bez Wi-Fi (np. tylko rozmowy przez sieć komórkową): bez sieci
     // konfiguracyjnej w kółko - Wi-Fi da się dodać z menu
     if (!provisionReq && nets.empty() && !unconfigured) {
       setCloud(Cloud::NoWifi);
@@ -855,7 +855,7 @@ void task(void*) {
         lastSync = now;
         hello(s);
       }
-      // parowanie: co 5 s; LUMI śpi na baterii: najwyżej co minutę (każde połączenie TLS kosztuje prąd)
+      // parowanie: co 5 s; Zeano śpi na baterii: najwyżej co minutę (każde połączenie TLS kosztuje prąd)
       uint32_t sec = s.syncIntervalSec;
       if (app::idleForUpdate() && !battery::charging() && sec < 60) sec = 60;
       uint32_t every = (cloudState == Cloud::Unclaimed ? 5 : sec) * 1000UL;
@@ -947,7 +947,7 @@ void networksChanged() {
   xSemaphoreTake(mtx, portMAX_DELAY);
   cfgDirty = true;
   xSemaphoreGive(mtx);
-  endProvision = true;  // sieć dodana na LUMI: koniec sieci konfiguracyjnej, łączymy od razu
+  endProvision = true;  // sieć dodana na Zeano: koniec sieci konfiguracyjnej, łączymy od razu
 }
 void checkUpdateNow() { otaForce = true; }
 void setPanelAp(bool on) { panelApOn = on; }

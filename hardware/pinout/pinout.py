@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Pinout prototypu LUMI na obrazku: ESP32 (obie listwy) i wszystkie moduły.
+"""Pinout prototypu Zeano na obrazku: ESP32 (obie listwy) i wszystkie moduły.
 
-Numery GPIO czyta z firmware/src/hw/Board.h (wariant YD-ESP32-S3 z diodą na GPIO48, LUMI_DEVKIT_V10),
+Numery GPIO czyta z firmware/src/hw/Board.h (wariant YD-ESP32-S3 z diodą na GPIO48, ZEANO_DEVKIT_V10),
 więc rysunek nie rozjedzie się z oprogramowaniem. Użycie: python3 pinout.py -> pinout.svg, pinout.png
 """
 import html
@@ -14,11 +14,11 @@ BOARD = TU.parent.parent / "firmware" / "src" / "hw" / "Board.h"
 
 
 def piny():
-    """constexpr int NAZWA = N; z Board.h; przy #ifdef LUMI_DEVKIT_V10 bierze gałąź v1.0."""
+    """constexpr int NAZWA = N; z Board.h; przy #ifdef ZEANO_DEVKIT_V10 bierze gałąź v1.0."""
     p, stan = {}, "wszystko"
     for line in BOARD.read_text(encoding="utf-8").splitlines():
         s = line.strip()
-        if s.startswith("#ifdef LUMI_DEVKIT_V10"):
+        if s.startswith("#ifdef ZEANO_DEVKIT_V10"):
             stan = "v10"
         elif s.startswith("#else") and stan == "v10":
             stan = "pomin"
@@ -154,8 +154,8 @@ def rysuj():
     Wc, Hc = 2700, 1790
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{Wc}" height="{Hc}" font-family="Inter, DejaVu Sans, sans-serif">',
          '<rect width="100%" height="100%" fill="#fbfaf7"/>',
-         '<text x="40" y="52" font-size="32" font-weight="700" fill="#1b1b1b">LUMI - pinout prototypu (YD-ESP32-S3 N16R8)</text>',
-         '<text x="40" y="84" font-size="18" fill="#555">Widok od strony elementów, gniazda USB-C na dole. Numery GPIO z firmware/src/hw/Board.h (płytka z diodą RGB na GPIO48: flaga LUMI_DEVKIT_V10).</text>']
+         '<text x="40" y="52" font-size="32" font-weight="700" fill="#1b1b1b">Zeano - pinout prototypu (YD-ESP32-S3 N16R8)</text>',
+         '<text x="40" y="84" font-size="18" fill="#555">Widok od strony elementów, gniazda USB-C na dole. Numery GPIO z firmware/src/hw/Board.h (płytka z diodą RGB na GPIO48: flaga ZEANO_DEVKIT_V10).</text>']
     # płytka ESP32 w środku
     bx, bw, by, pitch = 1100, 500, 150, 60
     bh = 22 * pitch + 190  # miejsce na gniazda USB-C pod ostatnim pinem

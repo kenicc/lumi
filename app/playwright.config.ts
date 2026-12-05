@@ -15,7 +15,7 @@ export default defineConfig({
     reuseExistingServer: false,
     timeout: 60_000,
     env: {
-      LUMI_DEMO: "1",
+      ZEANO_DEMO: "1",
       NEXT_PUBLIC_SUPABASE_URL: "https://demo.invalid",
       NEXT_PUBLIC_SUPABASE_ANON_KEY: "e2e",
       SUPABASE_SERVICE_ROLE_KEY: "e2e",

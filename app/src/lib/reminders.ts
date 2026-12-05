@@ -1,9 +1,9 @@
-// Plan przypomnień na dziś (strefa czasowa urządzenia: Europe/Warsaw) i ich stan z raportów LUMI.
+// Plan przypomnień na dziś (strefa czasowa urządzenia: Europe/Warsaw) i ich stan z raportów Zeano.
 import type { Reminder } from "./schema";
 
 export interface ReminderEvent {
   reminder_id: string;
-  // nodata: wpis serwera - LUMI nie dało znać o przypomnieniu, rodzina dostała powiadomienie
+  // nodata: wpis serwera - Zeano nie dało znać o przypomnieniu, rodzina dostała powiadomienie
   status: "done" | "snoozed" | "missed" | "shown" | "nodata";
   at: string; // ISO
 }
@@ -39,7 +39,7 @@ export function todayPlan(reminders: Reminder[], events: ReminderEvent[], now = 
   return reminders
     .filter((r) => r.days.length === 0 || r.days.includes(w.weekday))
     .map((r) => {
-      // raport z LUMI ma pierwszeństwo przed wpisem "nodata" serwera (urządzenie mogło wrócić później)
+      // raport z Zeano ma pierwszeństwo przed wpisem "nodata" serwera (urządzenie mogło wrócić później)
       const ev = events
         .filter((e) => e.reminder_id === r.id && today(e.at) && e.status !== "nodata")
         .sort((a, b) => a.at.localeCompare(b.at))
@@ -48,18 +48,18 @@ export function todayPlan(reminders: Reminder[], events: ReminderEvent[], now = 
       let state: DayState;
       if (ev) state = ev.status as DayState;
       else if (m > w.minute) state = "upcoming";
-      else if (w.minute - m < 15) state = "waiting"; // LUMI właśnie przypomina
-      else state = "unknown"; // brak raportu - np. LUMI było wyłączone albo bez internetu
+      else if (w.minute - m < 15) state = "waiting"; // Zeano właśnie przypomina
+      else state = "unknown"; // brak raportu - np. Zeano było wyłączone albo bez internetu
       return { reminder: r, state, at: ev?.at };
     })
     .sort((a, b) => a.reminder.time.localeCompare(b.reminder.time));
 }
 
-export const SILENT_AFTER_MIN = 45;  // tyle czasu LUMI ma na pokazanie, 2 odłożenia i raport
+export const SILENT_AFTER_MIN = 45;  // tyle czasu Zeano ma na pokazanie, 2 odłożenia i raport
 const SILENT_WINDOW_MIN = 240;      // starszych nie zgłaszamy (np. po pierwszym wdrożeniu)
 
 /**
- * Przypomnienia, o których LUMI nic nie powiedziało, choć dawno minęła ich pora - a samo LUMI nie
+ * Przypomnienia, o których Zeano nic nie powiedziało, choć dawno minęła ich pora - a samo Zeano nie
  * łączy się od chwili przed tą porą (wyłączone, rozładowane, bez zasięgu). Wtedy urządzenie nie wyśle
  * "bez potwierdzenia", więc rodzinę musi zawiadomić serwer. Każde zgłaszamy raz (wpis "nodata").
  */

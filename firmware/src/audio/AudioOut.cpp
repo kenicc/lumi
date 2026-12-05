@@ -1,7 +1,7 @@
 #include "../BuildConfig.h"
 // Pełny tor dźwięku (DAC, radio FM). Wariant allegro używa AudioModem.cpp - ten plik jest wtedy pusty,
 // żeby Arduino IDE (kompiluje wszystkie pliki) nie dublowało funkcji ani nie szukało bibliotek audio.
-#ifndef LUMI_AUDIO_MODEM
+#ifndef ZEANO_AUDIO_MODEM
 #include "AudioOut.h"
 
 #include <Arduino.h>

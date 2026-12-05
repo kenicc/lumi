@@ -1,4 +1,4 @@
-// Symulator ekranu LUMI: kompiluje prawdziwy kod ekranów (src/app/App.cpp, src/ui) z LVGL
+// Symulator ekranu Zeano: kompiluje prawdziwy kod ekranów (src/app/App.cpp, src/ui) z LVGL
 // na komputerze, odgrywa scenariusze i zapisuje zrzuty ekranu (PPM -> PNG w render.py).
 // Sprzęt (modem, audio, sieć) jest zastąpiony prostymi atrapami poniżej.
 #include <lvgl.h>
@@ -128,7 +128,7 @@ std::string photoPath(const std::string& h) { return "/ph/" + h + ".565"; }
 std::vector<Message> takeMessages() { return {}; }
 wx::Forecast forecast() { return fc; }
 void refreshWeather() {}
-bool saveConfigFile(const char* j, size_t n) {  // naprawdę zapisuje: menu na LUMI czyta plik z powrotem
+bool saveConfigFile(const char* j, size_t n) {  // naprawdę zapisuje: menu na Zeano czyta plik z powrotem
   FILE* f = fopen((LittleFS.root + "/config.json").c_str(), "wb");
   if (!f) return false;
   fwrite(j, 1, n, f);
@@ -144,11 +144,11 @@ void networksChanged() { networksChangedCalls++; }
 
 namespace identity {
 void begin() {}
-const char* id() { return "LUMI-C3D4E5"; }
+const char* id() { return "ZEANO-C3D4E5"; }
 const char* secret() { return "0"; }
 const char* pairCode() { return "K7MPQ2XR"; }
 const char* apPassword() { return "40719263"; }
-std::string server() { return "https://lumi-rodzina.vercel.app"; }
+std::string server() { return "https://zeano-rodzina.vercel.app"; }
 void setServer(const std::string&) {}
 static std::vector<cfg::Wifi> savedWifi;
 std::vector<cfg::Wifi> wifi() { return savedWifi; }
@@ -524,7 +524,7 @@ int main() {
   key(Key::Home);
   check(!selftest::active(), "test sprzętu zakończony");
 
-  // ---- ustawienia na samym LUMI, bez telefonu ----
+  // ---- ustawienia na samym Zeano, bez telefonu ----
   key(Key::Home, Ev::KeyLong);
   wheel(1);  // Kontakty
   key(Key::Mid);
@@ -544,8 +544,8 @@ int main() {
   key(Key::Bottom);  // Córka
   key(Key::Mid);
   check(D::C.contacts.size() == 5 && D::C.contacts.back().name == "Córka" && D::C.contacts.back().number == "605333444",
-        "dodanie osoby na LUMI: numer rolką i imię z listy");
-  check(D::C.version > 0 && lastEventHas("\"op\":\"addContact\"") && lastEventHas("\"name\":\"Córka\""), "LUMI w aplikacji: zmiana idzie też do rodziny");
+        "dodanie osoby na Zeano: numer rolką i imię z listy");
+  check(D::C.version > 0 && lastEventHas("\"op\":\"addContact\"") && lastEventHas("\"name\":\"Córka\""), "Zeano w aplikacji: zmiana idzie też do rodziny");
   // kontakty z karty SIM: Józef ma numer Basi, więc dochodzi tylko jedna osoba
   open_contacts_item(1);
   shot("34_ustawienia_sim");
@@ -583,7 +583,7 @@ int main() {
   key(Key::Call);
   check(identity::wifi().size() == 1 && identity::wifi()[0].ssid == "Dom" && identity::wifi()[0].pass == "ab1AG" &&
             net::networksChangedCalls == 1,
-        "Wi-Fi ustawione na LUMI: hasło rolką, skoki między grupami i szybki obrót");
+        "Wi-Fi ustawione na Zeano: hasło rolką, skoki między grupami i szybki obrót");
   // wielkość tekstu: Duży, potem z powrotem Normalny
   wheel(2);
   key(Key::Mid);
@@ -596,7 +596,7 @@ int main() {
   key(Key::Home);
   check(D::scr == Screen::Home && D::C.textSize == 0, "powrót z menu do zegara");
 
-  // LUMI usunięte z aplikacji: w trakcie rozmowy nic się nie dzieje, po niej - powrót do parowania
+  // Zeano usunięte z aplikacji: w trakcie rozmowy nic się nie dzieje, po niej - powrót do parowania
   bus::post(Event(Ev::CallIncoming, 0, 0, "+48601200300"));
   run(300);
   bus::post(Event(Ev::Unpaired));

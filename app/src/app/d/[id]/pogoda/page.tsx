@@ -13,7 +13,7 @@ export default async function Weather({ params, searchParams }: { params: Promis
     <main>
       <Top back={{ href: `/d/${id}`, label: device.name ?? id }} />
       <h1>Pogoda</h1>
-      <p className="dim">LUMI pokazuje temperaturę na dziś i jedną radę na jutro, np. „Weź parasol”. Wybierz miejscowość z listy - zapisze się od razu.</p>
+      <p className="dim">Zeano pokazuje temperaturę na dziś i jedną radę na jutro, np. „Weź parasol”. Wybierz miejscowość z listy - zapisze się od razu.</p>
       <Flash ok={ok} err={err} />
       <form action={saveWeather.bind(null, id)} className="card">
         <PlaceSearch place={s.weather.place} lat={s.weather.lat} lon={s.weather.lon} />

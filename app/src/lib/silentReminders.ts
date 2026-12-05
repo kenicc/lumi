@@ -1,4 +1,4 @@
-// Przypomnienia bez żadnej wieści od LUMI (urządzenie wyłączone albo bez zasięgu): wywoływane
+// Przypomnienia bez żadnej wieści od Zeano (urządzenie wyłączone albo bez zasięgu): wywoływane
 // z harmonogramu, zawiadamia rodzinę raz na przypomnienie.
 import "server-only";
 import { silentReminderAlert } from "./alerts";
@@ -28,7 +28,7 @@ export async function alertSilentReminders(now = new Date()): Promise<number> {
       console.error(`[przypomnienia] nie zapisano wpisu nodata dla ${d.id}: ${error.message}`);
       continue;
     }
-    await notifyDevice(d.id, silentReminderAlert(d.name ?? "LUMI", silent.map((r) => ({ text: r.text, time: r.time }))));
+    await notifyDevice(d.id, silentReminderAlert(d.name ?? "Zeano", silent.map((r) => ({ text: r.text, time: r.time }))));
     alerted += silent.length;
   }
   return alerted;

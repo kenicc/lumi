@@ -1,4 +1,4 @@
-# LUMI Pocket
+# Zeano Pocket
 
 [![CI](https://github.com/kenicc/lumi/actions/workflows/ci.yml/badge.svg?branch=claude/prototyp-allegro)](https://github.com/kenicc/lumi/actions/workflows/ci.yml)
 
@@ -12,9 +12,9 @@ Kieszonkowe urządzenie dla seniora i osoby z niepełnosprawnością: rozmowy pr
 
 ## Co już działa
 
-| Dla użytkownika (LUMI) | Dla rodziny (aplikacja) |
+| Dla użytkownika (Zeano) | Dla rodziny (aplikacja) |
 | --- | --- |
-| rozmowy: SIM800L (2G) w prototypie, A7670E i EG915U (VoLTE) docelowo | parowanie kodem QR z ekranu LUMI |
+| rozmowy: SIM800L (2G) w prototypie, A7670E i EG915U (VoLTE) docelowo | parowanie kodem QR z ekranu Zeano |
 | kontakty ze zdjęciami, szybkie wybieranie z potwierdzeniem | kontakty, zdjęcia, ekran główny, radio, wygląd, dostępność |
 | przypomnienia (leki, posiłki) z "Zrobione" i "Później" | przypomnienia i sekcja "Dziś" z potwierdzeniami |
 | wiadomości od rodziny z oddzwonieniem | wiadomości z godziną przeczytania |
@@ -27,7 +27,7 @@ Kieszonkowe urządzenie dla seniora i osoby z niepełnosprawnością: rozmowy pr
 CI (`.github/workflows/ci.yml`) przy każdej zmianie:
 - uruchamia testy logiki firmware, w tym kontrakt z aplikacją;
 - buduje trzy warianty urządzenia;
-- robi zrzuty ekranów LUMI w symulatorze (artefakt `ekrany-lumi`);
+- robi zrzuty ekranów Zeano w symulatorze (artefakt `ekrany-zeano`);
 - sprawdza typy, testy i build aplikacji.
 
 Na sprzęcie dotąd nic nie było uruchomione: kolejny krok to złożenie prototypu z koszyka i test rozmów - instrukcja krok po kroku, także bez lutowania: [`firmware/docs/skladanie.md`](firmware/docs/skladanie.md).

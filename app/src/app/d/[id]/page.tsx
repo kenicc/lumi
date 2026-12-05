@@ -13,13 +13,13 @@ const SECTIONS: { href: string; ico: IconName; title: string; desc: string; sect
   { href: "kontakty", ico: "phone", title: "Kontakty", desc: "kto jest pod przyciskiem Dzwoń", section: "contacts" },
   { href: "zaproponuj", ico: "plus", title: "Zaproponuj kontakt", desc: "opiekun zdecyduje, czy dodać", section: "propose" },
   { href: "ekran", ico: "home", title: "Ekran główny", desc: "zegar, data i pogoda", section: "home" },
-  { href: "wiadomosci", ico: "message", title: "Wiadomości", desc: "krótki tekst na ekran LUMI", section: "messages" },
+  { href: "wiadomosci", ico: "message", title: "Wiadomości", desc: "krótki tekst na ekran Zeano", section: "messages" },
   { href: "przypomnienia", ico: "alarm", title: "Przypomnienia", desc: "leki, posiłki, wizyty - z potwierdzeniem", section: "reminders" },
   { href: "radio", ico: "radio", title: "Radio i muzyka", desc: "stacje, podcasty, piosenki", section: "media" },
   { href: "wyglad", ico: "sun", title: "Wygląd i dźwięk", desc: "wielkość tekstu, głośność, cisza nocna", section: "look" },
   { href: "pogoda", ico: "cloud", title: "Pogoda", desc: "miejscowość", section: "weather" },
   { href: "dostepnosc", ico: "access", title: "Dostępność", desc: "auto-odbieranie, drżenie dłoni, blokady", section: "access" },
-  { href: "wifi", ico: "wifi", title: "Wi-Fi", desc: "sieci, z którymi łączy się LUMI", section: "wifi" },
+  { href: "wifi", ico: "wifi", title: "Wi-Fi", desc: "sieci, z którymi łączy się Zeano", section: "wifi" },
   { href: "osoby", ico: "users", title: "Osoby", desc: "kto ma dostęp do ustawień", section: "people" },
 ];
 
@@ -28,7 +28,7 @@ const STATE: Record<DayState, { text: string; cls: string }> = {
   missed: { text: "bez potwierdzenia", cls: "badge bad" },
   snoozed: { text: "odłożone", cls: "badge" },
   shown: { text: "przypomniane", cls: "badge ok" },
-  waiting: { text: "LUMI przypomina", cls: "badge" },
+  waiting: { text: "Zeano przypomina", cls: "badge" },
   upcoming: { text: "później", cls: "dim small" },
   unknown: { text: "brak informacji", cls: "badge bad" },
 };
@@ -78,7 +78,7 @@ export default async function Device({ params, searchParams }: { params: Promise
         </div>
         {pending && (
           <p className="small dim">
-            Ostatnia zmiana czeka na LUMI. {online ? "Powinna dotrzeć w ciągu minuty." : "Dotrze, gdy LUMI połączy się z siecią."}
+            Ostatnia zmiana czeka na Zeano. {online ? "Powinna dotrzeć w ciągu minuty." : "Dotrze, gdy Zeano połączy się z siecią."}
           </p>
         )}
         {(d.status?.battery ?? 100) <= 20 && !d.status?.charging && <p className="flash err">Słaba bateria - przypomnij o ładowaniu.</p>}
@@ -126,7 +126,7 @@ export default async function Device({ params, searchParams }: { params: Promise
               <li key={c.version} style={{ padding: "10px 0" }}>
                 <b>{c.author}</b> {c.summary}
                 <div className="dim small">
-                  {ago(c.created_at)} · {c.version <= d.applied_version ? "jest na LUMI" : "czeka na LUMI"}
+                  {ago(c.created_at)} · {c.version <= d.applied_version ? "jest na Zeano" : "czeka na Zeano"}
                 </div>
               </li>
             ))}

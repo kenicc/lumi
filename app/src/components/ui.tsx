@@ -14,7 +14,7 @@ export function Flash({ ok, err }: { ok?: string; err?: string }) {
   if (ok === "1")
     return (
       <div className="flash ok" role="status">
-        Zapisano. LUMI pobierze zmianę zwykle w kilkanaście sekund (gdy śpi na baterii - do minuty) i pokaże, kto ją
+        Zapisano. Zeano pobierze zmianę zwykle w kilkanaście sekund (gdy śpi na baterii - do minuty) i pokaże, kto ją
         wprowadził.
       </div>
     );

@@ -1,6 +1,6 @@
-"""Wydanie nowej wersji oprogramowania dla LUMI.
+"""Wydanie nowej wersji oprogramowania dla Zeano.
 
-1. Podbij LUMI_FW_BUILD (i LUMI_FW_VERSION) w src/Version.h.
+1. Podbij ZEANO_FW_BUILD (i ZEANO_FW_VERSION) w src/Version.h.
 2. pio run -e <środowisko>
 3. SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... python3 tools/release.py <środowisko> [--notes "co nowego"]
 
@@ -25,8 +25,8 @@ ROOT = os.path.join(os.path.dirname(__file__), "..")
 
 def version():
     src = open(os.path.join(ROOT, "src", "Version.h")).read()
-    v = re.search(r'LUMI_FW_VERSION "([^"]+)"', src).group(1)
-    b = int(re.search(r"LUMI_FW_BUILD (\d+)", src).group(1))
+    v = re.search(r'ZEANO_FW_VERSION "([^"]+)"', src).group(1)
+    b = int(re.search(r"ZEANO_FW_BUILD (\d+)", src).group(1))
     return v, b
 
 

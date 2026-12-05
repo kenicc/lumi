@@ -5,7 +5,7 @@ Użycie: python3 tools/make_background.py obraz.jpg [jasność 0.0-1.0, domyśln
 
 Przyciemnienie jest robione tu, a nie na urządzeniu: biały tekst zegara musi być czytelny dla
 słabszego wzroku, a mieszanie półprzezroczystej warstwy przy każdym odświeżeniu kosztowałoby czas.
-Włączenie w firmware: flaga -DLUMI_TEST_BACKGROUND (platformio.ini albo src/BuildConfig.h).
+Włączenie w firmware: flaga -DZEANO_TEST_BACKGROUND (platformio.ini albo src/BuildConfig.h).
 """
 import os
 import sys
@@ -36,7 +36,7 @@ def main():
     out = os.path.join(os.path.dirname(__file__), "..", "src", "ui", "bg_test.c")
     with open(out, "w") as f:
         f.write("// Tło testowe ekranu zegara - wygenerowane przez tools/make_background.py, nie edytuj ręcznie\n")
-        f.write('#include "../BuildConfig.h"\n#ifdef LUMI_TEST_BACKGROUND\n#include "lvgl.h"\n\n')
+        f.write('#include "../BuildConfig.h"\n#ifdef ZEANO_TEST_BACKGROUND\n#include "lvgl.h"\n\n')
         f.write("static const uint8_t bg_test_map[] = {\n")
         for i in range(0, len(data), 32):
             f.write("  " + ",".join("0x%02x" % x for x in data[i:i + 32]) + ",\n")

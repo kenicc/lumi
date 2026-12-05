@@ -14,7 +14,7 @@ describe("usunięcie konta", () => {
     ]);
     expect(plan).toEqual({ promote: [{ device_id: "L1", user_id: "ola" }], deleteDevices: [] });
   });
-  it("opiekun sam: LUMI do usunięcia; tylko znajomy: on zostaje opiekunem", () => {
+  it("opiekun sam: Zeano do usunięcia; tylko znajomy: on zostaje opiekunem", () => {
     const plan = planAccountDeletion("ania", [
       m("L1", "ania", "guardian", "2026-01-01"),
       m("L2", "ania", "guardian", "2026-01-01"),
@@ -41,10 +41,10 @@ describe("retencja i pliki", async () => {
     expect([db.tables.reminder_events.length, db.tables.messages.length, db.tables.changes.length]).toEqual([1, 1, 1]);
   });
   it("usuwa pliki urządzenia, cudzych nie rusza", async () => {
-    await db.client.storage.from("photos").upload("LUMI-000001/a.565", Buffer.alloc(4));
-    await db.client.storage.from("music").upload("LUMI-000001/x.mp3", Buffer.alloc(4));
-    await db.client.storage.from("photos").upload("LUMI-000002/b.565", Buffer.alloc(4));
-    await deleteDeviceFiles("LUMI-000001");
-    expect([...db.files.keys()]).toEqual(["photos/LUMI-000002/b.565"]);
+    await db.client.storage.from("photos").upload("ZEANO-000001/a.565", Buffer.alloc(4));
+    await db.client.storage.from("music").upload("ZEANO-000001/x.mp3", Buffer.alloc(4));
+    await db.client.storage.from("photos").upload("ZEANO-000002/b.565", Buffer.alloc(4));
+    await deleteDeviceFiles("ZEANO-000001");
+    expect([...db.files.keys()]).toEqual(["photos/ZEANO-000002/b.565"]);
   });
 });

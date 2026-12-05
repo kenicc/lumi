@@ -111,7 +111,7 @@ Kontrast sprawdź dla każdej pary tekst/tło **w obu motywach**. Wtyczka Figmy 
 | 10 | **Wiadomość od rodziny** | od kogo, tekst do 120 znaków (musi się zmieścić w największym tekście), kiedy | Dobrze / Zadzwoń / - |
 | 11 | **Przypomnienie** | tekst ("Weź leki na ciśnienie"), godzina | Zrobione / - / Później |
 | 12 | **Komunikat** | "Ania dodała kontakt Basia", "Bateria słaba (15%). Podłącz ładowarkę." Senior musi wiedzieć, że coś się zmieniło. | OK / - / - |
-| 13 | **Parowanie, krok 1** | kod QR do Wi-Fi LUMI plus instrukcja dla rodziny | - |
+| 13 | **Parowanie, krok 1** | kod QR do Wi-Fi Zeano plus instrukcja dla rodziny | - |
 | 14 | **Parowanie, krok 2** | kod QR do aplikacji plus kod tekstowy | - |
 | 15 | **Tryb jednego przycisku** | dla osób, które nie trafiają w przyciski: wyróżnienie przechodzi po kolei po etykietach, jedno naciśnięcie dowolnego przycisku wybiera | wszystkie, z wyróżnieniem |
 | 16 | **Ustawienia** (przytrzymany Dom) | Wi-Fi z hasłem wpisywanym rolką, kontakty (z karty SIM, wpisane), wielkość tekstu, dzwonek, aplikacja rodziny, informacje | Wyżej / Wybierz / Niżej, Dom = wstecz |
@@ -156,28 +156,28 @@ Kontrast sprawdź dla każdej pary tekst/tło **w obu motywach**. Wtyczka Figmy 
 | Ekran | Zawartość |
 | --- | --- |
 | **Logowanie** | e-mail i kod jednorazowy (bez hasła) |
-| **Lista urządzeń** | wszystkie LUMI, do których mam dostęp: imię ("Mama"), stan online, bateria |
+| **Lista urządzeń** | wszystkie Zeano, do których mam dostęp: imię ("Mama"), stan online, bateria |
 | **Urządzenie (pulpit)** | stan (online, bateria, zasięg, czy zmiany dotarły), dzisiejsze przypomnienia z wynikiem, menu sekcji |
 | **Kontakty** | lista z kolejnością (to kolejność pod przyciskiem Dzwoń), dodaj, zmień, usuń, zdjęcie, auto-odbieranie, propozycje od znajomych do akceptacji |
 | **Zaproponuj kontakt** | dla znajomych: imię i numer |
-| **Ekran główny** | podgląd ekranu LUMI na żywo plus wybór 3 skrótów |
-| **Wiadomości** | wysłanie tekstu na ekran LUMI, historia z potwierdzeniem przeczytania |
+| **Ekran główny** | podgląd ekranu Zeano na żywo plus wybór 3 skrótów |
+| **Wiadomości** | wysłanie tekstu na ekran Zeano, historia z potwierdzeniem przeczytania |
 | **Przypomnienia** | lista (godzina, tekst, dni, czy wymaga potwierdzenia), historia wykonania |
 | **Radio i muzyka** | stacje FM, internetowe, wgrywanie piosenek (MP3) |
 | **Wygląd i dźwięk** | wielkość tekstu, kontrast, jasność, wygaszanie, głośności, cisza nocna |
 | **Pogoda** | miejscowość |
 | **Dostępność** | auto-odbieranie, odporność na drżenie dłoni (czas naciśnięcia, ignorowanie powtórzeń), blokady przycisków, tryb jednego przycisku |
-| **Wi-Fi** | sieci, z którymi łączy się LUMI |
+| **Wi-Fi** | sieci, z którymi łączy się Zeano |
 | **Osoby** | kto ma dostęp, role, zaproszenia |
-| **Parowanie** | dodanie nowego LUMI: skan kodu QR z ekranu, nadanie imienia |
+| **Parowanie** | dodanie nowego Zeano: skan kodu QR z ekranu, nadanie imienia |
 | **Profil** | imię i forma ("Ania dodała" / "Marek dodał"), powiadomienia push, usunięcie konta |
 | **Prywatność** | treść prawna (RODO) |
 
 ### Stany, o których łatwo zapomnieć
 
 - pusty stan każdej listy (brak kontaktów, brak przypomnień);
-- LUMI offline: od kiedy i co robić;
-- zmiana zapisana, ale jeszcze niedostarczona do urządzenia ("czeka na LUMI");
+- Zeano offline: od kiedy i co robić;
+- zmiana zapisana, ale jeszcze niedostarczona do urządzenia ("czeka na Zeano");
 - błąd zapisu, brak uprawnień, sesja wygasła;
 - pierwsze uruchomienie: zachęta do włączenia powiadomień i dodania do ekranu głównego.
 

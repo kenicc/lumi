@@ -13,7 +13,7 @@ const Body = z.object({
   variant: z.string().max(16).optional(),
   fw: z.string().max(32).optional(),
   build: z.number().int().min(0).optional(),
-  // ustawienia zrobione na samym LUMI przed parowaniem - parowanie zacznie od nich
+  // ustawienia zrobione na samym Zeano przed parowaniem - parowanie zacznie od nich
   local: LocalSnapshotSchema.optional(),
 });
 
@@ -24,9 +24,9 @@ export async function POST(req: Request) {
   const db = admin();
   const { data: existing } = await db.from("devices").select("id, secret_hash").eq("id", id).maybeSingle();
   const now = new Date().toISOString();
-  // wersja ustawień, którą LUMI ma na dysku: po ponownym parowaniu numeracja idzie dalej od niej,
+  // wersja ustawień, którą Zeano ma na dysku: po ponownym parowaniu numeracja idzie dalej od niej,
   // inaczej urządzenie uznałoby nowe ustawienia (od wersji 1) za starsze od swoich
-  const has = Math.max(0, Math.min(2_000_000_000, Math.trunc(Number(req.headers.get("x-lumi-version")) || 0)));
+  const has = Math.max(0, Math.min(2_000_000_000, Math.trunc(Number(req.headers.get("x-zeano-version")) || 0)));
   if (!existing) {
     const { error } = await db.from("devices").insert({ id, secret_hash: sha256(secret), pair_hash: sha256(pair), variant, fw, fw_build: build ?? 0, last_seen: now, applied_version: has, local_settings: local ?? null });
     if (error) return NextResponse.json({ error: "db" }, { status: 500 });

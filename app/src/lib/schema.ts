@@ -99,5 +99,5 @@ export function defaultSettings(): Settings {
   };
 }
 
-// Kolory kółek z inicjałem - dobrze widoczne na ciemnym ekranie LUMI, z białą literą
+// Kolory kółek z inicjałem - dobrze widoczne na ciemnym ekranie Zeano, z białą literą
 export const CONTACT_COLORS = ["#3D8BFD", "#C2185B", "#2E7D32", "#6D4C41", "#7B1FA2", "#E65100", "#00838F", "#5D4037"];

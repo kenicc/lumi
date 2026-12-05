@@ -1,5 +1,5 @@
 #pragma once
-// Zmiany ustawień zrobione na samym LUMI (bez telefonu): czysta logika na dokumencie konfiguracji,
+// Zmiany ustawień zrobione na samym Zeano (bez telefonu): czysta logika na dokumencie konfiguracji,
 // testowana w test/test_core. Zmiana to operacja ("dodaj kontakt"), a nie cały dokument, bo:
 // - bez parowania trafia tylko do /config.json na urządzeniu;
 // - po sparowaniu ta sama operacja idzie do serwera (zdarzenie "setting") i jest nakładana na

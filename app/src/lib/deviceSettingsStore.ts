@@ -1,4 +1,4 @@
-// Zapis zmiany zrobionej na samym LUMI (zdarzenie "setting"): ta sama blokada wersji co zapis
+// Zapis zmiany zrobionej na samym Zeano (zdarzenie "setting"): ta sama blokada wersji co zapis
 // rodziny (lib/store.ts) - przy kolizji operacja nakłada się na nowsze ustawienia.
 import "server-only";
 import { buildDeviceConfig } from "./config";
@@ -18,7 +18,7 @@ export async function saveDeviceOp(deviceId: string, deviceName: string | null, 
     const next = applySettingOp(prev, op);
     if (!next) return false;
     const version = row.config_version + 1;
-    // bez autora w dokumencie: LUMI nie pokaże seniorowi komunikatu o jego własnej zmianie
+    // bez autora w dokumencie: Zeano nie pokaże seniorowi komunikatu o jego własnej zmianie
     const config = buildDeviceConfig(next, version, "", "");
     const { data: upd } = await db
       .from("devices")
@@ -27,7 +27,7 @@ export async function saveDeviceOp(deviceId: string, deviceName: string | null, 
       .eq("config_version", row.config_version)
       .select("id");
     if (upd?.length) {
-      await db.from("changes").insert({ device_id: deviceId, user_id: null, author: `${deviceName ?? "LUMI"} (na urządzeniu)`, summary: summarize(prev, next, "n"), version });
+      await db.from("changes").insert({ device_id: deviceId, user_id: null, author: `${deviceName ?? "Zeano"} (na urządzeniu)`, summary: summarize(prev, next, "n"), version });
       return true;
     }
   }

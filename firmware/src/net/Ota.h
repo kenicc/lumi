@@ -3,10 +3,10 @@
 // - nowa wersja zapisuje się do drugiej partycji, stara zostaje nietknięta;
 // - obraz musi mieć poprawny skrót SHA-256 i podpis ECDSA P-256 twórcy (klucz publiczny
 //   w ota_pubkey.h) - bez klucza aktualizacje są wyłączone;
-// - jeśli nowa wersja 3 razy nie dojdzie do stanu "zdrowa", LUMI wraca do poprzedniej. Zdrowa =
+// - jeśli nowa wersja 3 razy nie dojdzie do stanu "zdrowa", Zeano wraca do poprzedniej. Zdrowa =
 //   3 min pracy i połączenie z serwerem: wersja, która nie umie się połączyć, nie dostałaby już
 //   żadnej poprawki (app/App.cpp, checkHealth);
-// - instalacja tylko w nocy (2:00-5:00), gdy LUMI nic nie robi i ma baterię lub ładowarkę.
+// - instalacja tylko w nocy (2:00-5:00), gdy Zeano nic nie robi i ma baterię lub ładowarkę.
 #include <string>
 
 namespace ota {

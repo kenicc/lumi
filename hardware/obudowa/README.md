@@ -1,10 +1,10 @@
-# Obudowa prototypu LUMI (ekran 2,8", kwadratowe przyciski)
+# Obudowa prototypu Zeano (ekran 2,8", kwadratowe przyciski)
 
 ![Złożenie](podglad.png)
 
 ![Widok od frontu](front.png)
 
-Model jest parametryczny i powstał w OpenSCAD: `lumi_obudowa.scad`. Pliki do druku:
+Model jest parametryczny i powstał w OpenSCAD: `zeano_obudowa.scad`. Pliki do druku:
 
 | Plik | Co to | Jak drukować |
 | --- | --- | --- |
@@ -96,8 +96,8 @@ Parametry na początku pliku pozwalają zmienić m.in.:
 Pliki STL i podglądy generuje się poleceniami:
 
 ```
-openscad -D 'czesc="przod"' -o przod.stl lumi_obudowa.scad
-openscad -D 'czesc="tyl"' -o tyl.stl lumi_obudowa.scad
-openscad -D 'czesc="przyciski"' -o przyciski.stl lumi_obudowa.scad
-openscad -D 'czesc="zlozenie"' --preview --imgsize=1200,900 --camera=60,50,0,30,0,-25,330 -o podglad.png lumi_obudowa.scad
+openscad -D 'czesc="przod"' -o przod.stl zeano_obudowa.scad
+openscad -D 'czesc="tyl"' -o tyl.stl zeano_obudowa.scad
+openscad -D 'czesc="przyciski"' -o przyciski.stl zeano_obudowa.scad
+openscad -D 'czesc="zlozenie"' --preview --imgsize=1200,900 --camera=60,50,0,30,0,-25,330 -o podglad.png zeano_obudowa.scad
 ```

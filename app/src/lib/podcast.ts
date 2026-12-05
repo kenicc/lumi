@@ -1,5 +1,5 @@
 // Podcasty: rodzina podaje adres kanału RSS, serwer wyciąga najnowsze odcinki (plik MP3 + tytuł).
-// LUMI dostaje gotową listę adresów jak playlistę - nie musi rozumieć RSS ani XML.
+// Zeano dostaje gotową listę adresów jak playlistę - nie musi rozumieć RSS ani XML.
 import "server-only";
 import { lookup } from "node:dns/promises";
 import { buildDeviceConfig } from "./config";
@@ -35,7 +35,7 @@ export async function fetchEpisodes(feed: string, n = EPISODES): Promise<Episode
       res = await fetch(url, {
         signal: AbortSignal.timeout(TIMEOUT_MS),
         redirect: "manual",
-        headers: { "User-Agent": "LUMI-podcast/1.0", Accept: "application/rss+xml, application/xml, text/xml" },
+        headers: { "User-Agent": "ZEANO-podcast/1.0", Accept: "application/rss+xml, application/xml, text/xml" },
       });
     } catch {
       return "Nie udało się pobrać podcastu - sprawdź adres";
@@ -65,7 +65,7 @@ export async function fetchEpisodes(feed: string, n = EPISODES): Promise<Episode
 
 /**
  * Odświeżenie podcastów wszystkich urządzeń (z harmonogramu). Zmienia ustawienia tylko, gdy
- * pojawił się nowszy odcinek. Bez autora i opisu zmiany - LUMI nie pokaże seniorowi komunikatu
+ * pojawił się nowszy odcinek. Bez autora i opisu zmiany - Zeano nie pokaże seniorowi komunikatu
  * "zmiana od rodziny" przy każdym nowym odcinku.
  */
 export async function refreshPodcasts(): Promise<number> {

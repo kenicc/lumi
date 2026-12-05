@@ -47,7 +47,7 @@ export default async function Access({ params, searchParams }: { params: Promise
           <select id="minPressMs" name="minPressMs" defaultValue={a.minPressMs}>
             {TREMOR.map((t) => <option key={t.v} value={t.v}>{t.t}</option>)}
           </select>
-          <p className="dim small">Przy drżeniu LUMI ignoruje bardzo krótkie dotknięcia.</p>
+          <p className="dim small">Przy drżeniu Zeano ignoruje bardzo krótkie dotknięcia.</p>
           <label htmlFor="repeatIgnoreMs">Ignoruj powtórzone naciśnięcia przez</label>
           <select id="repeatIgnoreMs" name="repeatIgnoreMs" defaultValue={a.repeatIgnoreMs}>
             {[250, 500, 1000, 1500].map((v) => <option key={v} value={v}>{(v / 1000).toLocaleString("pl-PL")} s</option>)}
@@ -60,7 +60,7 @@ export default async function Access({ params, searchParams }: { params: Promise
           <label className="check"><input type="checkbox" name="lockCall" defaultChecked={a.locked.includes("call")} /> Zablokuj przycisk Dzwoń</label>
           <label className="check">
             <input type="checkbox" name="blockPowerOff" defaultChecked={!a.allowPowerOff} />
-            <span>Nie pozwalaj wyłączyć LUMI włącznikiem<br /><span className="dim small">Gdy zdarza się wyłączać je przypadkiem - wyłączone LUMI nie odbierze rozmowy.</span></span>
+            <span>Nie pozwalaj wyłączyć Zeano włącznikiem<br /><span className="dim small">Gdy zdarza się wyłączać je przypadkiem - wyłączone Zeano nie odbierze rozmowy.</span></span>
           </label>
         </section>
         <SaveBar />

@@ -6,7 +6,7 @@ namespace local {
 
 namespace {
 
-// te same kolory co w aplikacji (CONTACT_COLORS) - kontakt dodany na LUMI wygląda tak samo
+// te same kolory co w aplikacji (CONTACT_COLORS) - kontakt dodany na Zeano wygląda tak samo
 const char* const COLORS[] = {"#3D8BFD", "#C2185B", "#2E7D32", "#6D4C41", "#7B1FA2", "#E65100", "#00838F", "#5D4037"};
 constexpr size_t NCOLORS = sizeof(COLORS) / sizeof(COLORS[0]);
 

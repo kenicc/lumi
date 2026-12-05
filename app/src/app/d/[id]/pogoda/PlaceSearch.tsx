@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 
 interface Place { name: string; admin1?: string; latitude: number; longitude: number }
 
-// Wyszukiwarka miejscowości (Open-Meteo, bez klucza) - LUMI dostaje współrzędne
+// Wyszukiwarka miejscowości (Open-Meteo, bez klucza) - Zeano dostaje współrzędne
 export function PlaceSearch({ place, lat, lon }: { place: string; lat: number; lon: number }) {
   const [q, setQ] = useState("");
   const [results, setResults] = useState<Place[]>([]);

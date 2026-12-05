@@ -1,4 +1,4 @@
-# LUMI Pocket - oprogramowanie prototypu
+# Zeano Pocket - oprogramowanie prototypu
 
 Firmware dla ESP32-S3 DevKitC-1 N16R8 zgodny z dokumentacją v2.0. Jedna aplikacja na urządzeniu: rozmowy (VoLTE), radio FM i internetowe, muzyka od rodziny, zegar i pogoda, konfiguracja od rodziny.
 
@@ -44,10 +44,10 @@ UPDATE_GOLDEN=1 sim/build.sh   # po zamierzonej zmianie wyglądu: zapisz nowe wz
 ```
 
 Pierwsze uruchomienie bez konfiguracji daje dwie drogi:
-- **z telefonem**: kod QR sieci LUMI (telefon podaje domowe Wi-Fi na stronie 192.168.4.1), potem kod QR parowania z aplikacją rodziny (`../app`);
-- **bez telefonu**: zielony Dzwoń ("Ustaw bez telefonu") otwiera menu ustawień na samym LUMI.
+- **z telefonem**: kod QR sieci Zeano (telefon podaje domowe Wi-Fi na stronie 192.168.4.1), potem kod QR parowania z aplikacją rodziny (`../app`);
+- **bez telefonu**: zielony Dzwoń ("Ustaw bez telefonu") otwiera menu ustawień na samym Zeano.
 
-Adres aplikacji: flaga `LUMI_SERVER` w `platformio.ini`, strona 192.168.4.1 albo konsola `server <adres>`.
+Adres aplikacji: flaga `ZEANO_SERVER` w `platformio.ini`, strona 192.168.4.1 albo konsola `server <adres>`.
 
 Bez aplikacji: wpisz Wi-Fi i numery w `data/config.json` (opis pól: [docs/config.md](docs/config.md)) i wgraj `uploadfs`.
 
@@ -55,7 +55,7 @@ Bez aplikacji: wpisz Wi-Fi i numery w `data/config.json` (opis pól: [docs/confi
 | --- | --- |
 | ![](docs/ekrany/00_parowanie_wifi.png) | ![](docs/ekrany/00_parowanie_aplikacja.png) |
 
-Ustawienia sprzętowe w `src/hw/Board.h`: wersja DevKitu (`LUMI_DEVKIT_V10` dla v1.0 - dioda RGB na innym pinie), sterowanie PWRKEY modemu, obrót ekranu, dzielnik baterii.
+Ustawienia sprzętowe w `src/hw/Board.h`: wersja DevKitu (`ZEANO_DEVKIT_V10` dla v1.0 - dioda RGB na innym pinie), sterowanie PWRKEY modemu, obrót ekranu, dzielnik baterii.
 
 ## Etap 1: test VoLTE
 
@@ -69,7 +69,7 @@ Do tego etapu wystarczy DevKit + płytka modemu + karta SIM, bez ekranu i przyci
 
 Interfejs da się testować bez przylutowanych przycisków: `key call`, `key mid`, `key power long`, `wheel 2`.
 
-### Ustawienia na samym LUMI (bez telefonu)
+### Ustawienia na samym Zeano (bez telefonu)
 
 Przytrzymany Dom otwiera menu ustawień (`src/app/Setup.cpp`):
 
@@ -83,7 +83,7 @@ Przytrzymany Dom otwiera menu ustawień (`src/app/Setup.cpp`):
 
 Sterowanie wszędzie takie samo: rolka albo górny/dolny przesuwa, środkowy wybiera, zielony Dzwoń = gotowe, Dom = wstecz (przytrzymany: do zegara).
 
-LUMI działa w pełni bez aplikacji. Zmiany są operacjami (`src/core/LocalEdit.h`):
+Zeano działa w pełni bez aplikacji. Zmiany są operacjami (`src/core/LocalEdit.h`):
 - **bez parowania** trafiają tylko do `/config.json`; przy parowaniu aplikacja przejmuje kontakty, wielkość tekstu i dzwonek zamiast zaczynać od pustej listy;
 - **po sparowaniu** ta sama zmiana idzie też do serwera i nakłada się na aktualne ustawienia rodziny (w historii: "Mama (na urządzeniu) dodaje kontakt ...").
 
@@ -91,7 +91,7 @@ Hasło Wi-Fi zostaje w urządzeniu i nie trafia na serwer.
 
 ## Oszczędzanie energii
 
-Gdy LUMI nic nie robi (zgaszony ekran, bez rozmowy i bez radia internetowego):
+Gdy Zeano nic nie robi (zgaszony ekran, bez rozmowy i bez radia internetowego):
 - procesor zwalnia z 240 do 80 MHz, a ekran nie jest odświeżany;
 - pętla logiki działa co 20 ms zamiast 5 ms;
 - na baterii serwer jest odpytywany najwyżej co minutę zamiast co 20 s, bo każde połączenie TLS kosztuje prąd.
@@ -100,16 +100,16 @@ Pierwsze naciśnięcie przycisku albo dzwonek od razu przywraca pełną szybkoś
 
 ## Aktualizacje przez Wi-Fi (OTA)
 
-Nowe wersje trafiają do urządzeń same, bez kabla. Instalują się w nocy (2:00-5:00), gdy LUMI nic nie robi i ma co najmniej 50% baterii albo ładowarkę.
+Nowe wersje trafiają do urządzeń same, bez kabla. Instalują się w nocy (2:00-5:00), gdy Zeano nic nie robi i ma co najmniej 50% baterii albo ładowarkę.
 
 1. Raz: `python3 tools/gen_ota_key.py`. Klucz prywatny zostaje w `keys/` (poza repozytorium), a publiczny trafia do firmware. Urządzenie z pustym kluczem nie przyjmie żadnej aktualizacji.
-2. Każde wydanie: podbij `LUMI_FW_BUILD` w `src/Version.h`, zbuduj (`pio run -e allegro`), potem `SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... python3 tools/release.py allegro --notes "..."`.
+2. Każde wydanie: podbij `ZEANO_FW_BUILD` w `src/Version.h`, zbuduj (`pio run -e allegro`), potem `SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... python3 tools/release.py allegro --notes "..."`.
 3. Test od razu, bez czekania na noc: w konsoli `ota`.
 
 Zabezpieczenia:
 - Obraz musi mieć zgodny skrót SHA-256 i podpis ECDSA P-256. Bez tego jest odrzucany, zanim stanie się aktywny.
-- Nowa wersja zapisuje się na drugą partycję. Jeśli 3 razy z rzędu nie dotrwa do 3 minut pracy, LUMI wraca do poprzedniej i nie pobiera już tej wersji.
-- Restart po instalacji czeka na koniec rozmowy. Po aktualizacji użytkownik widzi komunikat "LUMI ma nową wersję oprogramowania".
+- Nowa wersja zapisuje się na drugą partycję. Jeśli 3 razy z rzędu nie dotrwa do 3 minut pracy, Zeano wraca do poprzedniej i nie pobiera już tej wersji.
+- Restart po instalacji czeka na koniec rozmowy. Po aktualizacji użytkownik widzi komunikat "Zeano ma nową wersję oprogramowania".
 - Wydanie można wstrzymać: `active = false` w tabeli `firmware_releases`.
 
 Weryfikację podpisu sprawdziłem testem: podpis z `release.py` przechodzi przez ten sam kod mbedtls 2.28 co w urządzeniu, a zmieniony obraz jest odrzucany. Sama instalacja na płytce nie była jeszcze uruchomiona.
@@ -122,7 +122,7 @@ Weryfikację podpisu sprawdziłem testem: podpis z `release.py` przechodzi przez
 | `src/hw/` | piny, ekran (LovyanGFX + LVGL 9), przyciski i rolka, bateria |
 | `src/modem/` | rozmowy: jedna warstwa AT dla A7670E i EG915U, rozpoznawanie modemu, stan rozmowy z `AT+CLCC` |
 | `src/audio/` | FM (RDA5807M), strumienie i MP3 (ESP32-audioI2S), dzwonek, wzmacniacz usypiany w ciszy |
-| `src/net/` | tożsamość urządzenia, Wi-Fi z telefonu (własna sieć LUMI), serwer aplikacji przez HTTPS ze sprawdzaniem certyfikatów, pogoda, NTP |
+| `src/net/` | tożsamość urządzenia, Wi-Fi z telefonu (własna sieć Zeano), serwer aplikacji przez HTTPS ze sprawdzaniem certyfikatów, pogoda, NTP |
 | `src/ui/`, `src/app/` | motyw, pasek etykiet, ekrany, pierwszeństwo rozmowy, konsola serwisowa |
 | `sim/` | symulator ekranu na komputerze |
 | `tools/` | generowanie czcionek z polskimi znakami i dźwięków |
@@ -137,7 +137,7 @@ Niesprawdzone na sprzęcie (kod kompiluje się, ale nikt go jeszcze nie uruchomi
 
 Świadomie na później:
 
-- **Powiadomienie w kilka sekund (MQTT).** Teraz LUMI pyta serwer co 20 s, co na Wi-Fi wystarcza.
+- **Powiadomienie w kilka sekund (MQTT).** Teraz Zeano pyta serwer co 20 s, co na Wi-Fi wystarcza.
 - **Aktualizacje OTA.** Partycje są przygotowane (dwie po 5 MB), samo pobieranie i podpisywanie obrazu - razem z serwerem.
 - **Zdjęcia kontaktów.** Na razie kółko z inicjałem w kolorze z aplikacji.
 - **Radio internetowe przez LTE.** Prototyp gra strumienie tylko przez Wi-Fi.

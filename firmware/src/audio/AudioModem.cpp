@@ -3,7 +3,7 @@
 // więc dzwonek gra modem (głośność AT+CRSL), a sygnały interfejsu to tony AT+SIMTONE.
 // Ten sam interfejs co AudioOut.cpp - reszta oprogramowania nie wie, który wariant działa.
 #include "../BuildConfig.h"
-#ifdef LUMI_AUDIO_MODEM
+#ifdef ZEANO_AUDIO_MODEM
 #include <Arduino.h>
 
 #include "../app/Events.h"

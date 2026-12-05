@@ -1,6 +1,6 @@
 // Usunięcie konta (RODO, prawo do usunięcia danych) - plan bez dostępu do bazy, testowany.
 // Główny opiekun nie może zostawić seniora z urządzeniem, którym nikt nie zarządza:
-// rola przechodzi na najdawniej dodaną osobę z rodziny (potem znajomych); LUMI bez nikogo jest usuwane.
+// rola przechodzi na najdawniej dodaną osobę z rodziny (potem znajomych); Zeano bez nikogo jest usuwane.
 import type { Role } from "./types";
 
 export interface Membership {

@@ -29,13 +29,13 @@ export default async function Home() {
       </div>
       {devices.length === 0 && (
         <div className="card stack">
-          <h2 style={{ marginTop: 0 }}>Dodaj pierwsze LUMI</h2>
-          <p>Włącz LUMI i postępuj według ekranu:</p>
+          <h2 style={{ marginTop: 0 }}>Dodaj pierwsze Zeano</h2>
+          <p>Włącz Zeano i postępuj według ekranu:</p>
           <ol>
             <li>Zeskanuj aparatem telefonu pierwszy kod i podaj domowe Wi-Fi.</li>
             <li>Zeskanuj drugi kod - otworzy się ta aplikacja z gotowym parowaniem.</li>
           </ol>
-          <p className="dim small">Ktoś inny już dodał LUMI? Poproś go o zaproszenie na Twój e-mail ({user.email}).</p>
+          <p className="dim small">Ktoś inny już dodał Zeano? Poproś go o zaproszenie na Twój e-mail ({user.email}).</p>
         </div>
       )}
       {devices.map((d) => {

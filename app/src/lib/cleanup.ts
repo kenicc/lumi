@@ -2,7 +2,7 @@ import "server-only";
 import { RETENTION_DAYS } from "./account";
 import { admin } from "./supabase/admin";
 
-// Pliki urządzenia w magazynie (zdjęcia kontaktów, muzyka) - przy usuwaniu LUMI z aplikacji
+// Pliki urządzenia w magazynie (zdjęcia kontaktów, muzyka) - przy usuwaniu Zeano z aplikacji
 export async function deleteDeviceFiles(deviceId: string) {
   const st = admin().storage;
   for (const bucket of ["photos", "music"]) {

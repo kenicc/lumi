@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rysunek wnętrza obudowy LUMI v3 z opisami - z tych samych liczb co model (echo UKLAD z lumi_v3.scad).
+"""Rysunek wnętrza obudowy Zeano v3 z opisami - z tych samych liczb co model (echo UKLAD z zeano_v3.scad).
 
 Użycie: python3 uklad.py  ->  uklad.svg i uklad.png (PNG przez Chromium/Playwright, jeśli jest).
 """
@@ -16,7 +16,7 @@ PAD = 70         # margines rysunku
 
 def echo_scad():
     with tempfile.TemporaryDirectory() as d:
-        out = subprocess.run(["openscad", "-o", f"{d}/x.csg", str(TU / "lumi_v3.scad")], capture_output=True, text=True)
+        out = subprocess.run(["openscad", "-o", f"{d}/x.csg", str(TU / "zeano_v3.scad")], capture_output=True, text=True)
     czesci, otwory, obud = [], [], None
     for line in out.stderr.splitlines():
         if 'ECHO: "' not in line:
@@ -56,7 +56,7 @@ def rysuj(czesci, otwory, obud):
     o = []
     o.append(f'<svg xmlns="http://www.w3.org/2000/svg" width="{szer + bok}" height="{wys + 90}" font-family="Inter, DejaVu Sans, sans-serif">')
     o.append(f'<rect width="100%" height="100%" fill="#fbfaf7"/>')
-    o.append(f'<text x="{PAD}" y="38" font-size="26" font-weight="700" fill="#1b1b1b">LUMI v3 - wnętrze prototypu (widok od frontu, przez front)</text>')
+    o.append(f'<text x="{PAD}" y="38" font-size="26" font-weight="700" fill="#1b1b1b">Zeano v3 - wnętrze prototypu (widok od frontu, przez front)</text>')
     o.append(f'<text x="{PAD}" y="62" font-size="16" fill="#555">Obudowa {W:g} x {H:g} x {GL:g} mm. Kolor = moduł, liczby = głębokość od frontu w mm. Siatka co 10 mm.</text>')
     top = 90
     o.append(f'<g transform="translate(0,{top - PAD + 10})">')

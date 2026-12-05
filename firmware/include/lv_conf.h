@@ -12,7 +12,7 @@
  */
 
 /* clang-format off */
-#if 1 /*LUMI*/
+#if 1 /*Zeano*/
 
 #ifndef LV_CONF_H
 #define LV_CONF_H

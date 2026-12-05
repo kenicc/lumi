@@ -1,5 +1,5 @@
 // Zdjęcie kontaktu: kadrowanie na najciekawszy fragment (zwykle twarz), dwa warianty:
-// - dla LUMI: 96 x 96, surowe piksele RGB565 (little-endian) - ESP32 nie dekoduje JPEG-a,
+// - dla Zeano: 96 x 96, surowe piksele RGB565 (little-endian) - ESP32 nie dekoduje JPEG-a,
 //   tylko wczytuje gotowy obraz w formacie ekranu (18 432 bajty);
 // - dla aplikacji: JPEG 192 x 192.
 import { createHash } from "node:crypto";

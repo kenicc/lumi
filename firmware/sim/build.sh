@@ -17,13 +17,13 @@ if [ ! -f $OBJ/liblvgl.a ]; then
   ar rcs $OBJ/liblvgl.a $OBJ/lv_*.o
 fi
 for f in src/ui/fonts/*.c; do gcc -O1 -w $INC -c "$f" -o "$OBJ/$(basename "$f" .c).o"; done
-g++ -std=gnu++17 -O1 -g $INC sim/sim.cpp src/app/App.cpp src/app/Screens.cpp src/app/Setup.cpp src/app/SelfTest.cpp src/ui/Ui.cpp src/core/*.cpp $OBJ/lumi_*.o $OBJ/liblvgl.a -o $OBJ/lumi_sim
+g++ -std=gnu++17 -O1 -g $INC sim/sim.cpp src/app/App.cpp src/app/Screens.cpp src/app/Setup.cpp src/app/SelfTest.cpp src/ui/Ui.cpp src/core/*.cpp $OBJ/zeano_*.o $OBJ/liblvgl.a -o $OBJ/zeano_sim
 # zdjęcie kontaktu w repozytorium (stałe piksele = powtarzalne wzorce ekranów)
 mkdir -p sim/out/cfg/ph
 cp sim/fixtures/ania.565 sim/out/cfg/ph/0123456789abcdef.565
 # symulator sprawdza zachowanie (kod wyjścia), render.py porównuje ekrany ze wzorcami
 set +e
-$OBJ/lumi_sim
+$OBJ/zeano_sim
 SIM=$?
 python3 sim/render.py
 REN=$?

@@ -13,9 +13,9 @@
 #include "../ui/Icons.h"
 #include "../ui/Ui.h"
 
-LV_FONT_DECLARE(lumi_b20);
-LV_FONT_DECLARE(lumi_r20);
-LV_FONT_DECLARE(lumi_b28);
+LV_FONT_DECLARE(zeano_b20);
+LV_FONT_DECLARE(zeano_r20);
+LV_FONT_DECLARE(zeano_b28);
 
 namespace selftest {
 
@@ -58,8 +58,8 @@ void header(const char* title, const char* hint) {
   lv_obj_set_size(col, lv_pct(100), LV_SIZE_CONTENT);
   char b[64];
   snprintf(b, sizeof b, "Test %d z %d: %s", (int)step + 1, STEPS, title);
-  ui::label(col, &lumi_b20, P.accent, b);
-  if (hint) ui::label(col, &lumi_r20, P.text, hint, true);
+  ui::label(col, &zeano_b20, P.accent, b);
+  if (hint) ui::label(col, &zeano_r20, P.text, hint, true);
 }
 
 void draw() {
@@ -81,7 +81,7 @@ void draw() {
         lv_obj_set_size(r, 76, 90);
         lv_obj_set_pos(r, i * 77, 0);
       }
-      lv_obj_t* l = text(&lumi_b20, P.text, "Kolejno: czerwony, zielony, niebieski, biały?\nGórny = tak, dolny = nie");
+      lv_obj_t* l = text(&zeano_b20, P.text, "Kolejno: czerwony, zielony, niebieski, biały?\nGórny = tak, dolny = nie");
       lv_obj_set_pos(l, 0, 100);
       break;
     }
@@ -90,19 +90,19 @@ void draw() {
       for (int i = 0; i < NBTN; i++) {
         char b[40];
         snprintf(b, sizeof b, "%s %s (GPIO%d)", pressed[i] ? IC_CHECK : "-", kButtons[i].name, kButtons[i].gpio);
-        lv_obj_t* l = ui::label(ui::content(), &lumi_b20, pressed[i] ? P.yes : P.dim, b);
+        lv_obj_t* l = ui::label(ui::content(), &zeano_b20, pressed[i] ? P.yes : P.dim, b);
         lv_obj_set_pos(l, 0, 56 + i * 25);
       }
       break;
     }
     case Step::Wheel:
       header("rolka głośności", wheelPhaseLeft ? "Teraz pokręć rolką w LEWO (ciszej)." : "Pokręć rolką w PRAWO (głośniej).");
-      liveLbl = text(&lumi_b28, P.text, "");
+      liveLbl = text(&zeano_b28, P.text, "");
       lv_obj_align(liveLbl, LV_ALIGN_BOTTOM_LEFT, 0, -20);
       break;
     case Step::Modem:
       header("modem i karta SIM", "Czekam na modem i sieć (do 2 minut). Górny = pomiń.");
-      liveLbl = text(&lumi_r20, P.text, "");
+      liveLbl = text(&zeano_r20, P.text, "");
       lv_obj_align(liveLbl, LV_ALIGN_BOTTOM_LEFT, 0, -10);
       break;
     case Step::Sound:
@@ -110,17 +110,17 @@ void draw() {
       break;
     case Step::Battery:
       header("bateria", "Górny = dalej");
-      liveLbl = text(&lumi_b28, P.text, "");
+      liveLbl = text(&zeano_b28, P.text, "");
       lv_obj_align(liveLbl, LV_ALIGN_BOTTOM_LEFT, 0, -20);
       break;
     case Step::Network:
       header("Wi-Fi i serwer", "Informacyjnie - zależy od konfiguracji. Górny = dalej");
-      liveLbl = text(&lumi_r20, P.text, "");
+      liveLbl = text(&zeano_r20, P.text, "");
       lv_obj_align(liveLbl, LV_ALIGN_BOTTOM_LEFT, 0, -20);
       break;
     case Step::Summary: {
       lv_obj_t* col = ui::column(ui::content(), 2);
-      ui::label(col, &lumi_b20, P.accent, "Wynik (szczegóły w konsoli USB)");
+      ui::label(col, &zeano_b20, P.accent, "Wynik (szczegóły w konsoli USB)");
       for (int i = 0; i < STEPS; i++) {
         char b[96];
         bool ok = results[i] == Res::Pass;
@@ -128,7 +128,7 @@ void draw() {
         std::string shortNote = notes[i].substr(0, notes[i].find(':'));
         snprintf(b, sizeof b, "%s %s%s%s", ok ? IC_CHECK : IC_CLOSE, kStepName[i], shortNote.empty() ? "" : ": ",
                  shortNote.c_str());
-        ui::label(col, &lumi_b20, ok ? P.yes : P.no, b, true);  // ta czcionka ma ikony
+        ui::label(col, &zeano_b20, ok ? P.yes : P.no, b, true);  // ta czcionka ma ikony
       }
       break;
     }
@@ -215,7 +215,7 @@ void onKey(Key k, Ev type) {
     case Step::Screen:
       if (yes) finish(Res::Pass);
       if (no)
-        finish(Res::Fail, "złe kolory: negatyw - przełącz LUMI_PANEL_INVERT; czerwony z niebieskim zamienione - rgb_order w Display.cpp");
+        finish(Res::Fail, "złe kolory: negatyw - przełącz ZEANO_PANEL_INVERT; czerwony z niebieskim zamienione - rgb_order w Display.cpp");
       break;
     case Step::Buttons:
       for (int i = 0; i < NBTN; i++)

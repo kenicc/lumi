@@ -16,7 +16,7 @@ export default async function Reminders({ params, searchParams }: { params: Prom
       <Top back={{ href: `/d/${id}`, label: device.name ?? id }} />
       <h1>Przypomnienia</h1>
       <p className="dim">
-        LUMI pokaże tekst na cały ekran z dźwiękiem, aż ktoś naciśnie „Zrobione”. Można odłożyć dwa razy po 10 minut. Gdy nikt
+        Zeano pokaże tekst na cały ekran z dźwiękiem, aż ktoś naciśnie „Zrobione”. Można odłożyć dwa razy po 10 minut. Gdy nikt
         nie potwierdzi, dostaniesz powiadomienie.
       </p>
       <Flash ok={ok} err={err} />

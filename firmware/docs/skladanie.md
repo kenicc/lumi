@@ -4,7 +4,7 @@ Instrukcja dla części z koszyka Allegro (środowisko `allegro`). Prototyp skł
 
 | Etap | Co działa | Lutowanie |
 | --- | --- | --- |
-| **A. Ekran i przyciski** | cały interfejs LUMI, przyciski, rolka, Wi-Fi, parowanie z aplikacją, przypomnienia, wiadomości | **nie trzeba**, o ile ESP32 ma wlutowane piny (sprawdź w kroku A0) |
+| **A. Ekran i przyciski** | cały interfejs Zeano, przyciski, rolka, Wi-Fi, parowanie z aplikacją, przypomnienia, wiadomości | **nie trzeba**, o ile ESP32 ma wlutowane piny (sprawdź w kroku A0) |
 | **B. Rozmowy** | dzwonienie, odbieranie, dzwonek, sygnały przycisków, poziom baterii | SIM800L zwykle przychodzi z **luźną listwą pinów**: 12 punktów lutowania albo wersja z wlutowanymi pinami |
 
 Najpierw zrób cały etap A. Jeśli on działa, a coś nie działa w etapie B, problem jest na pewno w modemie albo jego zasilaniu, a nie w reszcie.
@@ -89,12 +89,12 @@ Najlepiej opisz przyciski taśmą albo kawałkiem kartki. Przy teście łatwiej 
 3. Podłącz ESP32 kablem do gniazda opisanego **COM** (na niektórych płytkach **UART**). Przez to gniazdo działa wgrywanie i konsola. Windows pokaże je w Menedżerze urządzeń jako "USB-Enhanced-SERIAL CH343 (COMx)" albo "CP210x". Jeśli nie ma go wcale, zainstaluj sterownik CH343 albo CP210x.
 4. Kliknij **Upload**, a potem w menu PlatformIO (allegro → Platform) **Upload Filesystem Image**. Uwaga: nie "Build Filesystem Image", bo ta opcja tylko buduje plik na komputerze. Upload Filesystem Image wgrywa dźwięki i przykładową konfigurację. Monitor musi być wtedy zamknięty, bo zajmuje port.
 5. Jeśli wgrywanie się nie zaczyna: przytrzymaj BOOT, naciśnij i puść RST, puść BOOT, spróbuj ponownie.
-6. Otwórz **Serial Monitor** (115200) i naciśnij RST. Po kilku sekundach powinna pojawić się linia `[config] wersja 1, kontakty: 4...`, a potem `LUMI allegro gotowe`. Wpisz `help`.
+6. Otwórz **Serial Monitor** (115200) i naciśnij RST. Po kilku sekundach powinna pojawić się linia `[config] wersja 1, kontakty: 4...`, a potem `Zeano allegro gotowe`. Wpisz `help`.
 
 Komunikaty `no matching wifi found!` są normalne, dopóki w `data/config.json` nie ma nazwy i hasła twojej sieci.
 
 **Ekran zostaje czarny albo biały:**
-- Program nie potrzebuje do tego ekranu: jeśli w konsoli jest `LUMI allegro gotowe`, ESP32 działa, a problem leży w połączeniu.
+- Program nie potrzebuje do tego ekranu: jeśli w konsoli jest `Zeano allegro gotowe`, ESP32 działa, a problem leży w połączeniu.
 - Piny ekranu muszą być **przylutowane**. Listwa tylko włożona w otwory nie ma pewnego styku. Ekran wtedy miga na biało przy ruszaniu albo nie reaguje wcale.
 - Biały ekran bez obrazu oznacza, że podświetlenie działa, ale ekran nie dostał poleceń: sprawdź CS, DC, SDA, SCL i RESET, potem naciśnij RST.
 - `lcd test` w konsoli rysuje pasy: od lewej czerwony, zielony, niebieski, biały, czarny.
@@ -102,7 +102,7 @@ Komunikaty `no matching wifi found!` są normalne, dopóki w `data/config.json` 
 
 ### A6. Test
 
-Odłącz i podłącz USB, **trzymając Home**. LUMI uruchomi test sprzętu.
+Odłącz i podłącz USB, **trzymając Home**. Zeano uruchomi test sprzętu.
 
 | Krok | W etapie A powinno być |
 | --- | --- |
@@ -116,8 +116,8 @@ Odłącz i podłącz USB, **trzymając Home**. LUMI uruchomi test sprzętu.
 
 Jeśli coś jest nie tak, w konsoli jest dokładna podpowiedź. Najczęstsze przypadki:
 - **Biały ekran:** zły przewód SCK, MOSI albo DC.
-- **Negatyw:** zmień `-DLUMI_PANEL_INVERT=0` na `1` w `platformio.ini` (środowisko allegro) i wgraj ponownie.
-- **Obraz obrócony:** ustaw `LUMI_ROTATION` (0-3).
+- **Negatyw:** zmień `-DZEANO_PANEL_INVERT=0` na `1` w `platformio.ini` (środowisko allegro) i wgraj ponownie.
+- **Obraz obrócony:** ustaw `ZEANO_ROTATION` (0-3).
 - **Przycisk nie reaguje:** nóżki są po tej samej stronie przerwy (wtedy przycisk jest stale zwarty albo stale rozwarty) albo przewód trafił do złego pinu.
 - **Rolka działa odwrotnie:** zamień CLK z DT.
 
@@ -158,7 +158,7 @@ SIM800L chwilami pobiera do **2 A**. To najczęstsze źródło problemów na pł
 | VCC | VBAT (dolna czerwona szyna), najkrótszym przewodem |
 | GND | GND |
 | RXD | przez dzielnik: **GPIO47 - 10 kΩ - RXD - 10 kΩ - 10 kΩ - GND** (SIM800L ma logikę 2,8 V, ESP32 daje 3,3 V) |
-| TXD | **GPIO38** (płytka z diodą RGB na GPIO48: YD-ESP32-S3, DevKitC v1.0 - domyślne w wariancie allegro). Przy DevKitC v1.1: GPIO48 i usuń `-DLUMI_DEVKIT_V10` z platformio.ini |
+| TXD | **GPIO38** (płytka z diodą RGB na GPIO48: YD-ESP32-S3, DevKitC v1.0 - domyślne w wariancie allegro). Przy DevKitC v1.1: GPIO48 i usuń `-DZEANO_DEVKIT_V10` z platformio.ini |
 | RST | GPIO42 |
 | RING | GPIO3 |
 | DTR | **GPIO48** (przy DevKitC v1.1: GPIO38) |
@@ -166,7 +166,7 @@ SIM800L chwilami pobiera do **2 A**. To najczęstsze źródło problemów na pł
 | MIC+ / MIC- | mikrofon. Nóżka połączona z obudową mikrofonu to minus (MIC-) |
 | NET | nie podłączaj - to tylko dioda na module |
 
-Wariant allegro zakłada płytkę z diodą RGB na GPIO48 (np. YD-ESP32-S3 z dwoma złączami USB-C i polami "IN-OUT" i "RGB"). Gdy modem nie odpowiada, zamień ze sobą przewody TXD i DTR i usuń flagę `-DLUMI_DEVKIT_V10` z platformio.ini.
+Wariant allegro zakłada płytkę z diodą RGB na GPIO48 (np. YD-ESP32-S3 z dwoma złączami USB-C i polami "IN-OUT" i "RGB"). Gdy modem nie odpowiada, zamień ze sobą przewody TXD i DTR i usuń flagę `-DZEANO_DEVKIT_V10` z platformio.ini.
 
 ### B4. Kolejność włączania
 
@@ -183,7 +183,7 @@ Wariant allegro zakłada płytkę z diodą RGB na GPIO48 (np. YD-ESP32-S3 z dwom
 | nie świeci | brak zasilania na VCC |
 
 5. Test: przytrzymaj Home przy włączaniu. Krok "Modem" powinien pokazać "SIM800 (2G)" i operatora.
-6. Rozmowa: `call 600100200` (Twój numer) albo przycisk Dzwoń na LUMI.
+6. Rozmowa: `call 600100200` (Twój numer) albo przycisk Dzwoń na Zeano.
 
 ### B5. Gdy rozmowa działa
 
@@ -206,7 +206,7 @@ Gdy oba etapy działają, kolejny krok to przeniesienie na płytkę uniwersalną
 
 ## Zegar z baterią DS3231 (opcjonalny)
 
-Bez niego LUMI zna godzinę dopiero po połączeniu z Wi-Fi albo z siecią komórkową, a po odłączeniu zasilania pokazuje `--:--`. Z modułem DS3231 godzina jest od razu po włączeniu, także bez internetu i zasięgu. Moduł spóźnia się najwyżej o około minutę na rok, a LUMI poprawia go przy każdej synchronizacji z siecią.
+Bez niego Zeano zna godzinę dopiero po połączeniu z Wi-Fi albo z siecią komórkową, a po odłączeniu zasilania pokazuje `--:--`. Z modułem DS3231 godzina jest od razu po włączeniu, także bez internetu i zasięgu. Moduł spóźnia się najwyżej o około minutę na rok, a Zeano poprawia go przy każdej synchronizacji z siecią.
 
 Kup moduł `DS3231 mini` (mały, do Raspberry Pi) z baterią CR2032.
 

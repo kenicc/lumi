@@ -13,8 +13,8 @@ export default async function Wifi({ params, searchParams }: { params: Promise<{
       <Top back={{ href: `/d/${id}`, label: device.name ?? id }} />
       <h1>Wi-Fi</h1>
       <p className="dim">
-        Dodaj sieci, z którymi LUMI ma się łączyć, np. u Ciebie w domu przed oddaniem urządzenia. Sieć podana przy pierwszym
-        uruchomieniu jest zapisana w samym LUMI i tu jej nie widać.
+        Dodaj sieci, z którymi Zeano ma się łączyć, np. u Ciebie w domu przed oddaniem urządzenia. Sieć podana przy pierwszym
+        uruchomieniu jest zapisana w samym Zeano i tu jej nie widać.
       </p>
       <Flash ok={ok} err={err} />
       <ul className="list card">

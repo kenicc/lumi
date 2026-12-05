@@ -14,7 +14,7 @@
 #include "../app/Diag.h"
 #include "ota_pubkey.h"
 
-extern "C" const uint8_t lumi_ca_bundle[];
+extern "C" const uint8_t zeano_ca_bundle[];
 
 namespace ota {
 
@@ -30,21 +30,21 @@ bool verifySignature(const uint8_t digest[32], const std::string& sigB64) {
   if (mbedtls_base64_decode(sig, sizeof sig, &sigLen, (const uint8_t*)sigB64.data(), sigB64.size()) != 0) return false;
   mbedtls_pk_context pk;
   mbedtls_pk_init(&pk);
-  bool ok = mbedtls_pk_parse_public_key(&pk, (const uint8_t*)LUMI_OTA_PUBKEY, sizeof(LUMI_OTA_PUBKEY)) == 0 &&
+  bool ok = mbedtls_pk_parse_public_key(&pk, (const uint8_t*)ZEANO_OTA_PUBKEY, sizeof(ZEANO_OTA_PUBKEY)) == 0 &&
             mbedtls_pk_verify(&pk, MBEDTLS_MD_SHA256, digest, 32, sig, sigLen) == 0;
   mbedtls_pk_free(&pk);
   return ok;
 }
 }  // namespace
 
-bool enabled() { return sizeof(LUMI_OTA_PUBKEY) > 1; }
+bool enabled() { return sizeof(ZEANO_OTA_PUBKEY) > 1; }
 
 void begin() {
   Preferences p;
-  p.begin("lumi-ota", false);
+  p.begin("zeano-ota", false);
   int pend = p.getInt("pend", 0);
   if (pend) {
-    if (pend == LUMI_FW_BUILD) {
+    if (pend == ZEANO_FW_BUILD) {
       int tries = p.getInt("tries", 0) + 1;
       if (tries > MAX_TRIES) {
         // nowa wersja nie potrafi się utrzymać - wracamy na partycję z poprzednią
@@ -80,13 +80,13 @@ void markHealthy() {
   pendingProof = false;
   esp_ota_mark_app_valid_cancel_rollback();  // gdy bootloader ma włączony powrót - też potwierdź
   Preferences p;
-  p.begin("lumi-ota", false);
-  if (p.getInt("pend", 0) == LUMI_FW_BUILD) {
+  p.begin("zeano-ota", false);
+  if (p.getInt("pend", 0) == ZEANO_FW_BUILD) {
     p.remove("pend");
     p.remove("tries");
   }
   if (rolledBack) {
-    diag::error("[ota] wrocono z build %d do %d", rolledBack, LUMI_FW_BUILD);
+    diag::error("[ota] wrocono z build %d do %d", rolledBack, ZEANO_FW_BUILD);
     p.remove("rolled");  // raz zgłoszone wystarczy
   }
   p.end();
@@ -98,10 +98,10 @@ int rolledBackFrom() { return rolledBack; }
 
 bool install(const Offer& o, std::string& err) {
   if (!enabled()) return err = "brak klucza publicznego", false;
-  if (o.build <= LUMI_FW_BUILD) return err = "nie nowsza", false;
+  if (o.build <= ZEANO_FW_BUILD) return err = "nie nowsza", false;
   if (o.size < 100000 || o.sha256.size() != 64) return err = "zla oferta", false;
   Preferences rolledCheck;
-  rolledCheck.begin("lumi-ota", false);  // tryb odczytu przy braku przestrzeni wypisuje błąd NVS
+  rolledCheck.begin("zeano-ota", false);  // tryb odczytu przy braku przestrzeni wypisuje błąd NVS
   bool badBefore = rolledCheck.getInt("bad", 0) == o.build;
   rolledCheck.end();
   if (badBefore) return err = "ta wersja juz raz nie wstala", false;
@@ -111,7 +111,7 @@ bool install(const Offer& o, std::string& err) {
   HTTPClient http;
   http.setTimeout(15000);
   bool https = o.url.rfind("https://", 0) == 0;
-  if (https) secure.setCACertBundle(lumi_ca_bundle);
+  if (https) secure.setCACertBundle(zeano_ca_bundle);
   if (!(https ? http.begin(secure, o.url.c_str()) : http.begin(plain, o.url.c_str()))) return err = "adres", false;
   int code = http.GET();
   if (code != 200) {
@@ -170,7 +170,7 @@ bool install(const Offer& o, std::string& err) {
   if (!Update.end(true)) return err = std::string("zapis: ") + Update.errorString(), false;
 
   Preferences p;
-  p.begin("lumi-ota", false);
+  p.begin("zeano-ota", false);
   p.putInt("pend", o.build);
   p.putInt("tries", 0);
   p.end();

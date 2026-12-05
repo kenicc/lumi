@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Najmniejsza obudowa prototypu, w której wszystko się mieści z zapasem.
 
-Próbuje coraz mniejszą głębokość tyłu i wysokość, za każdym razem uruchamia kontrole z lumi_v3.scad
+Próbuje coraz mniejszą głębokość tyłu i wysokość, za każdym razem uruchamia kontrole z zeano_v3.scad
 (kolizje z zapasem 1 mm, ściany, otwory na łączeniu) i zostawia najmniejsze wartości bez "UWAGA".
 Szerokość wynika wprost z części (ekran + listwa + kolumna przycisków), więc jej nie szuka.
-Użycie: python3 minimalizuj.py   (wypisuje wynik; --zapisz wpisuje go do lumi_v3.scad)
+Użycie: python3 minimalizuj.py   (wypisuje wynik; --zapisz wpisuje go do zeano_v3.scad)
 """
 import pathlib
 import re
@@ -13,7 +13,7 @@ import sys
 import tempfile
 
 TU = pathlib.Path(__file__).resolve().parent
-SCAD = TU / "lumi_v3.scad"
+SCAD = TU / "zeano_v3.scad"
 
 
 def uwagi(H, tyl):
@@ -45,4 +45,4 @@ if "--zapisz" in sys.argv:
     s = re.sub(r"^H_prototyp = [\d.]+;", f"H_prototyp = {H};", s, flags=re.M)
     s = re.sub(r"^tyl_h_prototyp = [\d.]+;", f"tyl_h_prototyp = {tyl};", s, flags=re.M)
     SCAD.write_text(s, encoding="utf-8")
-    print("zapisano w lumi_v3.scad")
+    print("zapisano w zeano_v3.scad")

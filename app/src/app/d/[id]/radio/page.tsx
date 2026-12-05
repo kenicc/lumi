@@ -18,8 +18,8 @@ export default async function Radio({ params, searchParams }: { params: Promise<
     <main>
       <Top back={{ href: `/d/${id}`, label: device.name ?? id }} />
       <h1>Radio i muzyka</h1>
-      <p className="dim">Ta kolejność jest pod przyciskiem Muzyka. Nazwy stacji ustalasz tu - LUMI ich nie zgaduje.</p>
-      {noAudio && <p className="flash err">Ten prototyp LUMI nie ma jeszcze modułu radia - lista zadziała po jego dodaniu.</p>}
+      <p className="dim">Ta kolejność jest pod przyciskiem Muzyka. Nazwy stacji ustalasz tu - Zeano ich nie zgaduje.</p>
+      {noAudio && <p className="flash err">Ten prototyp Zeano nie ma jeszcze modułu radia - lista zadziała po jego dodaniu.</p>}
       <Flash ok={ok} err={err} />
       <ul className="list card">
         {s.media.length === 0 && <li className="dim" style={{ padding: 8 }}>Lista jest pusta.</li>}
@@ -71,7 +71,7 @@ export default async function Radio({ params, searchParams }: { params: Promise<
           <label htmlFor="feed">Adres kanału RSS</label>
           <input id="feed" name="feed" type="url" required placeholder="https://..." />
           <p className="dim small">
-            LUMI zagra {5} najnowszych odcinków, od najnowszego. Nowe odcinki pojawią się same (sprawdzamy co kilka godzin).
+            Zeano zagra {5} najnowszych odcinków, od najnowszego. Nowe odcinki pojawią się same (sprawdzamy co kilka godzin).
             Adres RSS znajdziesz na stronie podcastu albo w serwisie z podcastami (np. przycisk &quot;RSS&quot;).
           </p>
           <button className="btn primary block" style={{ marginTop: 12 }}>Dodaj</button>

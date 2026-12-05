@@ -39,11 +39,11 @@ export function batteryAlert(prev: DeviceStatus | null, next: DeviceStatus): { l
 export function statusAlerts(prev: DeviceStatus | null, next: DeviceStatus, name: string, now = Date.now()): Alert[] {
   const out: Alert[] = [];
   if (batteryAlert(prev, next).alert !== null)
-    out.push({ title: `${name}: słaba bateria (${Math.round(next.battery!)}%)`, body: "Przypomnij o podłączeniu ładowarki - rozładowane LUMI nie odbierze rozmowy." });
+    out.push({ title: `${name}: słaba bateria (${Math.round(next.battery!)}%)`, body: "Przypomnij o podłączeniu ładowarki - rozładowane Zeano nie odbierze rozmowy." });
   if (prev?.sim !== false && next.sim === false)
-    out.push({ title: `${name}: brak karty SIM`, body: "LUMI nie może dzwonić ani odbierać rozmów. Sprawdź kartę SIM." });
+    out.push({ title: `${name}: brak karty SIM`, body: "Zeano nie może dzwonić ani odbierać rozmów. Sprawdź kartę SIM." });
   if (signalAlert(prev, next, now).alert)
-    out.push({ title: `${name}: brak zasięgu`, body: "LUMI nie łączy się z siecią komórkową od 10 minut. Rozmowy nie dochodzą." });
+    out.push({ title: `${name}: brak zasięgu`, body: "Zeano nie łączy się z siecią komórkową od 10 minut. Rozmowy nie dochodzą." });
   return out;
 }
 
@@ -62,17 +62,17 @@ export function signalAlert(prev: DeviceStatus | null, next: DeviceStatus, now =
 }
 
 export function offlineAlert(name: string): Alert {
-  return { title: `${name}: brak połączenia od 2 godzin`, body: "Sprawdź, czy LUMI jest włączone i naładowane. Rozmowy mogą nie dochodzić." };
+  return { title: `${name}: brak połączenia od 2 godzin`, body: "Sprawdź, czy Zeano jest włączone i naładowane. Rozmowy mogą nie dochodzić." };
 }
 
 export function backOnlineAlert(name: string): Alert {
-  return { title: `${name}: znów w sieci`, body: "LUMI połączyło się ponownie." };
+  return { title: `${name}: znów w sieci`, body: "Zeano połączyło się ponownie." };
 }
 
 export function silentReminderAlert(name: string, items: { text: string; time: string }[]): Alert {
   const list = items.map((r) => `„${r.text}” (${r.time})`).join(", ");
   return {
     title: `${name}: nie wiadomo, czy było przypomnienie`,
-    body: `${list} - LUMI nie łączy się od wcześniej, więc mogło nie przypomnieć. Warto zadzwonić.`,
+    body: `${list} - Zeano nie łączy się od wcześniej, więc mogło nie przypomnieć. Warto zadzwonić.`,
   };
 }

@@ -25,5 +25,5 @@ pub = key.public_key().public_bytes(serialization.Encoding.PEM, serialization.Pu
 lines = "".join(f'    "{l}\\n"\n' for l in pub.strip().splitlines())
 with open(os.path.join(root, "src", "net", "ota_pubkey.h"), "w") as f:
     f.write("#pragma once\n// Klucz publiczny do sprawdzania podpisu aktualizacji (tools/gen_ota_key.py)\n")
-    f.write(f"static const char LUMI_OTA_PUBKEY[] =\n{lines};\n")
+    f.write(f"static const char ZEANO_OTA_PUBKEY[] =\n{lines};\n")
 print("zapisano", priv_path, "i src/net/ota_pubkey.h")

@@ -34,7 +34,7 @@ void begin() {
   mtx = xSemaphoreCreateMutex();
   reason = reasonName(esp_reset_reason());
   Preferences p;
-  p.begin("lumi-diag", false);
+  p.begin("zeano-diag", false);
   boots = p.getUInt("boots", 0) + 1;
   p.putUInt("boots", boots);
   p.end();

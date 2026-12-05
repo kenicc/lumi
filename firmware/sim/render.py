@@ -1,4 +1,4 @@
-"""Zamienia zrzuty PPM na PNG i wkleja je w uproszczony obrys obudowy LUMI (105 x 80 mm),
+"""Zamienia zrzuty PPM na PNG i wkleja je w uproszczony obrys obudowy Zeano (105 x 80 mm),
 żeby było widać, czy etykiety stoją przy przyciskach."""
 import glob
 import hashlib

@@ -21,12 +21,12 @@ const r = (id: string, time: string, days: number[] = []): Reminder => ({ id, te
 const ev = (reminder_id: string, status: ReminderEvent["status"], iso: string): ReminderEvent => ({ reminder_id, status, at: iso });
 const beforeDue = "2026-11-25T06:50:00Z";  // 7:50, przed przypomnieniem o 8:00
 
-describe("przypomnienia bez wieści od LUMI", () => {
-  it("zgłasza tylko te po czasie, bez raportu, gdy LUMI milczy od przed ich porą", () => {
+describe("przypomnienia bez wieści od Zeano", () => {
+  it("zgłasza tylko te po czasie, bez raportu, gdy Zeano milczy od przed ich porą", () => {
     const list = [r("a", "08:00"), r("b", "08:30"), r("c", "05:00"), r("d", "08:00", [1]), r("e", "10:00")];
     // b: tylko 30 min po czasie; c: ponad 4 h; d: nie w środę; e: jeszcze nie pora
     expect(silentReminders(list, [], beforeDue, NOW).map((x) => x.id)).toEqual(["a"]);
-    // LUMI łączyło się po 8:00 - samo zgłosi "bez potwierdzenia", serwer nie dubluje
+    // Zeano łączyło się po 8:00 - samo zgłosi "bez potwierdzenia", serwer nie dubluje
     expect(silentReminders(list, [], "2026-11-25T07:30:00Z", NOW)).toEqual([]);
     // jest raport albo już zgłoszone
     expect(silentReminders(list, [ev("a", "shown", "2026-11-25T07:01:00Z")], beforeDue, NOW)).toEqual([]);
@@ -35,7 +35,7 @@ describe("przypomnienia bez wieści od LUMI", () => {
     expect(silentReminders(list, [ev("a", "done", "2026-11-24T07:05:00Z")], beforeDue, NOW).map((x) => x.id)).toEqual(["a"]);
   });
 
-  it("raport z LUMI, który przyszedł później, wygrywa na pulpicie z wpisem serwera", () => {
+  it("raport z Zeano, który przyszedł później, wygrywa na pulpicie z wpisem serwera", () => {
     const plan = todayPlan([r("a", "08:00")], [ev("a", "nodata", "2026-11-25T07:45:00Z"), ev("a", "done", "2026-11-25T07:05:00Z")], NOW);
     expect(plan[0].state).toBe("done");
     expect(todayPlan([r("a", "08:00")], [ev("a", "nodata", "2026-11-25T07:45:00Z")], NOW)[0].state).toBe("unknown");

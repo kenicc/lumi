@@ -55,20 +55,20 @@ export default async function People({ params, searchParams }: { params: Promise
           <option value="family">Rodzina - kontakty, ekran, radio, wygląd</option>
           <option value="friend">Znajomi - tylko radio i muzyka</option>
         </select>
-        <p className="dim small">Osoba loguje się w tej aplikacji tym e-mailem i od razu widzi LUMI.</p>
+        <p className="dim small">Osoba loguje się w tej aplikacji tym e-mailem i od razu widzi Zeano.</p>
         <button className="btn primary block">Zaproś</button>
       </form>
 
       <form action={renameDevice.bind(null, id)} className="card">
-        <label htmlFor="name">Nazwa LUMI w aplikacji</label>
+        <label htmlFor="name">Nazwa Zeano w aplikacji</label>
         <input id="name" name="name" type="text" maxLength={40} defaultValue={device.name ?? ""} />
         <button className="btn block" style={{ marginTop: 12 }}>Zmień nazwę</button>
       </form>
 
       <details className="card">
-        <summary>Usuń LUMI z aplikacji</summary>
+        <summary>Usuń Zeano z aplikacji</summary>
         <p className="dim small">
-          Wszystkie osoby stracą dostęp. LUMI działa dalej na ostatnich ustawieniach. Żeby dodać je ponownie, przytrzymaj na
+          Wszystkie osoby stracą dostęp. Zeano działa dalej na ostatnich ustawieniach. Żeby dodać je ponownie, przytrzymaj na
           urządzeniu przycisk Home przez 5 sekund i zeskanuj kod.
         </p>
         <form action={deleteDevice.bind(null, id)}>

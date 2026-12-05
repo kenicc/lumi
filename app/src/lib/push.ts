@@ -8,7 +8,7 @@ function setup() {
   if (ready) return true;
   const pub = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY, priv = process.env.VAPID_PRIVATE_KEY;
   if (!pub || !priv) return false;
-  webpush.setVapidDetails(process.env.VAPID_SUBJECT ?? "mailto:lumi@example.invalid", pub, priv);
+  webpush.setVapidDetails(process.env.VAPID_SUBJECT ?? "mailto:zeano@example.invalid", pub, priv);
   return (ready = true);
 }
 

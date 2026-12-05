@@ -23,7 +23,7 @@ export function currentSettings(raw: unknown): Settings {
 
 /**
  * Jedyna droga zmiany ustawień: sprawdza rolę, waliduje tym samym schematem co urządzenie,
- * podbija wersję, składa zdanie "Ania dodała kontakt Basia" i zapisuje dokument dla LUMI.
+ * podbija wersję, składa zdanie "Ania dodała kontakt Basia" i zapisuje dokument dla Zeano.
  * mutate może zwrócić tekst błędu - wtedy nic nie jest zapisywane.
  */
 export async function saveSettings(

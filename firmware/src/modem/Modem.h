@@ -38,7 +38,7 @@ void dial(const char* number);
 void answer();
 void hangup();
 void setCallVolume(uint8_t level);  // 0..10, przeliczane na zakres AT+CLVL danego modemu
-void powerOff();                    // przed wyłączeniem LUMI
+void powerOff();                    // przed wyłączeniem Zeano
 
 // Dźwięk z modemu - tylko SIM800 (prototyp bez DAC): głośność dzwonka 0..10 i ton na głośniku modemu
 void ringer(uint8_t level);

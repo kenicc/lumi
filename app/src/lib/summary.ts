@@ -1,4 +1,4 @@
-// Jedno krótkie zdanie o zmianie, które LUMI pokaże użytkownikowi: "Ania dodała kontakt Basia".
+// Jedno krótkie zdanie o zmianie, które Zeano pokaże użytkownikowi: "Ania dodała kontakt Basia".
 // Zasada 5 z dokumentacji: zdalna konfiguracja nie może działać za plecami użytkownika.
 import type { Media, Settings } from "./schema";
 
@@ -16,7 +16,7 @@ const mediaWord = (m: Media) => (m.type === "playlist" ? "muzykę" : m.type === 
 const list = (names: string[]) => names.join(", ");
 
 export function pairedText(form: Form) {
-  return `${VERBS.pair[form]} LUMI z aplikacją`;
+  return `${VERBS.pair[form]} Zeano z aplikacją`;
 }
 
 export function summarize(prev: Settings, next: Settings, form: Form): string {

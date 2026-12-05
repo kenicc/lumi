@@ -11,7 +11,7 @@ function ContactFields({ c, guardian, autoSec, defColor }: { c?: Contact; guardi
     <>
       <label htmlFor="name">Imię na przycisku</label>
       <input id="name" name="name" type="text" required maxLength={24} defaultValue={c?.name} placeholder="np. Ania" />
-      <p className="dim small">Krótko: do 9 liter mieści się w całości na przycisku LUMI.</p>
+      <p className="dim small">Krótko: do 9 liter mieści się w całości na przycisku Zeano.</p>
       <label htmlFor="number">Numer telefonu</label>
       <input id="number" name="number" type="tel" required defaultValue={c?.number} placeholder="+48 600 100 200" />
       <label>Kolor kółka</label>
@@ -29,7 +29,7 @@ function ContactFields({ c, guardian, autoSec, defColor }: { c?: Contact; guardi
           <span>
             Odbieraj automatycznie po {autoSec} s
             <br />
-            <span className="dim small">Dla osób, które nie mogą nacisnąć przycisku. LUMI da wyraźny sygnał.</span>
+            <span className="dim small">Dla osób, które nie mogą nacisnąć przycisku. Zeano da wyraźny sygnał.</span>
           </span>
         </label>
       )}
@@ -72,7 +72,7 @@ export default async function Contacts({
                 <b>{pr.name}</b> <span className="dim small">{pr.number} · proponuje: {pr.author}</span>
                 <div className="row" style={{ marginTop: 6 }}>
                   <form action={reviewProposal.bind(null, id, pr.id, true)} className="grow">
-                    <button className="btn primary small block">Dodaj do LUMI</button>
+                    <button className="btn primary small block">Dodaj do Zeano</button>
                   </form>
                   <form action={reviewProposal.bind(null, id, pr.id, false)} className="grow">
                     <button className="btn small block">Nie dodawaj</button>
@@ -99,7 +99,7 @@ export default async function Contacts({
           <h2 style={{ marginTop: 0 }}>Zdjęcie</h2>
           <div className="row" style={{ marginBottom: 12 }}>
             <Avatar name={editing.name} color={editing.color} size={96} photo={editing.photo && `/d/${id}/foto/${editing.photo}`} />
-            <p className="dim small grow">Na LUMI zdjęcie pojawia się przy rozmowie i na liście kontaktów. Twarz rozpoznaje się szybciej niż imię.</p>
+            <p className="dim small grow">Na Zeano zdjęcie pojawia się przy rozmowie i na liście kontaktów. Twarz rozpoznaje się szybciej niż imię.</p>
           </div>
           <PhotoUpload id={id} cid={editing.id} />
           {editing.photo && (

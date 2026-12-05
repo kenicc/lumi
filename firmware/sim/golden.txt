@@ -1,6 +1,6 @@
 # skróty SHA-256 ekranów symulatora; aktualizacja: UPDATE_GOLDEN=1 sim/build.sh
-00_parowanie_aplikacja e55d8b4ed813b9c7
-00_parowanie_wifi 820b148c68960aab
+00_parowanie_aplikacja edd883fb3001b9d9
+00_parowanie_wifi e9eb8025a462b464
 01_ekran_glowny 3b001e8995bb1fe1
 01b_bez_wifi_zasieg_komorkowy f58ff5e81df30e6b
 02_kontakty 2204fb27b2a78a67
@@ -22,7 +22,7 @@
 18_allegro_glowny 3b001e8995bb1fe1
 19_allegro_dzwonek b80aa16977b86e25
 20_ustawienia dbc6d4eabe892713
-21_ustawienia_aplikacja 7cc83fc27b082de3
+21_ustawienia_aplikacja 9a2b64eb120f0de7
 22_przypomnienie 1d2a74b07f297d27
 23_przypomnienie_po_rozmowie 1d2a74b07f297d27
 24_po_potwierdzeniu 3b001e8995bb1fe1

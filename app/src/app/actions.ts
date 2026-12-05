@@ -62,32 +62,32 @@ export async function signOut() {
   redirect("/login");
 }
 
-// Parowanie: kod z ekranu LUMI dowodzi, że ktoś ma urządzenie w ręku
+// Parowanie: kod z ekranu Zeano dowodzi, że ktoś ma urządzenie w ręku
 export async function claim(fd: FormData) {
   const deviceId = str(fd, "d").toUpperCase();
   const code = str(fd, "c").toUpperCase().replace(/\s+/g, "");
   const back = `/pair?d=${encodeURIComponent(deviceId)}&c=${encodeURIComponent(code)}`;
   const user = await requireUser(back);
   const fail = (msg: string) => redirect(`${back}&err=${encodeURIComponent(msg)}`);
-  if (!ID_RE.test(deviceId) || !/^[A-Z2-9]{8}$/.test(code)) fail("Nieprawidłowy kod. Zeskanuj go jeszcze raz z ekranu LUMI.");
+  if (!ID_RE.test(deviceId) || !/^[A-Z2-9]{8}$/.test(code)) fail("Nieprawidłowy kod. Zeskanuj go jeszcze raz z ekranu Zeano.");
 
   const db = admin();
   const { data: dev } = await db.from("devices").select("id, pair_hash, local_settings").eq("id", deviceId).maybeSingle();
-  if (!dev) fail("LUMI jeszcze nie połączyło się z serwerem. Sprawdź, czy ma Wi-Fi, i spróbuj za chwilę.");
+  if (!dev) fail("Zeano jeszcze nie połączyło się z serwerem. Sprawdź, czy ma Wi-Fi, i spróbuj za chwilę.");
   const { data: mine } = await db.from("members").select("role").eq("device_id", deviceId).eq("user_id", user.id).maybeSingle();
   if (mine) redirect(`/d/${deviceId}`);
-  if (await isClaimed(deviceId)) fail("To LUMI ma już opiekuna. Poproś go o zaproszenie.");
+  if (await isClaimed(deviceId)) fail("To Zeano ma już opiekuna. Poproś go o zaproszenie.");
   const pairHash = (dev as { pair_hash: string | null }).pair_hash;
-  if (!pairHash || !safeEqualHex(pairHash, sha256(code))) fail("Kod się nie zgadza. Zeskanuj go jeszcze raz z ekranu LUMI.");
+  if (!pairHash || !safeEqualHex(pairHash, sha256(code))) fail("Kod się nie zgadza. Zeskanuj go jeszcze raz z ekranu Zeano.");
 
   const profile = await getProfile(user.id);
   if (!profile) redirect(`/profil?next=${encodeURIComponent(back)}`);
 
   // kod jednorazowy: wygrywa tylko jedno parowanie, nawet gdy dwie osoby skanują naraz
   const { data: won } = await db.from("devices").update({ pair_hash: null }).eq("id", deviceId).eq("pair_hash", pairHash!).select("id");
-  if (!won?.length) fail("Ktoś właśnie dodał to LUMI. Poproś go o zaproszenie.");
+  if (!won?.length) fail("Ktoś właśnie dodał to Zeano. Poproś go o zaproszenie.");
 
-  // to, co senior ustawił na samym LUMI (kontakty, tekst, dzwonek), zamiast pustej listy
+  // to, co senior ustawił na samym Zeano (kontakty, tekst, dzwonek), zamiast pustej listy
   const local = LocalSnapshotSchema.safeParse((dev as { local_settings?: unknown } | null)?.local_settings);
   const settings = fromLocal(defaultSettings(), local.success ? local.data : null);
   // numer opiekuna od razu jako pierwszy kontakt i przycisk na ekranie głównym
@@ -98,11 +98,11 @@ export async function claim(fd: FormData) {
     settings.home.slots[0] = `contact:${id}`;
   }
   const summary = pairedText(profile.form);
-  // LUMI mogło mieć ustawienia z poprzedniego parowania - nowa wersja musi być od nich wyższa
+  // Zeano mogło mieć ustawienia z poprzedniego parowania - nowa wersja musi być od nich wyższa
   const { data: prevRow } = await db.from("devices").select("applied_version").eq("id", deviceId).single();
   const version = ((prevRow as { applied_version: number | null } | null)?.applied_version ?? 0) + 1;
   const config = buildDeviceConfig(settings, version, profile.display_name, summary);
-  const name = str(fd, "name").slice(0, 40) || "LUMI";
+  const name = str(fd, "name").slice(0, 40) || "Zeano";
   await db.from("members").insert({ device_id: deviceId, user_id: user.id, role: "guardian" });
   await db.from("devices").update({ name, settings, config, config_version: version, local_settings: null }).eq("id", deviceId);
   await db.from("changes").insert({ device_id: deviceId, user_id: user.id, author: profile.display_name, summary, version });

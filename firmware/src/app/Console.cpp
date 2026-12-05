@@ -34,7 +34,7 @@ std::string pasted;
 
 void help() {
   Serial.println(
-      "LUMI - konsola serwisowa\n"
+      "Zeano - konsola serwisowa\n"
       "  status            stan modemu, sieci, baterii\n"
       "  diag              komendy do testu VoLTE (etap 1)\n"
       "  at <komenda>      wyslij komende AT, np. at AT+COPS?\n"
@@ -47,14 +47,14 @@ void help() {
       "  cfg               podsumowanie konfiguracji; reload - wczytaj ponownie\n"
       "  notice <tekst>    pokaz komunikat jak po zmianie od rodziny\n"
       "  wifi <nazwa> <haslo>  dodaj siec Wi-Fi (nazwa ze spacjami: wifi \"Moja Siec\" haslo)\n"
-      "  provision         siec LUMI do konfiguracji Wi-Fi z telefonu\n"
-      "  server <adres>    adres aplikacji rodziny, np. server https://lumi.vercel.app\n"
+      "  provision         siec Zeano do konfiguracji Wi-Fi z telefonu\n"
+      "  server <adres>    adres aplikacji rodziny, np. server https://zeano.vercel.app\n"
       "  pair              link i kod parowania; factory - przywroc ustawienia fabryczne\n"
       "  remind <tekst>    pokaz przypomnienie teraz (test)\n"
       "  msg <tekst>       pokaz wiadomosc od Ani (test)\n"
       "  selftest          test sprzetu krok po kroku (albo Home przytrzymany przy wlaczaniu)\n"
       "  ota               sprawdz i zainstaluj aktualizacje teraz (bez czekania na noc)\n"
-      "  panel             jak otworzyc panel z przyciskami w przegladarce; panel ap - wl/wyl siec LUMI-PANEL\n"
+      "  panel             jak otworzyc panel z przyciskami w przegladarce; panel ap - wl/wyl siec ZEANO-PANEL\n"
       "  input             podglad przyciskow i rolki w konsoli (wl/wyl) - test okablowania bez ekranu\n"
       "  lcd test          pasy: czerwony zielony niebieski bialy czarny (od lewej)\n"
       "  lcd inv|flip|bgr  przelacz: negatyw / obrot o 180 / zamiana czerwony-niebieski\n"
@@ -84,8 +84,8 @@ void lcd(const char* arg) {
 
 void status() {
   modem::Status s = modem::status();
-  Serial.printf("urzadzenie: %s (%s), oprogramowanie %s (build %d)\n", app::deviceId(), LUMI_VARIANT, LUMI_FW_VERSION,
-                LUMI_FW_BUILD);
+  Serial.printf("urzadzenie: %s (%s), oprogramowanie %s (build %d)\n", app::deviceId(), ZEANO_VARIANT, ZEANO_FW_VERSION,
+                ZEANO_FW_BUILD);
   Serial.printf("uruchomienie %u, ostatni restart: %s\n", diag::bootCount(), diag::resetReason());
   {
     time_t t = time(nullptr);
@@ -168,7 +168,7 @@ void exec(char* l) {
     if (!strcmp(arg, "ap")) panel::setOwnNetwork(!net::panelAp());
     std::string a = panel::address();
     if (!a.empty()) Serial.printf("panel z przyciskami:\n%s\n", a.c_str());
-    else Serial.println("panel niedostepny: brak Wi-Fi i wylaczona siec LUMI-PANEL (wlacz: panel ap)");
+    else Serial.println("panel niedostepny: brak Wi-Fi i wylaczona siec ZEANO-PANEL (wlacz: panel ap)");
   }
   else if (!strcmp(l, "input")) {
     input::setTrace(!input::trace());

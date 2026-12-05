@@ -37,7 +37,7 @@ export function PhotoUpload({ id, cid }: { id: string; cid: string }) {
         {busy ? "Wysyłam..." : "Wybierz lub zrób zdjęcie"}
         <input type="file" accept="image/*" onChange={onChange} disabled={busy} style={{ display: "none" }} />
       </label>
-      <p className="dim small">LUMI sam wykadruje twarz. Najlepiej wyraźne zdjęcie z bliska, na jasnym tle.</p>
+      <p className="dim small">Zeano sam wykadruje twarz. Najlepiej wyraźne zdjęcie z bliska, na jasnym tle.</p>
       {err && <div className="flash err">{err}</div>}
     </>
   );

@@ -1,9 +1,9 @@
 #pragma once
 // Tożsamość urządzenia i ustawienia sieci zapisane w NVS (nie w pliku konfiguracji):
-// - id "LUMI-XXXXXX" z adresu MAC,
+// - id "ZEANO-XXXXXX" z adresu MAC,
 // - sekret (64 znaki hex) - urządzenie podpisuje nim każde zapytanie do serwera,
-// - kod parowania (8 znaków) - pokazywany tylko na ekranie LUMI, w kodzie QR,
-// - hasło sieci LUMI do konfiguracji Wi-Fi z telefonu,
+// - kod parowania (8 znaków) - pokazywany tylko na ekranie Zeano, w kodzie QR,
+// - hasło sieci Zeano do konfiguracji Wi-Fi z telefonu,
 // - adres serwera i sieci Wi-Fi dodane z telefonu przed pierwszą konfiguracją.
 // Produkcja: sekret powinien powstawać fabrycznie, a NVS być szyfrowany (doc v2.0, punkt 1).
 #include <string>

@@ -11,7 +11,7 @@ vi.mock("next/navigation", () => ({
     throw new Error(`REDIRECT ${url}`);
   },
 }));
-// Ania otworzyła stronę, gdy LUMI miało wersję 4 - zanim zapisał Marek
+// Ania otworzyła stronę, gdy Zeano miało wersję 4 - zanim zapisał Marek
 const stale = { id: "L1", settings: sample(), config_version: 4 };
 vi.mock("@/lib/access", () => ({
   requireMember: async () => ({ user: { id: "ania" }, role: "guardian", device: stale }),

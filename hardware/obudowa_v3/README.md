@@ -1,10 +1,10 @@
-# Obudowa LUMI v3 (styl lumi_p_v2.2, wymiary od części)
+# Obudowa Zeano v3 (styl zeano_p_v2.2, wymiary od części)
 
 ![Widok od frontu](front.png)
 
 ![Złożenie](podglad.png)
 
-Model `lumi_v3.scad` (OpenSCAD) przenosi projekt **lumi_p_v2.2** (Creality Print, 23.11.2026) i dopasowuje go do części. Pinout wszystkich modułów: [../pinout/pinout.png](../pinout/pinout.png).
+Model `zeano_v3.scad` (OpenSCAD) przenosi projekt **zeano_p_v2.2** (Creality Print, 23.11.2026) i dopasowuje go do części. Pinout wszystkich modułów: [../pinout/pinout.png](../pinout/pinout.png).
 
 ## Wersja z 04.12: ekran za płytą, wszystko z zapasem
 
@@ -97,7 +97,7 @@ Wycięcia ścian z v2.2 (2 na górze, 2 z lewej) zastąpiłem otworami wynikają
 
 ### Zmierz swoje moduły
 
-Moduły z Allegro różnią się między sprzedawcami. Popraw sekcję `komponenty prototypu` na początku `lumi_v3.scad`, a model przeliczy otwory i sprawdzi kolizje. Wymiary możesz też podać mi.
+Moduły z Allegro różnią się między sprzedawcami. Popraw sekcję `komponenty prototypu` na początku `zeano_v3.scad`, a model przeliczy otwory i sprawdzi kolizje. Wymiary możesz też podać mi.
 
 | Parametr | Co zmierzyć | Teraz w modelu |
 | --- | --- | --- |
@@ -121,7 +121,7 @@ Moduły z Allegro różnią się między sprzedawcami. Popraw sekcję `komponent
 | `tyl_prototyp.stl` / `tyl_docelowy.stl` | dnem w dół, bez podpór |
 | `przyciski.stl` | 6 nasadek, wierzchem w dół (wspólne dla obu wariantów) |
 | `galka.stl` | gałka enkodera (śr. 22 mm, żebrowana, ze znacznikiem): czołem w dół, bez podpór. Oś KY-040 6 mm z płaskim ścięciem; z tyłu wgłębienie na nakrętkę M7. Z gałką prototyp ma 141 mm szerokości |
-| **`lumi_v3_prototyp.3mf`** | front, tył, nasadki i gałka jako 4 osobne obiekty, już ułożone do druku na stole 220 x 220 mm (front i tył obrócone obok siebie) (Creality Print, Orca, Bambu Studio) |
+| **`zeano_v3_prototyp.3mf`** | front, tył, nasadki i gałka jako 4 osobne obiekty, już ułożone do druku na stole 220 x 220 mm (front i tył obrócone obok siebie) (Creality Print, Orca, Bambu Studio) |
 
 Podgląd 3D w przeglądarce (obracanie, bez tyłu, rozsunięta, moduły w środku): `podglad3d/index.html`. Pliki podglądu i 3MF odtwarza `python3 eksport.py` po każdej zmianie modelu.
 
@@ -152,13 +152,13 @@ Podgląd 3D w przeglądarce (obracanie, bez tyłu, rozsunięta, moduły w środk
 ## Polecenia
 
 ```
-openscad -D 'czesc="test_ekranu"' -o test_ekranu.stl lumi_v3.scad
-openscad -D 'czesc="przod"' -D 'wariant="prototyp"' -o przod_prototyp.stl lumi_v3.scad
-openscad -D 'czesc="tyl"' -D 'wariant="prototyp"' -o tyl_prototyp.stl lumi_v3.scad
-openscad -D 'czesc="przod"' -D 'wariant="docelowy"' -o przod_docelowy.stl lumi_v3.scad
-openscad -D 'czesc="tyl"' -D 'wariant="docelowy"' -o tyl_docelowy.stl lumi_v3.scad
-openscad -D 'czesc="przyciski"' -o przyciski.stl lumi_v3.scad
-openscad -D 'czesc="galka"' -o galka.stl lumi_v3.scad
-openscad -D 'czesc="wnetrze"' --imgsize=1400,1000 -o wnetrze.png lumi_v3.scad   # bez tyłu, z modułami
+openscad -D 'czesc="test_ekranu"' -o test_ekranu.stl zeano_v3.scad
+openscad -D 'czesc="przod"' -D 'wariant="prototyp"' -o przod_prototyp.stl zeano_v3.scad
+openscad -D 'czesc="tyl"' -D 'wariant="prototyp"' -o tyl_prototyp.stl zeano_v3.scad
+openscad -D 'czesc="przod"' -D 'wariant="docelowy"' -o przod_docelowy.stl zeano_v3.scad
+openscad -D 'czesc="tyl"' -D 'wariant="docelowy"' -o tyl_docelowy.stl zeano_v3.scad
+openscad -D 'czesc="przyciski"' -o przyciski.stl zeano_v3.scad
+openscad -D 'czesc="galka"' -o galka.stl zeano_v3.scad
+openscad -D 'czesc="wnetrze"' --imgsize=1400,1000 -o wnetrze.png zeano_v3.scad   # bez tyłu, z modułami
 python3 uklad.py                                                                  # rysunek rozmieszczenia
 ```

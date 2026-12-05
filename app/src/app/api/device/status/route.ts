@@ -34,7 +34,7 @@ export async function POST(req: Request) {
   if (!parsed.success) return NextResponse.json({ error: "bad request" }, { status: 400 });
   const s = parsed.data;
   // alarmy liczymy względem poprzedniego stanu, zanim zostanie nadpisany
-  const name = d.name ?? "LUMI";
+  const name = d.name ?? "Zeano";
   const alerts = statusAlerts(d.status, s, name);
   if (d.offline_alerted) alerts.push(backOnlineAlert(name));
   await admin()

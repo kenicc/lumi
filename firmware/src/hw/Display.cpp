@@ -14,7 +14,7 @@
 namespace {
 
 class Lgfx : public lgfx::LGFX_Device {
-#if defined(LUMI_PANEL_ST7789)
+#if defined(ZEANO_PANEL_ST7789)
   lgfx::Panel_ST7789 panel_;
 #else
   lgfx::Panel_ILI9341 panel_;
@@ -46,7 +46,7 @@ class Lgfx : public lgfx::LGFX_Device {
     p.panel_height = 320;
     p.readable = false;
     p.bus_shared = false;
-    p.invert = LUMI_PANEL_INVERT;
+    p.invert = ZEANO_PANEL_INVERT;
     panel_.config(p);
     setPanel(&panel_);
   }
@@ -54,7 +54,7 @@ class Lgfx : public lgfx::LGFX_Device {
   // Poprawki dla konkretnej sztuki ekranu (moduły z Allegro różnią się między partiami)
   void applyTweaks(const display::Tweaks& t) {
     auto p = panel_.config();
-    p.invert = t.invert ? !LUMI_PANEL_INVERT : LUMI_PANEL_INVERT;
+    p.invert = t.invert ? !ZEANO_PANEL_INVERT : ZEANO_PANEL_INVERT;
     p.rgb_order = t.bgr;
     panel_.config(p);
   }
@@ -75,7 +75,7 @@ void loadTweaks() {
   p.end();
 }
 
-int rotation() { return tweaks.flip ? (LUMI_ROTATION + 2) % 4 : LUMI_ROTATION; }
+int rotation() { return tweaks.flip ? (ZEANO_ROTATION + 2) % 4 : ZEANO_ROTATION; }
 
 constexpr int BL_CH = 0;
 constexpr int BL_BITS = 8;
@@ -190,7 +190,7 @@ void setTweaks(const Tweaks& t) {
   tweaks = t;
   // od razu na ekranie, bez restartu
   tft.applyTweaks(t);
-  tft.invertDisplay(t.invert ? !LUMI_PANEL_INVERT : LUMI_PANEL_INVERT);
+  tft.invertDisplay(t.invert ? !ZEANO_PANEL_INVERT : ZEANO_PANEL_INVERT);
   tft.setRotation(rotation());
   if (disp) lv_obj_invalidate(lv_screen_active());
 }

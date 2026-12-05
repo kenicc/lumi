@@ -1,4 +1,4 @@
-// Wywoływane z harmonogramu (vercel.json albo pg_cron): powiadamia rodzinę, gdy LUMI
+// Wywoływane z harmonogramu (vercel.json albo pg_cron): powiadamia rodzinę, gdy Zeano
 // nie łączy się od 2 godzin. Raz na przerwę - flaga offline_alerted zeruje się przy następnym raporcie.
 import { NextResponse } from "next/server";
 import { OFFLINE_AFTER_MS, offlineAlert } from "@/lib/alerts";
@@ -24,10 +24,10 @@ export async function GET(req: Request) {
     .gt("config_version", 0) // tylko sparowane i skonfigurowane
     .lt("last_seen", cutoff);
   for (const d of data ?? []) {
-    await notifyDevice(d.id, offlineAlert(d.name ?? "LUMI"));
+    await notifyDevice(d.id, offlineAlert(d.name ?? "Zeano"));
     await db.from("devices").update({ offline_alerted: true }).eq("id", d.id);
   }
-  const reminders = await alertSilentReminders();  // przypomnienia, o których LUMI nie dało znać
+  const reminders = await alertSilentReminders();  // przypomnienia, o których Zeano nie dało znać
   await purgeOldData(); // RODO: stare zdarzenia, wiadomości i historia nie leżą w bazie w nieskończoność
   // nowe odcinki podcastów co 6 godzin (harmonogram woła co godzinę)
   const podcasts = new Date().getUTCHours() % 6 === 0 ? await refreshPodcasts() : 0;

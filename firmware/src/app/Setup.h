@@ -1,5 +1,5 @@
 #pragma once
-// Ustawienia na samym LUMI, bez telefonu: Wi-Fi (lista sieci, hasło wpisywane rolką), kontakty
+// Ustawienia na samym Zeano, bez telefonu: Wi-Fi (lista sieci, hasło wpisywane rolką), kontakty
 // (z karty SIM albo wpisane), wielkość tekstu, dzwonek, dodanie do aplikacji rodziny, informacje.
 // Sterowanie wszędzie takie samo: rolka albo górny/dolny = przesuwanie, środkowy = wybór,
 // zielony Dzwoń = gotowe, Dom = wstecz (przytrzymany: do zegara).

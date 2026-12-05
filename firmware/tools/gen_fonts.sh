@@ -30,9 +30,9 @@ gen_digits() { # duże cyfry zegara i temperatury
   $CONV --bpp 4 --size "$size" --no-compress --format lvgl --lv-include lvgl.h -o "$OUT/$name.c" \
     --font "$NM/@fontsource/inter/files/inter-latin-600-normal.woff" -r "0x20,0x2D,0x30-0x3A,0xB0"
 }
-for s in 20 24 28 36 48; do gen "lumi_b$s" $s 700 "$ICONS"; done
-for s in 20 24 28; do gen "lumi_r$s" $s 400 ""; done
-gen_digits lumi_d60 60
-gen_digits lumi_d72 72
-gen_digits lumi_d96 96
+for s in 20 24 28 36 48; do gen "zeano_b$s" $s 700 "$ICONS"; done
+for s in 20 24 28; do gen "zeano_r$s" $s 400 ""; done
+gen_digits zeano_d60 60
+gen_digits zeano_d72 72
+gen_digits zeano_d96 96
 echo OK

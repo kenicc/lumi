@@ -34,7 +34,7 @@ export function MusicUpload({ id, author }: { id: string; author: string }) {
 
   return (
     <form onSubmit={onSubmit}>
-      <label htmlFor="pname">Nazwa na LUMI</label>
+      <label htmlFor="pname">Nazwa na Zeano</label>
       <input id="pname" name="name" type="text" required maxLength={40} placeholder="np. Piosenki od Ani" />
       <label htmlFor="files">Pliki MP3</label>
       <input id="files" name="files" type="file" accept="audio/mpeg,.mp3" multiple />

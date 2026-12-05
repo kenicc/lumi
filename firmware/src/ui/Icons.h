@@ -1,5 +1,5 @@
 #pragma once
-// Ikony FontAwesome 5 wkompilowane w czcionki lumi_b20..b48 (lista w tools/gen_fonts.sh)
+// Ikony FontAwesome 5 wkompilowane w czcionki zeano_b20..b48 (lista w tools/gen_fonts.sh)
 #define IC_PHONE "\xEF\x82\x95"        // F095
 #define IC_PHONE_SLASH "\xEF\x8F\x9D"  // F3DD
 #define IC_MUSIC "\xEF\x80\x81"        // F001

@@ -1,4 +1,4 @@
-// Ekrany LUMI: co jest na ekranie w danym stanie (bez logiki przycisków i zdarzeń - ta jest w App.cpp).
+// Ekrany Zeano: co jest na ekranie w danym stanie (bez logiki przycisków i zdarzeń - ta jest w App.cpp).
 #include "../BuildConfig.h"
 #include <Arduino.h>
 #include <LittleFS.h>
@@ -20,12 +20,12 @@
 #include "../ui/Icons.h"
 #include "../ui/Ui.h"
 
-#ifdef LUMI_TEST_BACKGROUND
+#ifdef ZEANO_TEST_BACKGROUND
 extern "C" const lv_image_dsc_t bg_test;  // src/ui/bg_test.c (tools/make_background.py)
 #endif
 
-LV_FONT_DECLARE(lumi_b20);
-LV_FONT_DECLARE(lumi_r20);
+LV_FONT_DECLARE(zeano_b20);
+LV_FONT_DECLARE(zeano_r20);
 
 namespace app {
 namespace detail {
@@ -458,7 +458,7 @@ void renderContacts() {
   if (C.contacts.empty()) {
     lv_obj_t* t = fillTile(tiles());
     centerText(ui::label(t, F.body, P.text, "Brak kontaktów", true));
-    centerText(ui::label(t, F.small, P.dim, "Rodzina może je dodać w aplikacji albo w ustawieniach LUMI", true));
+    centerText(ui::label(t, F.small, P.dim, "Rodzina może je dodać w aplikacji albo w ustawieniach Zeano", true));
     ui::hideRails();
     return;
   }
@@ -605,7 +605,7 @@ void renderConfirm() {
 }
 
 // Pierwsze uruchomienie - ekran dla rodziny (senior dostaje urządzenie już ustawione):
-// 1) połącz telefon z siecią LUMI i podaj Wi-Fi, 2) zeskanuj kod, żeby dodać LUMI do aplikacji.
+// 1) połącz telefon z siecią Zeano i podaj Wi-Fi, 2) zeskanuj kod, żeby dodać Zeano do aplikacji.
 void qrBox(lv_obj_t* parent, const std::string& payload, int size) {
   lv_obj_t* frame = lv_obj_create(parent);  // kod QR musi być ciemny na jasnym, żeby telefon go odczytał
   lv_obj_remove_flag(frame, LV_OBJ_FLAG_SCROLLABLE);
@@ -628,7 +628,7 @@ void renderUnpaired() {
   net::Cloud c = net::cloud();
   ui::setContentWide(true);
   ui::hideRails();
-  const lv_font_t* f = &lumi_b20;
+  const lv_font_t* f = &zeano_b20;
   bool wifiStep = c == net::Cloud::NoWifi || c == net::Cloud::Provisioning;
   if (wifiStep || c == net::Cloud::Unclaimed) {
     // kod QR z lewej, instrukcja z prawej
@@ -645,14 +645,14 @@ void renderUnpaired() {
       // krócej niż kiedyś: pod spodem jest pasek "Ustaw bez telefonu"
       ui::label(col, f, P.accent, "Krok 1 z 2");
       ui::label(col, f, P.text, "Zeskanuj telefonem i wybierz swoją sieć.", true);
-      ui::label(col, &lumi_r20, P.dim, "potem otwórz");
+      ui::label(col, &zeano_r20, P.dim, "potem otwórz");
       ui::label(col, f, P.text, "192.168.4.1");
     } else {
       char code[24];
       snprintf(code, sizeof code, "Kod: %s", identity::pairCode());
       ui::label(col, f, P.accent, "Krok 2 z 2");
-      ui::label(col, f, P.text, "Zeskanuj, żeby dodać LUMI do aplikacji rodziny.", true);
-      ui::label(col, &lumi_r20, P.dim, code, true);
+      ui::label(col, f, P.text, "Zeskanuj, żeby dodać Zeano do aplikacji rodziny.", true);
+      ui::label(col, &zeano_r20, P.dim, code, true);
     }
     return;
   }
@@ -842,7 +842,7 @@ void render() {
   ui::clearContent();
   // tło testowe tylko pod zegarem i nie w wysokim kontraście (tam liczy się wyłącznie czytelność)
   const void* bg = nullptr;
-#ifdef LUMI_TEST_BACKGROUND
+#ifdef ZEANO_TEST_BACKGROUND
   if (call.phase == Phase::None && scr == Screen::Home && !missed.has && !ui::pal().highContrast) bg = &bg_test;
 #endif
   ui::setBackground(bg);

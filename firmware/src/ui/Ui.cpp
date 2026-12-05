@@ -5,17 +5,17 @@
 
 #include "Icons.h"
 
-LV_FONT_DECLARE(lumi_b20);
-LV_FONT_DECLARE(lumi_b24);
-LV_FONT_DECLARE(lumi_b28);
-LV_FONT_DECLARE(lumi_b36);
-LV_FONT_DECLARE(lumi_b48);
-LV_FONT_DECLARE(lumi_r20);
-LV_FONT_DECLARE(lumi_r24);
-LV_FONT_DECLARE(lumi_r28);
-LV_FONT_DECLARE(lumi_d60);
-LV_FONT_DECLARE(lumi_d72);
-LV_FONT_DECLARE(lumi_d96);
+LV_FONT_DECLARE(zeano_b20);
+LV_FONT_DECLARE(zeano_b24);
+LV_FONT_DECLARE(zeano_b28);
+LV_FONT_DECLARE(zeano_b36);
+LV_FONT_DECLARE(zeano_b48);
+LV_FONT_DECLARE(zeano_r20);
+LV_FONT_DECLARE(zeano_r24);
+LV_FONT_DECLARE(zeano_r28);
+LV_FONT_DECLARE(zeano_d60);
+LV_FONT_DECLARE(zeano_d72);
+LV_FONT_DECLARE(zeano_d96);
 
 namespace ui {
 
@@ -101,10 +101,10 @@ void styleSlot(Slot& s) {
 
 // Najwiekszy krój, w którym słowo mieści się na etykiecie
 const lv_font_t* railFont(const char* text) {
-  static const lv_font_t* const order[] = {&lumi_b24, &lumi_b20};
+  static const lv_font_t* const order[] = {&zeano_b24, &zeano_b20};
   for (const lv_font_t* f : order)
     if (fits(text, f, RAIL_W - 10)) return f;
-  return &lumi_b20;
+  return &zeano_b20;
 }
 
 void toastDone(lv_timer_t*) {
@@ -155,16 +155,16 @@ void setTheme(uint8_t size, bool hc) {
   }
   switch (size) {
     case 0:
-      F = {&lumi_b36, &lumi_b28, &lumi_r20, &lumi_d72, &lumi_d96, &lumi_b28, &lumi_b48, &lumi_d60};
+      F = {&zeano_b36, &zeano_b28, &zeano_r20, &zeano_d72, &zeano_d96, &zeano_b28, &zeano_b48, &zeano_d60};
       break;
     case 1:
-      F = {&lumi_b48, &lumi_b36, &lumi_r24, &lumi_d72, &lumi_d96, &lumi_b36, &lumi_b48, &lumi_d60};
+      F = {&zeano_b48, &zeano_b36, &zeano_r24, &zeano_d72, &zeano_d96, &zeano_b36, &zeano_b48, &zeano_d60};
       break;
     default:
-      F = {&lumi_b48, &lumi_b36, &lumi_b28, &lumi_d72, &lumi_d96, &lumi_b36, &lumi_b48, &lumi_d60};
+      F = {&zeano_b48, &zeano_b36, &zeano_b28, &zeano_d72, &zeano_d96, &zeano_b36, &zeano_b48, &zeano_d60};
       break;
   }
-  if (hc && size == 0) F.small = &lumi_b20;  // w wysokim kontraście cienkie litery znikają
+  if (hc && size == 0) F.small = &zeano_b20;  // w wysokim kontraście cienkie litery znikają
   if (!scr) return;
   lv_obj_set_style_bg_color(scr, P.bg, 0);
   for (Slot& s : rail) styleSlot(s);
@@ -195,7 +195,7 @@ void begin() {
     lv_obj_set_style_outline_pad(s.box, 2, 0);
 
     s.icon = lv_label_create(s.box);
-    lv_obj_set_style_text_font(s.icon, &lumi_b24, 0);
+    lv_obj_set_style_text_font(s.icon, &zeano_b24, 0);
     lv_obj_align(s.icon, LV_ALIGN_CENTER, -6, -13);  // ikona i słowo razem na środku kafelka
 
     s.text = lv_label_create(s.box);
@@ -277,7 +277,7 @@ void hints(const char* home, Tone homeTone, const char* call) {
     char b[48];
     snprintf(b, sizeof b, "%s %s", icon, text);
     lv_obj_t* l = lv_label_create(hintObj);
-    lv_obj_set_style_text_font(l, &lumi_b24, 0);
+    lv_obj_set_style_text_font(l, &zeano_b24, 0);
     lv_obj_set_style_text_color(l, c, 0);
     lv_label_set_text(l, b);
     return l;
@@ -376,7 +376,7 @@ lv_obj_t* avatar(lv_obj_t* parent, const char* name, uint32_t color, int size, c
     strcpy(initial, "?");
   }
   lv_obj_t* l = lv_label_create(c);
-  lv_obj_set_style_text_font(l, size >= 80 ? &lumi_b48 : &lumi_b28, 0);
+  lv_obj_set_style_text_font(l, size >= 80 ? &zeano_b48 : &zeano_b28, 0);
   lv_obj_set_style_text_color(l, lv_color_hex(0xFFFFFF), 0);
   lv_label_set_text(l, initial);
   lv_obj_center(l);
@@ -422,14 +422,14 @@ int contentInnerW() { return (labelsShown ? CONTENT_W : 320) - 16; }
 
 const lv_font_t* titleFont(const char* text) {
   int w = contentInnerW();
-  if (fits(text, &lumi_b48, w)) return &lumi_b48;  // jak największy - imię ma być czytelne z daleka
+  if (fits(text, &zeano_b48, w)) return &zeano_b48;  // jak największy - imię ma być czytelne z daleka
   return fits(text, F.title, w) ? F.title : F.body;
 }
 
 // Największy krój, w którym tekst mieści się w JEDNEJ linii (imiona, numery, "Rozmowa 12:34").
 // Gdy nawet najmniejszy się nie mieści, zwraca nullptr - wtedy trzeba łamać (fitFont).
 const lv_font_t* lineFont(const char* text, int w) {
-  static const lv_font_t* const order[] = {&lumi_b48, &lumi_b36, &lumi_b28, &lumi_b24};
+  static const lv_font_t* const order[] = {&zeano_b48, &zeano_b36, &zeano_b28, &zeano_b24};
   for (const lv_font_t* f : order)
     if (fits(text, f, w)) return f;
   return nullptr;
@@ -438,7 +438,7 @@ const lv_font_t* lineFont(const char* text, int w) {
 // Największy krój, w którym tekst (łamany na linie) mieści się w prostokącie w x h.
 // Najmniejszy dopuszczalny to krój drugorzędny (min. 20 px) - mniejszego senior nie przeczyta.
 const lv_font_t* fitFont(const char* text, int w, int h) {
-  static const lv_font_t* const order[] = {&lumi_b48, &lumi_b36, &lumi_b28, &lumi_b24};
+  static const lv_font_t* const order[] = {&zeano_b48, &zeano_b36, &zeano_b28, &zeano_b24};
   for (const lv_font_t* f : order) {
     lv_point_t sz;
     lv_text_get_size(&sz, text, f, 0, 0, w, LV_TEXT_FLAG_NONE);
@@ -478,7 +478,7 @@ void notice(const char* icon, const char* text) {
   lv_obj_set_style_bg_color(ok, P.surface, 0);
   lv_obj_set_style_border_width(ok, P.highContrast ? 3 : 0, 0);
   lv_obj_set_style_border_color(ok, P.text, 0);
-  lv_obj_t* l = label(ok, &lumi_b28, P.text, IC_CHECK " OK");
+  lv_obj_t* l = label(ok, &zeano_b28, P.text, IC_CHECK " OK");
   lv_obj_align(l, LV_ALIGN_LEFT_MID, 10, 0);
 }
 
@@ -505,7 +505,7 @@ void toast(const char* text, uint32_t ms) {
   lv_obj_set_style_border_width(toastObj, 3, 0);
   lv_obj_set_style_border_color(toastObj, P.accent, 0);
   lv_obj_t* l = lv_obj_get_child(toastObj, 0);
-  lv_obj_set_style_text_font(l, F.small == &lumi_r20 ? &lumi_b20 : F.small, 0);
+  lv_obj_set_style_text_font(l, F.small == &zeano_r20 ? &zeano_b20 : F.small, 0);
   lv_obj_set_style_text_color(l, P.text, 0);
   lv_label_set_long_mode(l, LV_LABEL_LONG_WRAP);
   lv_obj_set_width(l, lv_pct(100));
@@ -548,7 +548,7 @@ void volumeBar(const char* caption, uint8_t level, uint8_t max) {
   lv_obj_t* cap = lv_obj_get_child(volObj, 0);
   char b[48];
   snprintf(b, sizeof b, IC_VOLUME " %s %u", caption, level);
-  lv_obj_set_style_text_font(cap, &lumi_b24, 0);
+  lv_obj_set_style_text_font(cap, &zeano_b24, 0);
   lv_obj_set_style_text_color(cap, P.text, 0);
   lv_label_set_text(cap, b);
   for (int i = 0; i < 10; i++) {
@@ -588,7 +588,7 @@ void powerHold(bool show, uint32_t heldMs, uint32_t totalMs) {
     lv_obj_set_style_arc_width(powerArc, 12, LV_PART_INDICATOR);
     lv_obj_set_style_arc_color(powerArc, P.surface, LV_PART_MAIN);
     lv_obj_set_style_arc_color(powerArc, P.accent, LV_PART_INDICATOR);
-    lv_obj_t* ic = label(powerArc, &lumi_b48, P.text, IC_POWER);
+    lv_obj_t* ic = label(powerArc, &zeano_b48, P.text, IC_POWER);
     lv_obj_center(ic);
     lv_obj_t* t = label(powerObj, F.body, P.text, "Trzymaj, aby wyłączyć");
     lv_obj_align(t, LV_ALIGN_BOTTOM_MID, 0, -20);

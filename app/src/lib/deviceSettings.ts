@@ -1,6 +1,6 @@
-// Ustawienia zrobione na samym LUMI (menu urządzenia, bez telefonu) - czysta logika, testowana.
+// Ustawienia zrobione na samym Zeano (menu urządzenia, bez telefonu) - czysta logika, testowana.
 // Urządzenie wysyła operacje, a nie cały dokument (firmware/src/core/LocalEdit.h):
-// - sparowane LUMI: zdarzenie "setting" nakładane na aktualne ustawienia rodziny;
+// - sparowane Zeano: zdarzenie "setting" nakładane na aktualne ustawienia rodziny;
 // - niesparowane: migawka w hello, z której parowanie robi ustawienia startowe.
 import { z } from "zod";
 import { CONTACT_COLORS, SettingsSchema, type Settings } from "./schema";
@@ -38,7 +38,7 @@ export function canonicalNumber(n: string): string {
 }
 export const sameNumber = (a: string, b: string) => canonicalNumber(a) === canonicalNumber(b);
 
-/** Nowe ustawienia po operacji z LUMI albo null, gdy nic się nie zmienia (np. ponowione zdarzenie). */
+/** Nowe ustawienia po operacji z Zeano albo null, gdy nic się nie zmienia (np. ponowione zdarzenie). */
 export function applySettingOp(s: Settings, op: SettingOp): Settings | null {
   const next = structuredClone(s);
   switch (op.op) {
@@ -68,7 +68,7 @@ export function applySettingOp(s: Settings, op: SettingOp): Settings | null {
   return parsed.success ? parsed.data : null;
 }
 
-/** Ustawienia startowe przy parowaniu: to, co senior ustawił na LUMI, zamiast pustej listy. */
+/** Ustawienia startowe przy parowaniu: to, co senior ustawił na Zeano, zamiast pustej listy. */
 export function fromLocal(base: Settings, local: LocalSnapshot | null): Settings {
   if (!local) return base;
   const next = structuredClone(base);

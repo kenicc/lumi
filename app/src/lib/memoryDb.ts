@@ -1,5 +1,5 @@
 // Baza w pamięci udająca klienta Supabase - tylko metody używane przez aplikację.
-// Używana w testach i w trybie demo (LUMI_DEMO=1).
+// Używana w testach i w trybie demo (ZEANO_DEMO=1).
 type Row = Record<string, unknown>;
 
 export function memoryDb() {

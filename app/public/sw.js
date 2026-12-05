@@ -4,7 +4,7 @@ self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
 // Powiadomienia od serwera (bateria, brak połączenia)
 self.addEventListener("push", (e) => {
-  let d = { title: "LUMI", body: "", url: "/" };
+  let d = { title: "Zeano", body: "", url: "/" };
   try {
     d = { ...d, ...e.data.json() };
   } catch {}
@@ -26,7 +26,7 @@ self.addEventListener("fetch", (e) => {
     fetch(e.request).catch(
       () =>
         new Response(
-          '<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><body style="font:20px system-ui;padding:24px">Brak internetu. LUMI działa dalej na ostatnich ustawieniach - spróbuj, gdy telefon połączy się z siecią.</body>',
+          '<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><body style="font:20px system-ui;padding:24px">Brak internetu. Zeano działa dalej na ostatnich ustawieniach - spróbuj, gdy telefon połączy się z siecią.</body>',
           { headers: { "Content-Type": "text/html; charset=utf-8" } },
         ),
     ),

@@ -5,7 +5,7 @@ import { Flash, Top, type SP } from "@/components/ui";
 
 const STATUS: Record<string, { text: string; cls: string }> = {
   pending: { text: "czeka na decyzję opiekuna", cls: "badge" },
-  accepted: { text: "dodany do LUMI", cls: "badge ok" },
+  accepted: { text: "dodany do Zeano", cls: "badge ok" },
   rejected: { text: "nie dodany", cls: "badge bad" },
 };
 
@@ -25,7 +25,7 @@ export default async function Propose({ params, searchParams }: { params: Promis
     <main>
       <Top back={{ href: `/d/${id}`, label: device.name ?? id }} />
       <h1>Zaproponuj kontakt</h1>
-      <p className="dim">Opiekun zobaczy propozycję i zdecyduje, czy dodać ją do LUMI.</p>
+      <p className="dim">Opiekun zobaczy propozycję i zdecyduje, czy dodać ją do Zeano.</p>
       {ok === "1" ? <div className="flash ok" role="status">Wysłano propozycję do opiekuna.</div> : <Flash err={err} />}
       <form action={proposeContact.bind(null, id)} className="card">
         <label htmlFor="name">Imię na przycisku</label>

@@ -1,7 +1,7 @@
 /*******************************************************************************
  * Size: 36 px
  * Bpp: 4
- * Opts: --bpp 4 --size 36 --no-compress --format lvgl --lv-include lvgl.h -o tools/../src/ui/fonts/lumi_b36.c --font <node_modules>/@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-700-normal.woff -r 0x20-0x7E,0xB0,0xB7,0xD3,0xF3 --font <node_modules>/@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-ext-700-normal.woff -r 0x104-0x107,0x118,0x119,0x141-0x144,0x15A,0x15B,0x179-0x17C --font <lvgl>/scripts/built_in_font/FontAwesome5-Solid+Brands+Regular.woff -r 0xF095,0xF3DD,0xF001,0xF015,0xF04B,0xF04C,0xF077,0xF078,0xF00C,0xF00D,0xF028,0xF0F3,0xF1F6,0xF240,0xF241,0xF242,0xF243,0xF244,0xF0E7,0xF1EB,0xF012,0xF185,0xF0C2,0xF6C4,0xF73D,0xF740,0xF2DC,0xF75F,0xF519,0xF0AC,0xF007,0xF011,0xF071,0xF05A,0xF060,0xF074,0xF2CE
+ * Opts: --bpp 4 --size 36 --no-compress --format lvgl --lv-include lvgl.h -o tools/../src/ui/fonts/zeano_b36.c --font <node_modules>/@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-700-normal.woff -r 0x20-0x7E,0xB0,0xB7,0xD3,0xF3 --font <node_modules>/@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-ext-700-normal.woff -r 0x104-0x107,0x118,0x119,0x141-0x144,0x15A,0x15B,0x179-0x17C --font <lvgl>/scripts/built_in_font/FontAwesome5-Solid+Brands+Regular.woff -r 0xF095,0xF3DD,0xF001,0xF015,0xF04B,0xF04C,0xF077,0xF078,0xF00C,0xF00D,0xF028,0xF0F3,0xF1F6,0xF240,0xF241,0xF242,0xF243,0xF244,0xF0E7,0xF1EB,0xF012,0xF185,0xF0C2,0xF6C4,0xF73D,0xF740,0xF2DC,0xF75F,0xF519,0xF0AC,0xF007,0xF011,0xF071,0xF05A,0xF060,0xF074,0xF2CE
  ******************************************************************************/
 
 #ifdef LV_LVGL_H_INCLUDE_SIMPLE
@@ -10,11 +10,11 @@
 #include "lvgl.h"
 #endif
 
-#ifndef LUMI_B36
-#define LUMI_B36 1
+#ifndef ZEANO_B36
+#define ZEANO_B36 1
 #endif
 
-#if LUMI_B36
+#if ZEANO_B36
 
 /*-----------------
  *    BITMAPS
@@ -7122,9 +7122,9 @@ static lv_font_fmt_txt_dsc_t font_dsc = {
 
 /*Initialize a public general font descriptor*/
 #if LVGL_VERSION_MAJOR >= 8
-const lv_font_t lumi_b36 = {
+const lv_font_t zeano_b36 = {
 #else
-lv_font_t lumi_b36 = {
+lv_font_t zeano_b36 = {
 #endif
     .get_glyph_dsc = lv_font_get_glyph_dsc_fmt_txt,    /*Function pointer to get glyph's data*/
     .get_glyph_bitmap = lv_font_get_bitmap_fmt_txt,    /*Function pointer to get glyph's bitmap*/
@@ -7146,5 +7146,5 @@ lv_font_t lumi_b36 = {
 
 
 
-#endif /*#if LUMI_B36*/
+#endif /*#if ZEANO_B36*/
 
