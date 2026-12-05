@@ -55,6 +55,7 @@ export function PushToggle({ compact = false }: { compact?: boolean }) {
     setBusy(false);
   }
 
+  if (compact && state === "ios-install") return <IosInstallHint />;
   if (state === "loading" || (compact && state !== "off")) return null;
   if (state === "unsupported") return <p className="dim small">Ta przeglądarka nie obsługuje powiadomień.</p>;
   if (state === "ios-install")
@@ -68,6 +69,40 @@ export function PushToggle({ compact = false }: { compact?: boolean }) {
       ) : (
         <button className="btn" onClick={disable} disabled={busy}>Wyłącz powiadomienia na tym telefonie</button>
       )}
+    </div>
+  );
+}
+
+// iPhone bez instalacji: powiadomień nie da się włączyć, dopóki aplikacja nie jest na ekranie
+// początkowym - bez tej podpowiedzi rodzina nie dowie się o słabej baterii. Można zamknąć.
+function IosInstallHint() {
+  const [hidden, setHidden] = useState(true);
+  useEffect(() => {
+    try {
+      setHidden(localStorage.getItem("zeano-ios-hint") === "0");
+    } catch {
+      setHidden(false);
+    }
+  }, []);
+  if (hidden) return null;
+  return (
+    <div className="card row">
+      <span className="grow">
+        Żeby dostawać powiadomienia o baterii i połączeniu, dodaj Zeano do ekranu początkowego: <b>Udostępnij</b> →{" "}
+        <b>Do ekranu początkowego</b>, potem otwórz z ikony.
+      </span>
+      <button
+        className="btn"
+        aria-label="Zamknij podpowiedź"
+        onClick={() => {
+          try {
+            localStorage.setItem("zeano-ios-hint", "0");
+          } catch {}
+          setHidden(true);
+        }}
+      >
+        ✕
+      </button>
     </div>
   );
 }
