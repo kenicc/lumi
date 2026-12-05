@@ -587,6 +587,15 @@ void open() {
   mainSel = 0;
 }
 
+// strona bez listy (dzwonek, kod QR, informacje): treść w kafelku na resztę wysokości, jak na zegarze
+lv_obj_t* pageTile(lv_obj_t* col) {
+  lv_obj_t* t = ui::tile(col);
+  lv_obj_set_flex_grow(t, 1);
+  lv_obj_set_style_pad_row(t, 4, 0);
+  lv_obj_set_flex_align(t, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_START);
+  return t;
+}
+
 void render() {
   auto& P = ui::pal();
   auto& F = ui::fonts();
@@ -599,42 +608,46 @@ void render() {
     if (page == Page::WifiPass) ui::label(col, &lumi_r20, P.dim, ssid.c_str());
     renderEntry(col);
   } else if (page == Page::Ring) {
+    lv_obj_t* t = pageTile(col);
     char b[8];
     snprintf(b, sizeof b, "%d", ringLevel);
-    ui::label(col, F.huge, P.text, b);
-    ui::label(col, &lumi_r20, P.dim, "z 10");
+    ui::label(t, F.huge, P.text, b);
+    ui::label(t, &lumi_r20, P.dim, "z 10");
     ui::setRail(0, IC_UP, "Głośniej", ui::Tone::Neutral);
     ui::setRail(1, IC_CHECK, "Zapisz", ui::Tone::Yes);
     ui::setRail(2, IC_DOWN, "Ciszej", ui::Tone::Neutral);
   } else if (page == Page::WifiPhone) {
-    qrBox(col, pairing::wifiQr(identity::id(), identity::apPassword()), 120);
-    ui::label(col, &lumi_r20, P.text, "potem 192.168.4.1");
+    lv_obj_t* t = pageTile(col);
+    qrBox(t, pairing::wifiQr(identity::id(), identity::apPassword()), 120);
+    ui::label(t, &lumi_r20, P.text, "potem 192.168.4.1");
     ui::setRail(2, IC_BACK, "Wróć", ui::Tone::Neutral);
   } else if (page == Page::Pair) {
+    lv_obj_t* t = pageTile(col);
     net::Cloud c = net::cloud();
     if (haveConfig && C.version > 0 && c != net::Cloud::Unclaimed) {
-      ui::label(col, F.body, P.text, "LUMI jest już w aplikacji rodziny", true);
+      ui::label(t, F.body, P.text, "LUMI jest już w aplikacji rodziny", true);
     } else if (!net::wifiConnected()) {
-      ui::label(col, F.body, P.text, "Najpierw połącz LUMI z Wi-Fi", true);
+      ui::label(t, F.body, P.text, "Najpierw połącz LUMI z Wi-Fi", true);
     } else if (c == net::Cloud::Unclaimed) {
-      qrBox(col, pairing::pairUrl(identity::server(), identity::id(), identity::pairCode()), 120);
+      qrBox(t, pairing::pairUrl(identity::server(), identity::id(), identity::pairCode()), 120);
       char code[24];
       snprintf(code, sizeof code, "Kod: %s", identity::pairCode());
-      ui::label(col, &lumi_r20, P.text, code);
+      ui::label(t, &lumi_r20, P.text, code);
     } else {
-      ui::label(col, F.body, P.text, "Łączę z serwerem...", true);
-      ui::label(col, &lumi_r20, P.dim, net::cloudName(c), true);
+      ui::label(t, F.body, P.text, "Łączę z serwerem...", true);
+      ui::label(t, &lumi_r20, P.dim, net::cloudName(c), true);
     }
     ui::setRail(2, IC_BACK, "Wróć", ui::Tone::Neutral);
   } else if (page == Page::Info) {
-    ui::label(col, F.small, P.text, identity::id());
+    lv_obj_t* t = pageTile(col);
+    ui::label(t, F.small, P.text, identity::id());
     std::string w = net::wifiConnected() ? "Wi-Fi: " + net::wifiSsid() : "Wi-Fi: brak";
-    ui::label(col, F.small, P.text, w.c_str(), true);
-    ui::label(col, F.small, P.text, net::cloudName(net::cloud()), true);
+    ui::label(t, F.small, P.text, w.c_str(), true);
+    ui::label(t, F.small, P.text, net::cloudName(net::cloud()), true);
     modem::Status m = modem::status();
     char b[64];
     snprintf(b, sizeof b, "%s, zasięg %d/4", modem::vendorName(m.vendor), m.bars);
-    ui::label(col, F.small, P.dim, b, true);
+    ui::label(t, F.small, P.dim, b, true);
     ui::setRail(2, IC_BACK, "Wróć", ui::Tone::Neutral);
   }
 }
