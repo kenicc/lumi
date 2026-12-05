@@ -6,6 +6,8 @@ Aplikacja webowa instalowana na telefonie jak zwykła aplikacja (PWA): jedna dla
 | --- | --- | --- | --- |
 | ![](docs/ekrany/02_urzadzenie.png) | ![](docs/ekrany/03_kontakty.png) | ![](docs/ekrany/04_ekran.png) | ![](docs/ekrany/06_wyglad.png) |
 
+Zrzuty odświeża `npm run build && npm run ekrany` (tryb demo, bez Supabase).
+
 ## Wypróbuj bez Supabase (tryb demo)
 
 ```bash
