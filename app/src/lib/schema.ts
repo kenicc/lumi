@@ -75,6 +75,8 @@ export const SettingsSchema = z.object({
   sync: z.object({ intervalSec: z.number().int().min(10).max(3600) }),
   // pola dodane później mają wartość domyślną - stare zapisy w bazie nadal przechodzą walidację
   reminders: z.array(ReminderSchema).max(20).default([]),
+  // wieczorne "Podłącz ładowarkę na noc" (null = wyłączone); domyślnie włączone
+  battery: z.object({ chargeAt: hm.nullable() }).default({ chargeAt: "20:00" }),
 });
 
 export type Settings = z.infer<typeof SettingsSchema>;
@@ -96,6 +98,7 @@ export function defaultSettings(): Settings {
     wifi: [],
     sync: { intervalSec: 20 },
     reminders: [],
+    battery: { chargeAt: "20:00" },
   };
 }
 

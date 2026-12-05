@@ -40,3 +40,4 @@
 35_ustawienia_usun 2a124d3f869008e0
 36_ustawienia_wifi 2e399264de1b0cd8
 37_ustawienia_haslo cac94fb5ee84b870
+38_ladowanie_wieczorem fecc361b82f3cf2c

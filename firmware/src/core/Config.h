@@ -77,6 +77,7 @@ struct Config {
   uint8_t startVolume = 5;  // głośność po włączeniu
   bool keyClick = true;
   int quietFrom = -1, quietTo = -1;  // minuty od północy, -1 = brak godzin ciszy
+  int chargeAt = 20 * 60;  // wieczorne przypomnienie o ładowaniu (minuty od północy), -1 = wyłączone
 
   uint8_t autoAnswerSec = 5;  // 3..10
   bool oneButton = false;     // tryb jednego przycisku

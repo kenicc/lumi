@@ -607,6 +607,22 @@ int main() {
   key(Key::Home);
   check(D::scr == Screen::Home && D::C.textSize == 0, "powrót z menu do zegara");
 
+  // wieczorem przy 45%: "Podłącz ładowarkę na noc", raz dziennie
+  {
+    time_t keep = simNow;
+    batPct = 45;
+    simNow = keep + 85 * 60;  // 20:05
+    run(1500);
+    check(ui::noticeVisible(), "wieczorem przy 45% baterii: przypomnienie o ładowaniu");
+    shot("38_ladowanie_wieczorem");
+    key(Key::Top);
+    run(1500);
+    check(!ui::noticeVisible(), "przypomnienie o ładowaniu najwyżej raz dziennie");
+    simNow = keep;
+    batPct = 76;
+    run(200);
+  }
+
   // Zeano usunięte z aplikacji: w trakcie rozmowy nic się nie dzieje, po niej - powrót do parowania
   bus::post(Event(Ev::CallIncoming, 0, 0, "+48601200300"));
   run(300);

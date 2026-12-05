@@ -163,6 +163,13 @@ bool parse(const char* json, size_t len, Config& out, std::string& err) {
   c.quietFrom = parseHm(s["quiet"]["from"] | (const char*)nullptr);
   c.quietTo = parseHm(s["quiet"]["to"] | (const char*)nullptr);
 
+  // brak pola (starsza aplikacja) = 20:00; pusty tekst = rodzina wyłączyła
+  JsonVariantConst ch = doc["battery"]["chargeAt"];
+  if (ch.is<const char*>()) {
+    const char* v = ch.as<const char*>();
+    c.chargeAt = *v ? parseHm(v) : -1;
+  }
+
   JsonObjectConst a = doc["access"];
   c.autoAnswerSec = clampv<int>(a["autoAnswerSec"] | 5, 3, 10);
   c.oneButton = a["oneButton"] | false;

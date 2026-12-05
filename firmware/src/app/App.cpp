@@ -793,9 +793,21 @@ bool loadConfig() {
   return true;
 }
 
+int chargeDay = -1;  // dzień roku, w którym już przypomniano o ładowaniu
+
 void checkBattery() {
   if (!battery::known()) return;  // bez pomiaru nie straszymy "słabą baterią"
   uint8_t p = battery::percent();
+  // wieczorem: podłącz na noc, zanim bateria padnie jutro w środku dnia (najczęstsza przyczyna
+  // "Zeano nie działa"). Okno 2 godzin - po włączeniu o 21:30 też przypomni, po północy już nie.
+  if (haveConfig && C.chargeAt >= 0 && timeValid() && !battery::charging() && p < 60) {
+    tm l = now_tm();
+    int m = l.tm_hour * 60 + l.tm_min;
+    if (m >= C.chargeAt && m < C.chargeAt + 120 && l.tm_yday != chargeDay) {
+      chargeDay = l.tm_yday;
+      notices.push_back("Podłącz ładowarkę na noc");  // bez procentów - jedna prosta prośba
+    }
+  }
   if (battery::charging() || p > 30) {
     batteryWarned = 100;
     return;

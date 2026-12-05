@@ -150,6 +150,7 @@ export async function saveLook(id: string, fd: FormData) {
     s.sound.startVolume = Math.min(num(fd, "startVolume", 5), s.sound.maxVolume);
     s.sound.keyClick = bool(fd, "keyClick");
     s.sound.quiet = bool(fd, "quietOn") ? { from: str(fd, "quietFrom"), to: str(fd, "quietTo") } : null;
+    s.battery.chargeAt = bool(fd, "chargeOn") ? str(fd, "chargeAt") || "20:00" : null;
   }, p(id, "/wyglad"));
 }
 

@@ -16,7 +16,7 @@ const SECTIONS: { href: string; ico: IconName; title: string; desc: string; sect
   { href: "wiadomosci", ico: "message", title: "Wiadomości", desc: "krótki tekst na ekran Zeano", section: "messages" },
   { href: "przypomnienia", ico: "alarm", title: "Przypomnienia", desc: "leki, posiłki, wizyty - z potwierdzeniem", section: "reminders" },
   { href: "radio", ico: "radio", title: "Radio i muzyka", desc: "stacje, podcasty, piosenki", section: "media" },
-  { href: "wyglad", ico: "sun", title: "Wygląd i dźwięk", desc: "wielkość tekstu, głośność, cisza nocna", section: "look" },
+  { href: "wyglad", ico: "sun", title: "Wygląd i dźwięk", desc: "wielkość tekstu, głośność, cisza nocna, ładowanie", section: "look" },
   { href: "pogoda", ico: "cloud", title: "Pogoda", desc: "miejscowość", section: "weather" },
   { href: "dostepnosc", ico: "access", title: "Dostępność", desc: "auto-odbieranie, drżenie dłoni, blokady", section: "access" },
   { href: "wifi", ico: "wifi", title: "Wi-Fi", desc: "sieci, z którymi łączy się Zeano", section: "wifi" },

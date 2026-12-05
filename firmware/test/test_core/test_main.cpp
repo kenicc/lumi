@@ -243,6 +243,22 @@ void test_reminders() {
   TEST_ASSERT_FALSE(cfg::reminderDue(leki, 2, 8 * 60 + 1));
   TEST_ASSERT_TRUE(cfg::reminderDue(c.reminders[1], 0, 14 * 60 + 30));  // codziennie
   TEST_ASSERT_FALSE(c.reminders[1].confirm);
+  TEST_ASSERT_EQUAL(20 * 60, c.chargeAt);
+}
+
+// przypomnienie o ładowaniu: brak pola (starsza aplikacja) = 20:00, pusty tekst = wyłączone
+void test_charge_at() {
+  cfg::Config a, b, d;
+  std::string err;
+  const char* none = "{\"version\":1}";
+  const char* off = "{\"version\":1,\"battery\":{\"chargeAt\":\"\"}}";
+  const char* at = "{\"version\":1,\"battery\":{\"chargeAt\":\"21:30\"}}";
+  TEST_ASSERT_TRUE(cfg::parse(none, strlen(none), a, err));
+  TEST_ASSERT_TRUE(cfg::parse(off, strlen(off), b, err));
+  TEST_ASSERT_TRUE(cfg::parse(at, strlen(at), d, err));
+  TEST_ASSERT_EQUAL(20 * 60, a.chargeAt);
+  TEST_ASSERT_EQUAL(-1, b.chargeAt);
+  TEST_ASSERT_EQUAL(21 * 60 + 30, d.chargeAt);
 }
 
 void test_reminder_queue() {
@@ -516,6 +532,7 @@ int main() {
   RUN_TEST(test_local_edit);
   RUN_TEST(test_sim_book);
   RUN_TEST(test_contract);
+  RUN_TEST(test_charge_at);
   RUN_TEST(test_rtc_codec);
   return UNITY_END();
 }

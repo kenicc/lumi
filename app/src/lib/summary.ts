@@ -9,6 +9,8 @@ const VERBS = {
   remove: { f: "usunęła", m: "usunął", n: "usuwa" },
   change: { f: "zmieniła", m: "zmienił", n: "zmienia" },
   pair: { f: "połączyła", m: "połączył", n: "łączy" },
+  set: { f: "ustawiła", m: "ustawił", n: "ustawia" },
+  turnOff: { f: "wyłączyła", m: "wyłączył", n: "wyłącza" },
 } as const;
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
@@ -58,6 +60,8 @@ export function summarize(prev: Settings, next: Settings, form: Form): string {
   if (!same(prev.home, next.home)) parts.push(`${v("change")} ekran główny`);
   if (!same(prev.display, next.display)) parts.push(`${v("change")} wygląd ekranu`);
   if (!same(prev.sound, next.sound)) parts.push(`${v("change")} głośność`);
+  if (!same(prev.battery, next.battery))
+    parts.push(next.battery.chargeAt ? `${v("set")} przypomnienie o ładowaniu na ${next.battery.chargeAt}` : `${v("turnOff")} przypomnienie o ładowaniu`);
   if (!same(prev.access, next.access) || !same(prev.features, next.features) || !same(prev.calls, next.calls))
     parts.push(`${v("change")} ustawienia dostępności`);
   if (!same(prev.weather, next.weather)) parts.push(`${v("change")} pogodę na ${next.weather.place || "inną miejscowość"}`);

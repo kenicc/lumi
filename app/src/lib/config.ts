@@ -11,7 +11,8 @@ export function deviceMedia(m: Media): DeviceMedia {
   return { type: "podcast", name: m.name, urls: m.episodes.map((e) => e.url), titles: m.episodes.map((e) => e.title) };
 }
 
-export type DeviceConfig = Omit<Settings, "sound" | "media"> & {
+export type DeviceConfig = Omit<Settings, "sound" | "media" | "battery"> & {
+  battery: { chargeAt: string };  // "" = wyłączone (brak pola firmware traktuje jak 20:00)
   media: DeviceMedia[];
   version: number;
   changedBy: string;
@@ -29,5 +30,6 @@ export function buildDeviceConfig(s: Settings, version: number, changedBy: strin
     contacts: s.contacts.map((c) => ({ ...c, number: c.number.replace(/\s+/g, "") })),
     media: s.media.map(deviceMedia),
     sound: quiet ? { ...sound, quiet } : sound,
+    battery: { chargeAt: s.battery.chargeAt ?? "" },
   };
 }

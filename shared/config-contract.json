@@ -128,5 +128,8 @@
       "days": [],
       "confirm": false
     }
-  ]
+  ],
+  "battery": {
+    "chargeAt": "20:00"
+  }
 }
