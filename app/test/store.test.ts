@@ -4,7 +4,11 @@ import { sample } from "./fixtures";
 
 vi.mock("server-only", () => ({}));
 const db = memoryDb();
-vi.mock("@/lib/supabase/admin", () => ({ admin: () => db.client }));
+let broken = false;  // baza niedostępna: update zwraca błąd
+const brokenClient = {
+  from: () => ({ update: () => ({ eq: () => ({ eq: () => ({ select: async () => ({ data: null, error: { message: "fetch failed" } }) }) }) }) }),
+};
+vi.mock("@/lib/supabase/admin", () => ({ admin: () => (broken ? brokenClient : db.client) }));
 vi.mock("next/cache", () => ({ revalidatePath: () => {} }));
 vi.mock("next/navigation", () => ({
   redirect: (url: string) => {
@@ -34,5 +38,19 @@ describe("zapis ustawień przez dwie osoby naraz", async () => {
     expect(row.settings.weather.place).toBe("Gdańsk");
     expect(row.settings.sound.ringVolume).toBe(3);
     expect(db.tables.changes.at(-1)).toMatchObject({ author: "Ania", version: 6 });
+  });
+});
+
+describe("zapis przy niedostępnej bazie", async () => {
+  const { saveSettings } = await import("@/lib/store");
+  it("mówi, że się nie udało, a nie że ktoś zmienił ustawienia", async () => {
+    broken = true;
+    try {
+      await expect(
+        saveSettings("L1", "weather", (s) => { s.weather = { place: "Sopot", lat: 54.44, lon: 18.56 }; }, "/d/L1/pogoda"),
+      ).rejects.toThrow(/REDIRECT \/d\/L1\/pogoda\?err=Nie%20uda%C5%82o%20si%C4%99%20zapisa%C4%87/);
+    } finally {
+      broken = false;
+    }
   });
 });

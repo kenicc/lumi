@@ -21,6 +21,8 @@ export function currentSettings(raw: unknown): Settings {
   return r.data;
 }
 
+const SAVE_FAILED = "Nie udało się zapisać - sprawdź internet i spróbuj za chwilę. Zmiany nie zostały wysłane do Zeano.";
+
 /**
  * Jedyna droga zmiany ustawień: sprawdza rolę, waliduje tym samym schematem co urządzenie,
  * podbija wersję, składa zdanie "Ania dodała kontakt Basia" i zapisuje dokument dla Zeano.
@@ -58,18 +60,21 @@ export async function saveSettings(
     const summary = summarize(prev, parsed.data, form);
     const version = row.version + 1;
     const config = buildDeviceConfig(parsed.data, version, author, summary);
-    const { data: upd } = await db
+    const { data: upd, error } = await db
       .from("devices")
       .update({ settings: parsed.data, config, config_version: version })
       .eq("id", deviceId)
       .eq("config_version", row.version)
       .select("id");
+    // błąd bazy albo sieci to nie "ktoś zmienił w międzyczasie" - nie myl rodziny
+    if (error) redirect(`${back}?err=${encodeURIComponent(SAVE_FAILED)}`);
     if (upd && upd.length) {
       await db.from("changes").insert({ device_id: deviceId, user_id: user.id, author, summary, version });
       revalidatePath(`/d/${deviceId}`, "layout");
       redirect(`${back}?ok=1`);
     }
-    const { data: fresh } = await db.from("devices").select("settings, config_version").eq("id", deviceId).single();
+    const { data: fresh, error: freshErr } = await db.from("devices").select("settings, config_version").eq("id", deviceId).single();
+    if (freshErr) redirect(`${back}?err=${encodeURIComponent(SAVE_FAILED)}`);
     const f = fresh as { settings: unknown; config_version: number } | null;
     if (!f) break;
     row = { settings: f.settings, version: f.config_version };
