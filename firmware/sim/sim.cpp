@@ -567,6 +567,13 @@ int main() {
   key(Key::Top);
   key(Key::Mid);
   shot("36_ustawienia_wifi");
+  {
+    // komunikat "Usunięto" na dole: lista robi mu miejsce, a po nim wraca do trzech pozycji
+    auto rows = [] { return (int)lv_obj_get_child_count(lv_obj_get_child(ui::content(), 0)) - 1; };  // bez tytułu
+    check(ui::toastVisible() && rows() == 2, "przy komunikacie lista ma dwie pozycje");
+    run(3000);
+    check(!ui::toastVisible() && rows() >= 3, "po komunikacie lista wraca do trzech pozycji");
+  }
   key(Key::Mid);  // Dom
   key(Key::Mid);  // "a"
   wheel(1);
