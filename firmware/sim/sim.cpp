@@ -312,6 +312,10 @@ int main() {
   cloudSim = net::Cloud::Unclaimed;
   bus::post(Event(Ev::CloudState, (int32_t)cloudSim));
   shot("00_parowanie_aplikacja");
+  cloudSim = net::Cloud::AuthError;  // serwer nie zna urządzenia: numer dla pomocy zamiast kodu QR
+  bus::post(Event(Ev::CloudState, (int32_t)cloudSim));
+  shot("00_serwer_odrzuca");
+  check(D::scr == Screen::Unpaired, "serwer odrzuca: nadal ekran parowania");
   cloudSim = net::Cloud::Ok;
 
   // 2. Konfiguracja przykładowa

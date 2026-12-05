@@ -10,6 +10,10 @@ Skrypt wysyła "ident" do konsoli USB, odczytuje id i sekret i zapisuje w tabeli
 SHA-256 sekretu (samego sekretu serwer nie przechowuje). Ponowne uruchomienie dla tego samego
 urządzenia nic nie psuje. Bez urządzenia: --line "ident ZEANO-... <sekret>" (skopiowane z konsoli).
 --dry-run wypisuje polecenie SQL zamiast wysyłać.
+
+Pomoc techniczna: gdy pamięć Zeano została całkowicie wyczyszczona (wgrywanie z kasowaniem flash),
+urządzenie ma nowy sekret i ekran "Serwer nie rozpoznaje tego Zeano". --replace podmienia skrót
+sekretu na serwerze po wpisaniu numeru urządzenia - dane rodziny zostają.
 """
 import argparse
 import hashlib
@@ -63,7 +67,7 @@ def rest(method, url, key, body=None):
         return json.loads(r.read() or b"null")
 
 
-def register(dev_id: str, secret: str):
+def register(dev_id: str, secret: str, replace=False):
     url, key = os.environ.get("SUPABASE_URL"), os.environ.get("SUPABASE_SERVICE_ROLE_KEY")
     if not url or not key:
         sys.exit("ustaw SUPABASE_URL i SUPABASE_SERVICE_ROLE_KEY (albo --dry-run)")
@@ -75,7 +79,13 @@ def register(dev_id: str, secret: str):
             print(f"{dev_id}: już zarejestrowane")
             return
         # inny sekret pod tym id: ktoś je zajął albo pamięć urządzenia została wyczyszczona
-        sys.exit(f"{dev_id}: serwer zna to id z INNYM sekretem - sprawdź, zanim cokolwiek nadpiszesz")
+        if not replace:
+            sys.exit(f"{dev_id}: serwer zna to id z INNYM sekretem - sprawdź, zanim cokolwiek nadpiszesz (--replace)")
+        if input(f"Podmienić klucz {dev_id}? Urządzenie musi być fizycznie u Ciebie. Wpisz numer: ").strip() != dev_id:
+            sys.exit("przerwane")
+        rest("PATCH", f"{base}?id=eq.{urllib.parse.quote(dev_id)}", key, {"secret_hash": h})
+        print(f"{dev_id}: klucz podmieniony")
+        return
     rest("POST", base, key, {"id": dev_id, "secret_hash": h})
     print(f"{dev_id}: zarejestrowane")
 
@@ -85,6 +95,7 @@ def main():
     ap.add_argument("--port", help="port szeregowy, np. /dev/ttyACM0 albo COM5")
     ap.add_argument("--line", help='odpowiedź na "ident" skopiowana z konsoli, zamiast czytać z USB')
     ap.add_argument("--dry-run", action="store_true", help="wypisz SQL zamiast wysyłać")
+    ap.add_argument("--replace", action="store_true", help="podmień inny klucz pod tym id (pomoc techniczna)")
     a = ap.parse_args()
     got = parse(a.line) if a.line else read_serial(a.port)
     if not got:
@@ -94,7 +105,7 @@ def main():
         h = hashlib.sha256(secret.encode()).hexdigest()
         print(f"insert into devices (id, secret_hash) values ('{dev_id}', '{h}') on conflict (id) do nothing;")
     else:
-        register(dev_id, secret)
+        register(dev_id, secret, a.replace)
 
 
 if __name__ == "__main__":

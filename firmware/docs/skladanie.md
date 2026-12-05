@@ -210,6 +210,8 @@ SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... python3 tools/register_device.py
 
 Skrypt pyta urządzenie o id i sekret (komenda `ident` w konsoli) i zapisuje na serwerze id oraz skrót sekretu. Sekret nie zmienia się przy przywracaniu ustawień fabrycznych (`factory`), więc rejestracja jest jednorazowa. Żeby oddać Zeano innej rodzinie, usuń je w aplikacji (Osoby) - samo `factory` czyści tylko pamięć urządzenia.
 
+Gdy Zeano pokazuje **"Serwer nie rozpoznaje tego Zeano"** z numerem urządzenia: albo nie było zarejestrowane (uruchom skrypt), albo jego pamięć została całkowicie wyczyszczona przy wgrywaniu i ma nowy sekret - wtedy `register_device.py --replace` (urządzenie musi być fizycznie u Ciebie; dane rodziny zostają).
+
 ## Co dalej
 
 Gdy oba etapy działają, kolejny krok to przeniesienie na płytkę uniwersalną (lutowaną) i obudowę. Wtedy dochodzi TP4056 do ładowania i stabilizator 3,3 V, żeby całość działała bez kabla USB.

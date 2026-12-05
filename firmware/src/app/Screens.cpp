@@ -659,6 +659,7 @@ void renderUnpaired() {
   lv_obj_t* col = fillTile(tiles());
   const char* title = "";
   const char* sub = nullptr;
+  char authSub[64];
   lv_color_t tc = P.text;
   switch (c) {
     case net::Cloud::Ok: title = "Pobieram ustawienia..."; break;
@@ -672,8 +673,11 @@ void renderUnpaired() {
       sub = "Spróbuję ponownie za chwilę";
       break;
     case net::Cloud::AuthError:
-      title = "Serwer odrzuca to urządzenie";
-      sub = "Usuń je w aplikacji i dodaj ponownie";
+      // urządzenia nie ma wtedy w aplikacji (nie zarejestrowane albo inny klucz) - rodzina sama tego
+      // nie naprawi, a pomoc techniczna potrzebuje numeru
+      title = "Serwer nie rozpoznaje tego Zeano";
+      snprintf(authSub, sizeof authSub, "Numer dla pomocy technicznej: %s", identity::id());
+      sub = authSub;
       tc = P.no;
       break;
     default: break;
