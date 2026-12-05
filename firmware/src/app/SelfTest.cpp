@@ -50,16 +50,34 @@ lv_obj_t* liveLbl = nullptr;
 
 uint32_t elapsed() { return millis() - stepAt; }
 
-lv_obj_t* text(const lv_font_t* f, lv_color_t c, const char* s) { return ui::label(ui::content(), f, c, s, true); }
+// Układ jak na pozostałych ekranach: kafelek z tytułem i podpowiedzią, pod nim kafelek z treścią.
+lv_obj_t* tiles() {
+  lv_obj_t* col = ui::column(ui::content(), ui::TILE_GAP);
+  lv_obj_set_size(col, lv_pct(100), lv_pct(100));
+  return col;
+}
 
-void header(const char* title, const char* hint) {
+void header(lv_obj_t* col, const char* title, const char* hint) {
   auto& P = ui::pal();
-  lv_obj_t* col = ui::column(ui::content(), 4);
-  lv_obj_set_size(col, lv_pct(100), LV_SIZE_CONTENT);
+  lv_obj_t* t = ui::tile(col);
+  lv_obj_set_width(t, lv_pct(100));
   char b[64];
   snprintf(b, sizeof b, "Test %d z %d: %s", (int)step + 1, STEPS, title);
-  ui::label(col, &zeano_b20, P.accent, b);
-  if (hint) ui::label(col, &zeano_r20, P.text, hint, true);
+  ui::label(t, &zeano_b20, P.accent, b, true);
+  if (hint) ui::label(t, &zeano_r20, P.text, hint, true);
+}
+
+lv_obj_t* body(lv_obj_t* col) {
+  lv_obj_t* t = ui::tile(col);
+  lv_obj_set_width(t, lv_pct(100));
+  lv_obj_set_flex_grow(t, 1);
+  lv_obj_set_flex_align(t, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_START);
+  return t;
+}
+
+// wartość na żywo (rolka, modem, bateria, sieć) w kafelku pod tytułem
+void live(lv_obj_t* col, const lv_font_t* f) {
+  liveLbl = ui::label(body(col), f, ui::pal().text, "", true);
 }
 
 void draw() {
@@ -69,66 +87,89 @@ void draw() {
   ui::hideRails();
   liveLbl = nullptr;
   lastDraw = millis();
+  lv_obj_t* col = tiles();
   switch (step) {
     case Step::Screen: {
       // pasy kolorów: od razu widać negatyw albo zamieniony czerwony z niebieskim
       const uint32_t cols[] = {0xFF0000, 0x00FF00, 0x0000FF, 0xFFFFFF};
+      lv_obj_t* bars = ui::row(col, ui::TILE_GAP);
+      lv_obj_set_size(bars, lv_pct(100), 96);
       for (int i = 0; i < 4; i++) {
-        lv_obj_t* r = lv_obj_create(ui::content());
+        lv_obj_t* r = lv_obj_create(bars);
         lv_obj_remove_style_all(r);
         lv_obj_set_style_bg_opa(r, LV_OPA_COVER, 0);
         lv_obj_set_style_bg_color(r, lv_color_hex(cols[i]), 0);
-        lv_obj_set_size(r, 76, 90);
-        lv_obj_set_pos(r, i * 77, 0);
+        lv_obj_set_style_radius(r, 14, 0);
+        lv_obj_set_height(r, lv_pct(100));
+        lv_obj_set_flex_grow(r, 1);
       }
-      lv_obj_t* l = text(&zeano_b20, P.text, "Kolejno: czerwony, zielony, niebieski, biały?\nGórny = tak, dolny = nie");
-      lv_obj_set_pos(l, 0, 100);
+      lv_obj_t* t = body(col);
+      ui::label(t, &zeano_b20, P.text, "Kolejno: czerwony, zielony, niebieski, biały?", true);
+      ui::label(t, &zeano_r20, P.dim, "Górny = tak, dolny = nie", true);
       break;
     }
     case Step::Buttons: {
-      header("przyciski", "Naciśnij każdy przycisk po kolei.");
+      header(col, "przyciski", "Naciśnij każdy po kolei.");
+      // każdy przycisk to kafelek: po naciśnięciu zielony (numer GPIO dla składającego)
+      lv_obj_t* grid = ui::row(col, ui::TILE_GAP);
+      lv_obj_set_width(grid, lv_pct(100));
+      lv_obj_set_flex_grow(grid, 1);
+      lv_obj_set_flex_flow(grid, LV_FLEX_FLOW_ROW_WRAP);
+      lv_obj_set_style_pad_row(grid, ui::TILE_GAP, 0);
       for (int i = 0; i < NBTN; i++) {
+        lv_obj_t* c = ui::tile(grid);
+        lv_obj_set_size(c, (320 - 16 - ui::TILE_GAP) / 2, LV_SIZE_CONTENT);
+        lv_obj_set_style_pad_ver(c, 3, 0);
+        if (pressed[i]) lv_obj_set_style_bg_color(c, P.highContrast ? P.bg : lv_color_mix(P.yes, P.bg, 80), 0);
         char b[40];
-        snprintf(b, sizeof b, "%s %s (GPIO%d)", pressed[i] ? IC_CHECK : "-", kButtons[i].name, kButtons[i].gpio);
-        lv_obj_t* l = ui::label(ui::content(), &zeano_b20, pressed[i] ? P.yes : P.dim, b);
-        lv_obj_set_pos(l, 0, 56 + i * 25);
+        snprintf(b, sizeof b, "%s %s %d", pressed[i] ? IC_CHECK : "", kButtons[i].name, kButtons[i].gpio);
+        ui::label(c, &zeano_b20, pressed[i] ? P.yes : P.text, b);
       }
       break;
     }
     case Step::Wheel:
-      header("rolka głośności", wheelPhaseLeft ? "Teraz pokręć rolką w LEWO (ciszej)." : "Pokręć rolką w PRAWO (głośniej).");
-      liveLbl = text(&zeano_b28, P.text, "");
-      lv_obj_align(liveLbl, LV_ALIGN_BOTTOM_LEFT, 0, -20);
+      header(col, "rolka głośności", wheelPhaseLeft ? "Teraz pokręć w LEWO (ciszej)." : "Pokręć w PRAWO (głośniej).");
+      live(col, &zeano_b28);
       break;
     case Step::Modem:
-      header("modem i karta SIM", "Czekam na modem i sieć (do 2 minut). Górny = pomiń.");
-      liveLbl = text(&zeano_r20, P.text, "");
-      lv_obj_align(liveLbl, LV_ALIGN_BOTTOM_LEFT, 0, -10);
+      header(col, "modem i karta SIM", "Czekam na modem i sieć (do 2 minut). Górny = pomiń.");
+      live(col, &zeano_r20);
       break;
-    case Step::Sound:
-      header("dźwięk", "Słyszysz sygnał co kilka sekund?\nGórny = tak, dolny = nie");
+    case Step::Sound: {
+      header(col, "dźwięk", nullptr);
+      lv_obj_t* t = body(col);
+      ui::label(t, &zeano_b28, P.text, "Słyszysz sygnał co kilka sekund?", true);
+      ui::label(t, &zeano_r20, P.dim, "Górny = tak, dolny = nie", true);
       break;
+    }
     case Step::Battery:
-      header("bateria", "Górny = dalej");
-      liveLbl = text(&zeano_b28, P.text, "");
-      lv_obj_align(liveLbl, LV_ALIGN_BOTTOM_LEFT, 0, -20);
+      header(col, "bateria", "Górny = dalej");
+      live(col, &zeano_b28);
       break;
     case Step::Network:
-      header("Wi-Fi i serwer", "Informacyjnie - zależy od konfiguracji. Górny = dalej");
-      liveLbl = text(&zeano_r20, P.text, "");
-      lv_obj_align(liveLbl, LV_ALIGN_BOTTOM_LEFT, 0, -20);
+      header(col, "Wi-Fi i serwer", "Informacyjnie - zależy od konfiguracji. Górny = dalej");
+      live(col, &zeano_r20);
       break;
     case Step::Summary: {
-      lv_obj_t* col = ui::column(ui::content(), 2);
-      ui::label(col, &zeano_b20, P.accent, "Wynik (szczegóły w konsoli USB)");
+      int bad = 0;
+      for (int i = 0; i < STEPS; i++) bad += results[i] != Res::Pass;
+      lv_obj_t* h = ui::tile(col);
+      lv_obj_set_width(h, lv_pct(100));
+      if (!P.highContrast) lv_obj_set_style_bg_color(h, lv_color_mix(bad ? P.no : P.yes, P.bg, 52), 0);
+      char hb[48];
+      if (bad) snprintf(hb, sizeof hb, "Wynik: %d do poprawy", bad);
+      else strlcpy(hb, "Wynik: wszystko działa", sizeof hb);
+      ui::label(h, &zeano_b20, bad ? P.no : P.yes, hb);
+      lv_obj_t* t = body(col);
+      lv_obj_set_style_pad_row(t, 0, 0);
       for (int i = 0; i < STEPS; i++) {
         char b[96];
         bool ok = results[i] == Res::Pass;
-        // na ekranie krótka przyczyna, pełna podpowiedź (które piny sprawdzić) jest w konsoli
+        // na ekranie krótka przyczyna, pełna podpowiedź (które piny sprawdzić) jest w konsoli USB
         std::string shortNote = notes[i].substr(0, notes[i].find(':'));
         snprintf(b, sizeof b, "%s %s%s%s", ok ? IC_CHECK : IC_CLOSE, kStepName[i], shortNote.empty() ? "" : ": ",
                  shortNote.c_str());
-        ui::label(col, &zeano_b20, ok ? P.yes : P.no, b, true);  // ta czcionka ma ikony
+        ui::label(t, &zeano_b20, ok ? P.yes : P.no, b, true);  // ta czcionka ma ikony
       }
       break;
     }

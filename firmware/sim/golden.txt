@@ -28,11 +28,11 @@
 24_po_potwierdzeniu 3b001e8995bb1fe1
 25_wiadomosc ffe191d1b16020ed
 26_po_przeczytaniu 3b001e8995bb1fe1
-27_test_ekran c48965ac0d74f3d9
-28_test_przyciski eb518e25c3f8f899
-29_test_wynik 79acd539009aaddb
+27_test_ekran 23b9522957e4c4c5
+28_test_przyciski 3c58ae03fd0e4156
+29_test_wynik 04ec4b2bcd518523
 30_po_tescie 3b001e8995bb1fe1
-31_test_bledy 276816d968fe9853
+31_test_bledy 2048555896f5d35d
 32_ustawienia_numer 541afe2018d63169
 33_ustawienia_kto 680794f76941f442
 34_ustawienia_sim 0c6cd44bc07159d1
