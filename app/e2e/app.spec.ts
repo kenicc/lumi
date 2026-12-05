@@ -114,3 +114,11 @@ test("usunięcie konta wymaga potwierdzenia i przekazuje rolę opiekuna", async 
   await expect(page).toHaveURL(/\/login\?deleted=1/);
   await expect(page.locator(".flash.ok")).toContainText("Konto zostało usunięte");
 });
+
+test("zły link: polska strona z powrotem do urządzeń", async ({ page }) => {
+  const r = await page.goto("/nie-ma-takiej");
+  expect(r?.status()).toBe(404);
+  await expect(page.getByRole("heading", { name: "Nie ma takiej strony" })).toBeVisible();
+  await page.getByRole("link", { name: "Twoje urządzenia" }).click();
+  await expect(page).toHaveURL(/\/$/);
+});
