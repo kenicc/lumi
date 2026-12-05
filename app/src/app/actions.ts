@@ -4,7 +4,7 @@ import { requireUser, getProfile } from "@/lib/access";
 import { buildDeviceConfig } from "@/lib/config";
 import { safeEqualHex, sha256, ID_RE, isClaimed } from "@/lib/deviceAuth";
 import { planAccountDeletion, type Membership } from "@/lib/account";
-import { deleteDeviceFiles } from "@/lib/cleanup";
+import { releaseDevice } from "@/lib/cleanup";
 import { DEMO } from "@/lib/demo";
 import { str, newId } from "@/lib/form";
 import { CONTACT_COLORS, defaultSettings } from "@/lib/schema";
@@ -44,10 +44,7 @@ export async function deleteAccount(fd: FormData) {
   const { data: all } = ids.length ? await db.from("members").select("device_id, user_id, role, created_at").in("device_id", ids) : { data: [] };
   const plan = planAccountDeletion(user.id, (all ?? []) as Membership[]);
   for (const p of plan.promote) await db.from("members").update({ role: "guardian" }).eq("device_id", p.device_id).eq("user_id", p.user_id);
-  for (const id of plan.deleteDevices) {
-    await deleteDeviceFiles(id);
-    await db.from("devices").delete().eq("id", id);
-  }
+  for (const id of plan.deleteDevices) await releaseDevice(id);
   // członkostwa, profil i subskrypcje powiadomień znikają kaskadowo razem z kontem
   if (!DEMO) await db.auth.admin.deleteUser(user.id);
   else await db.from("members").delete().eq("user_id", user.id);

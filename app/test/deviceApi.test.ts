@@ -193,3 +193,43 @@ describe("API urządzenia", () => {
     expect(r.status).toBe(400);
   });
 });
+
+describe("tożsamość urządzenia zarejestrowana z góry", async () => {
+  const { sha256 } = await import("@/lib/deviceAuth");
+  const { releaseDevice } = await import("@/lib/cleanup");
+
+  it("tryb ścisły: nieznane id odrzucone, zarejestrowane przyjęte", async () => {
+    vi.stubEnv("ZEANO_REQUIRE_PROVISIONED", "1");
+    try {
+      let r = await hello(post("/api/device/hello", { id: ID, secret: SECRET, pair: PAIR }));
+      expect(r.status).toBe(403);
+      expect(db.tables.devices).toHaveLength(0);  // nikt nie zajął id
+      db.tables.devices.push({ id: ID, secret_hash: sha256(SECRET), pair_hash: null, config_version: 0, applied_version: 0 });
+      r = await hello(post("/api/device/hello", { id: ID, secret: SECRET, pair: PAIR }));
+      expect(await r.json()).toEqual({ claimed: false });
+      expect(db.tables.devices[0].pair_hash).toBe(sha256(PAIR));
+      r = await hello(post("/api/device/hello", { id: ID, secret: "b".repeat(64), pair: PAIR }));
+      expect(r.status).toBe(403);  // podszywanie się pod zarejestrowane id
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it("usunięcie z aplikacji czyści dane, ale Zeano wraca do parowania", async () => {
+    db.tables.devices.push({ id: ID, secret_hash: sha256(SECRET), pair_hash: null, name: "Mama", settings: { x: 1 }, config_version: 7, applied_version: 7, status: { battery: 50 } });
+    db.tables.members.push({ device_id: ID, user_id: "ania", role: "guardian" });
+    db.tables.messages.push({ id: 1, device_id: ID, author: "Ania", text: "Hej" });
+    await releaseDevice(ID);
+    expect(db.tables.members).toHaveLength(0);
+    expect(db.tables.messages).toHaveLength(0);
+    expect(db.tables.devices[0]).toMatchObject({ id: ID, secret_hash: sha256(SECRET), name: null, settings: null, status: null, config_version: 0 });
+    vi.stubEnv("ZEANO_REQUIRE_PROVISIONED", "1");
+    try {
+      const r = await hello(post("/api/device/hello", { id: ID, secret: SECRET, pair: PAIR }, headers(SECRET, 7)));
+      expect(await r.json()).toEqual({ claimed: false });
+      expect(db.tables.devices[0].applied_version).toBe(7);  // nowe ustawienia pójdą od wersji 8
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+});

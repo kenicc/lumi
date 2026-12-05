@@ -55,6 +55,7 @@ Zeano --co 5 min i po zmianie-------------> /api/device/status
 4. **Lokalnie**: `npm install && npm run dev`.
 5. **Wdrożenie**: Vercel -> import repozytorium, katalog `app`, te same zmienne środowiskowe.
    - **Powiadomienia**: `npx web-push generate-vapid-keys`, wynik wpisz do `NEXT_PUBLIC_VAPID_PUBLIC_KEY` i `VAPID_PRIVATE_KEY`, ustaw też `CRON_SECRET`.
+   - **Urządzenia rejestrowane z góry** (przed sprzedażą): ustaw `ZEANO_REQUIRE_PROVISIONED=1`. Serwer przyjmie wtedy tylko Zeano zarejestrowane przy składaniu (`firmware/tools/register_device.py`). Bez tego działa zaufanie przy pierwszym połączeniu - wygodne przy prototypie, ale ktoś mógłby zająć id urządzenia, zanim ono samo się połączy. Usunięcie Zeano z aplikacji czyści wszystkie dane rodziny, ale zostawia id i skrót sekretu, więc urządzenie wraca do parowania.
    - **Uwaga - harmonogram**: `vercel.json` sprawdza co godzinę, czy któreś Zeano nie straciło połączenia. Darmowy plan Vercel (Hobby) uruchamia harmonogram najwyżej raz dziennie. Wtedy zamiast niego użyj Supabase (Database -> Extensions: `pg_cron` i `pg_net`):
 
      ```sql

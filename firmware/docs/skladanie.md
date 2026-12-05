@@ -200,6 +200,16 @@ Wariant allegro zakłada płytkę z diodą RGB na GPIO48 (np. YD-ESP32-S3 z dwom
 - **Piny ESP32** przyjmują najwyżej 3,3 V. Żaden przewód z baterii ani z 5V nie może trafić na GPIO.
 - **Przepinanie przewodów** rób przy odłączonym USB i wyjętym ogniwie.
 
+## Rejestracja na serwerze (przed wydaniem urządzenia)
+
+Gdy serwer ma `ZEANO_REQUIRE_PROVISIONED=1`, każde Zeano trzeba raz zarejestrować przez USB, zanim trafi do seniora:
+
+```
+SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... python3 tools/register_device.py
+```
+
+Skrypt pyta urządzenie o id i sekret (komenda `ident` w konsoli) i zapisuje na serwerze id oraz skrót sekretu. Sekret nie zmienia się przy przywracaniu ustawień fabrycznych (`factory`), więc rejestracja jest jednorazowa. Żeby oddać Zeano innej rodzinie, usuń je w aplikacji (Osoby) - samo `factory` czyści tylko pamięć urządzenia.
+
 ## Co dalej
 
 Gdy oba etapy działają, kolejny krok to przeniesienie na płytkę uniwersalną (lutowaną) i obudowę. Wtedy dochodzi TP4056 do ładowania i stabilizator 3,3 V, żeby całość działała bez kabla USB.

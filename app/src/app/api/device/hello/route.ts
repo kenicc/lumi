@@ -1,5 +1,8 @@
-// Rejestracja urządzenia przy pierwszym połączeniu (zaufanie przy pierwszym użyciu).
-// Produkcja: sekret powinien być wgrywany fabrycznie, a serwer znać go z góry.
+// Rejestracja urządzenia. Dwa tryby:
+// - prototyp: zaufanie przy pierwszym użyciu - nieznane id zapisuje się z podanym sekretem;
+// - ZEANO_REQUIRE_PROVISIONED=1 (sprzedaż): serwer zna id i skrót sekretu z góry (firmware/tools/provision.py),
+//   nieznane id jest odrzucane. Inaczej ktoś mógłby zająć id (6 znaków z adresu MAC - do wyliczenia), zanim
+//   prawdziwe Zeano pierwszy raz się połączy, i zablokować je na zawsze.
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { ID_RE, isClaimed, safeEqualHex, sha256 } from "@/lib/deviceAuth";
@@ -28,6 +31,7 @@ export async function POST(req: Request) {
   // inaczej urządzenie uznałoby nowe ustawienia (od wersji 1) za starsze od swoich
   const has = Math.max(0, Math.min(2_000_000_000, Math.trunc(Number(req.headers.get("x-zeano-version")) || 0)));
   if (!existing) {
+    if (process.env.ZEANO_REQUIRE_PROVISIONED === "1") return NextResponse.json({ error: "not provisioned" }, { status: 403 });
     const { error } = await db.from("devices").insert({ id, secret_hash: sha256(secret), pair_hash: sha256(pair), variant, fw, fw_build: build ?? 0, last_seen: now, applied_version: has, local_settings: local ?? null });
     if (error) return NextResponse.json({ error: "db" }, { status: 500 });
     return NextResponse.json({ claimed: false });

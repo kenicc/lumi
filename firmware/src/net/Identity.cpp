@@ -28,8 +28,10 @@ void randomCode(char* out, size_t n, const char* alphabet) {
   out[n] = 0;
 }
 
+// Nowy kod parowania i hasło sieci konfiguracji. Sekret nie - to tożsamość urządzenia, którą serwer
+// zna (przy rejestracji z góry od chwili składania); nowy sekret = serwer odrzuca Zeano na zawsze.
 void generate() {
-  randomHex(sec, 32);
+  if (!sec[0]) randomHex(sec, 32);
   randomCode(pair, 8, "ABCDEFGHJKMNPQRSTUVWXYZ23456789");  // bez I/L/O/0/1 - łatwo przepisać
   randomCode(apPass, 8, "0123456789");
   p.putString("sec", sec);
@@ -125,7 +127,7 @@ void addWifi(const std::string& ssid, const std::string& pass) {
 }
 
 void factoryReset() {
-  p.clear();
+  p.clear();  // sec zostaje w RAM i wraca do NVS w generate()
   srvLoaded = false;
   wifiLoaded = false;
   generate();

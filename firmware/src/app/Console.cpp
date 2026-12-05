@@ -49,7 +49,9 @@ void help() {
       "  wifi <nazwa> <haslo>  dodaj siec Wi-Fi (nazwa ze spacjami: wifi \"Moja Siec\" haslo)\n"
       "  provision         siec Zeano do konfiguracji Wi-Fi z telefonu\n"
       "  server <adres>    adres aplikacji rodziny, np. server https://zeano.vercel.app\n"
-      "  pair              link i kod parowania; factory - przywroc ustawienia fabryczne\n"
+      "  pair              link i kod parowania; factory - przywroc ustawienia fabryczne (rodzina z aplikacji\n"
+      "                    zostaje - zeby oddac Zeano komus innemu, usun je w aplikacji: Osoby)\n"
+      "  ident             id i sekret urzadzenia (tools/register_device.py przy skladaniu)\n"
       "  remind <tekst>    pokaz przypomnienie teraz (test)\n"
       "  msg <tekst>       pokaz wiadomosc od Ani (test)\n"
       "  selftest          test sprzetu krok po kroku (albo Home przytrzymany przy wlaczaniu)\n"
@@ -235,6 +237,9 @@ void exec(char* l) {
   } else if (!strcmp(l, "pair")) {
     Serial.printf("id: %s\nkod: %s\nlink: %s/pair?d=%s&c=%s\n", identity::id(), identity::pairCode(),
                   identity::server().c_str(), identity::id(), identity::pairCode());
+  } else if (!strcmp(l, "ident")) {
+    // dla tools/register_device.py przy składaniu: serwer zapisuje id i skrót sekretu z góry
+    Serial.printf("ident %s %s\n", identity::id(), identity::secret());
   } else if (!strcmp(l, "selftest")) {
     app::startSelfTest();
   } else if (!strcmp(l, "msg")) {
