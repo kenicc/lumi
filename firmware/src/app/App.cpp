@@ -8,6 +8,7 @@
 #include <esp_sleep.h>
 #include <esp_task_wdt.h>
 
+#include <algorithm>
 #include <atomic>
 #include <ArduinoJson.h>
 
@@ -794,10 +795,20 @@ bool loadConfig() {
 }
 
 int chargeDay = -1;  // dzień roku, w którym już przypomniano o ładowaniu
+constexpr const char* CHARGE_TEXT = "Podłącz ładowarkę na noc";  // bez procentów - jedna prosta prośba
 
 void checkBattery() {
   if (!battery::known()) return;  // bez pomiaru nie straszymy "słabą baterią"
   uint8_t p = battery::percent();
+  // senior podłączył ładowarkę: prośba spełniona - znika sama, z podziękowaniem
+  if (battery::charging()) {
+    if (ui::noticeVisible() && shownNotice == CHARGE_TEXT) {
+      ui::dismissNotice();
+      shownNotice.clear();
+      ui::toast("Dziękuję, Zeano się ładuje");
+    }
+    notices.erase(std::remove(notices.begin(), notices.end(), std::string(CHARGE_TEXT)), notices.end());
+  }
   // wieczorem: podłącz na noc, zanim bateria padnie jutro w środku dnia (najczęstsza przyczyna
   // "Zeano nie działa"). Okno 2 godzin - po włączeniu o 21:30 też przypomni, po północy już nie.
   if (haveConfig && C.chargeAt >= 0 && timeValid() && !battery::charging() && p < 60) {
@@ -805,7 +816,7 @@ void checkBattery() {
     int m = l.tm_hour * 60 + l.tm_min;
     if (m >= C.chargeAt && m < C.chargeAt + 120 && l.tm_yday != chargeDay) {
       chargeDay = l.tm_yday;
-      notices.push_back("Podłącz ładowarkę na noc");  // bez procentów - jedna prosta prośba
+      notices.push_back(CHARGE_TEXT);
     }
   }
   if (battery::charging() || p > 30) {

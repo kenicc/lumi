@@ -66,7 +66,7 @@ export default async function Look({ params, searchParams }: { params: Promise<{
           <h2 style={{ marginTop: 0 }}>Bateria</h2>
           <label className="check">
             <input type="checkbox" name="chargeOn" defaultChecked={!!s.battery.chargeAt} />
-            <span>Przypominaj o ładowaniu wieczorem<br /><span className="dim small">Gdy bateria ma mniej niż 60%, Zeano poprosi: „Podłącz ładowarkę na noc”. Raz dziennie, nie gdy już się ładuje.</span></span>
+            <span>Przypominaj o ładowaniu wieczorem<br /><span className="dim small">Gdy bateria ma mniej niż 60%, Zeano poprosi: „Podłącz ładowarkę na noc”. Raz dziennie, nie gdy już się ładuje. Jeśli 2 godziny później nadal się nie ładuje i ma mniej niż 30%, dostaniesz powiadomienie.</span></span>
           </label>
           <label htmlFor="chargeAt">O której</label>
           <input id="chargeAt" name="chargeAt" type="time" defaultValue={s.battery.chargeAt ?? "20:00"} />

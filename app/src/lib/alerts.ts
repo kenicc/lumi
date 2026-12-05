@@ -36,8 +36,40 @@ export function batteryAlert(prev: DeviceStatus | null, next: DeviceStatus): { l
   return crossed === undefined ? { level, alert: null } : { level: crossed, alert: crossed };
 }
 
-export function statusAlerts(prev: DeviceStatus | null, next: DeviceStatus, name: string, now = Date.now()): Alert[] {
+// Dzień i minuta w Polsce - urządzenia i rodziny są w jednej strefie (jak przypomnienia)
+export function warsaw(now: number): { day: string; minute: number } {
+  const p = Object.fromEntries(
+    new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Warsaw", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+      .formatToParts(new Date(now))
+      .map((x) => [x.type, x.value]),
+  );
+  return { day: `${p.year}-${p.month}-${p.day}`, minute: Number(p.hour) * 60 + Number(p.minute) };
+}
+
+export const CHARGE_ALERT_BELOW = 30;  // poniżej tego noc bez ładowania grozi rozładowaniem jutro
+
+/**
+ * Zeano poprosiło wieczorem o ładowarkę (chargeAt), a 2 godziny później nadal się nie ładuje i ma
+ * mało baterii: rodzina dostaje jedno powiadomienie do północy - może zadzwonić i przypomnieć.
+ * Wyłączone razem z przypomnieniem na urządzeniu (chargeAt = null).
+ */
+export function chargeAlert(prev: DeviceStatus | null, next: DeviceStatus, chargeAt: string | null, now = Date.now()) {
+  const day = prev?.chargeAlertDay;
+  if (!chargeAt || next.charging || next.battery === undefined || next.battery >= CHARGE_ALERT_BELOW) return { day, alert: false };
+  const [h, m] = chargeAt.split(":").map(Number);
+  const t = warsaw(now);
+  const from = Math.min(h * 60 + m + 120, 23 * 60);
+  if (t.minute < from || day === t.day) return { day, alert: false };
+  return { day: t.day, alert: true };
+}
+
+export function statusAlerts(prev: DeviceStatus | null, next: DeviceStatus, name: string, now = Date.now(), chargeAt: string | null = null): Alert[] {
   const out: Alert[] = [];
+  if (chargeAlert(prev, next, chargeAt, now).alert)
+    out.push({
+      title: `${name}: Zeano nie ładuje się na noc (${Math.round(next.battery!)}%)`,
+      body: "Zeano wieczorem poprosiło o ładowarkę, ale nadal nie jest podłączone. Jutro może się rozładować - zadzwoń i przypomnij.",
+    });
   if (batteryAlert(prev, next).alert !== null)
     out.push({ title: `${name}: słaba bateria (${Math.round(next.battery!)}%)`, body: "Przypomnij o podłączeniu ładowarki - rozładowane Zeano nie odbierze rozmowy." });
   if (prev?.sim !== false && next.sim === false)

@@ -233,3 +233,22 @@ describe("tożsamość urządzenia zarejestrowana z góry", async () => {
     }
   });
 });
+
+describe("wieczorny alarm ładowania przez API stanu", async () => {
+  const { sha256 } = await import("@/lib/deviceAuth");
+  const { defaultSettings } = await import("@/lib/schema");
+  it("zapamiętuje dzień, żeby nie powtarzać", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(Date.UTC(2026, 10, 24, 21, 10));  // 22:10 w Polsce
+    try {
+      db.tables.devices.push({ id: ID, secret_hash: sha256(SECRET), settings: defaultSettings(), config_version: 1, applied_version: 1, status: null });
+      const r = await status(post("/api/device/status", { version: 1, battery: 24, charging: false }));
+      expect(r.status).toBe(200);
+      expect((db.tables.devices[0].status as { chargeAlertDay?: string }).chargeAlertDay).toBe("2026-11-24");
+      await status(post("/api/device/status", { version: 1, battery: 23, charging: false }));
+      expect((db.tables.devices[0].status as { chargeAlertDay?: string }).chargeAlertDay).toBe("2026-11-24");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});

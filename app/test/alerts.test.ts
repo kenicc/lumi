@@ -107,3 +107,29 @@ describe("powiadomienia z serwera", async () => {
     expect(db.tables.devices.find((d) => d.id === "ZEANO-000001")!.offline_alerted).toBe(false);
   });
 });
+
+describe("nie ładuje się na noc", async () => {
+  const { chargeAlert, statusAlerts, warsaw } = await import("@/lib/alerts");
+  // 24.11.2026 w Polsce (CET, UTC+1)
+  const at = (h: number, m = 0) => Date.UTC(2026, 10, 24, h - 1, m);
+
+  it("strefa czasowa: godzina w Polsce", () => {
+    expect(warsaw(at(22, 15))).toEqual({ day: "2026-11-24", minute: 22 * 60 + 15 });
+  });
+  it("o 22:00 przy 25% bez ładowania - raz", () => {
+    const s = { battery: 25, charging: false };
+    expect(chargeAlert(null, s, "20:00", at(21, 59)).alert).toBe(false);  // jeszcze czas na reakcję
+    const first = chargeAlert(null, s, "20:00", at(22, 5));
+    expect(first).toEqual({ day: "2026-11-24", alert: true });
+    expect(chargeAlert({ chargeAlertDay: first.day }, s, "20:00", at(23, 0)).alert).toBe(false);
+  });
+  it("ładuje się, dość baterii albo wyłączone - cisza", () => {
+    expect(chargeAlert(null, { battery: 25, charging: true }, "20:00", at(22, 30)).alert).toBe(false);
+    expect(chargeAlert(null, { battery: 45 }, "20:00", at(22, 30)).alert).toBe(false);
+    expect(chargeAlert(null, { battery: 25 }, null, at(22, 30)).alert).toBe(false);
+  });
+  it("treść dla rodziny", () => {
+    const a = statusAlerts(null, { battery: 22, charging: false }, "Mama", at(22, 10), "20:00");
+    expect(a.map((x) => x.title)).toContain("Mama: Zeano nie ładuje się na noc (22%)");
+  });
+});

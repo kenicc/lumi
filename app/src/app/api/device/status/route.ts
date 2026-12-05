@@ -1,10 +1,11 @@
 // Stan urządzenia widoczny dla rodziny. Bez lokalizacji i bez historii słuchania (dokumentacja v2.0).
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { backOnlineAlert, batteryAlert, signalAlert, statusAlerts } from "@/lib/alerts";
+import { backOnlineAlert, batteryAlert, chargeAlert, signalAlert, statusAlerts } from "@/lib/alerts";
 import { authDevice } from "@/lib/deviceAuth";
 import { notifyDevice } from "@/lib/push";
 import { admin } from "@/lib/supabase/admin";
+import { currentSettings } from "@/lib/store";
 
 const Body = z.object({
   version: z.number().int().min(0),
@@ -35,14 +36,18 @@ export async function POST(req: Request) {
   const s = parsed.data;
   // alarmy liczymy względem poprzedniego stanu, zanim zostanie nadpisany
   const name = d.name ?? "Zeano";
-  const alerts = statusAlerts(d.status, s, name);
+  const chargeAt = d.settings ? currentSettings(d.settings).battery.chargeAt : null;
+  const alerts = statusAlerts(d.status, s, name, Date.now(), chargeAt);
   if (d.offline_alerted) alerts.push(backOnlineAlert(name));
   await admin()
     .from("devices")
     .update({
       status: (() => {
         const sig = signalAlert(d.status, s);
-        return { ...s, alertLevel: batteryAlert(d.status, s).level, lostAt: sig.lostAt, signalAlerted: sig.alerted };
+        return {
+          ...s, alertLevel: batteryAlert(d.status, s).level, lostAt: sig.lostAt, signalAlerted: sig.alerted,
+          chargeAlertDay: chargeAlert(d.status, s, chargeAt).day,
+        };
       })(),
       applied_version: Math.min(s.version, d.config_version),
       fw: s.fw ?? d.fw,

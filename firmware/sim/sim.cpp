@@ -166,12 +166,13 @@ bool awaitingProof() { return false; }
 }  // namespace ota
 
 static uint8_t batPct = 76;
+static bool batCharging = false;
 namespace battery {
 void begin() {}
 void poll() {}
 uint16_t millivolts() { return 3900; }
 uint8_t percent() { return batPct; }
-bool charging() { return false; }
+bool charging() { return batCharging; }
 bool known() { return true; }
 }  // namespace battery
 
@@ -615,8 +616,11 @@ int main() {
     run(1500);
     check(ui::noticeVisible(), "wieczorem przy 45% baterii: przypomnienie o ładowaniu");
     shot("38_ladowanie_wieczorem");
-    key(Key::Top);
+    batCharging = true;  // senior podłączył ładowarkę
     run(1500);
+    check(!ui::noticeVisible() && ui::toastVisible(), "po podłączeniu ładowarki prośba znika z podziękowaniem");
+    batCharging = false;
+    run(3000);
     check(!ui::noticeVisible(), "przypomnienie o ładowaniu najwyżej raz dziennie");
     simNow = keep;
     batPct = 76;
