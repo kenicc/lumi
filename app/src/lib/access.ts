@@ -1,4 +1,5 @@
 import "server-only";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { DEMO, DEMO_USER } from "./demo";
 import { admin } from "./supabase/admin";
@@ -32,14 +33,20 @@ export async function currentUser() {
   return data.user;
 }
 
-export async function requireUser(next = "/") {
+export async function requireUser(next?: string) {
   const user = await currentUser();
-  if (!user) redirect(`/login?next=${encodeURIComponent(next)}`);
+  if (!user) {
+    const h = await headers();
+    const back = next ?? h.get("x-zeano-path") ?? "/";
+    // ciasteczko sesji jest, a użytkownika nie ma - sesja wygasła (a nie pierwsze wejście)
+    const expired = (await cookies()).getAll().some((c) => c.name.startsWith("sb-") && c.name.includes("auth-token"));
+    redirect(`/login?next=${encodeURIComponent(back)}${expired ? "&expired=1" : ""}`);
+  }
   return user;
 }
 
 export async function requireMember(deviceId: string, section?: Section) {
-  const user = await requireUser(`/d/${deviceId}`);
+  const user = await requireUser();
   const db = admin();
   const { data: m } = await db.from("members").select("role").eq("device_id", deviceId).eq("user_id", user.id).maybeSingle();
   if (!m) redirect("/");
