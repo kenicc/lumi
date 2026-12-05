@@ -2,7 +2,7 @@ import Link from "next/link";
 import { can, requireMember, type Section } from "@/lib/access";
 import { admin } from "@/lib/supabase/admin";
 import { todayPlan, type DayState, type ReminderEvent } from "@/lib/reminders";
-import { batteryText, isOnline, signalText } from "@/lib/status";
+import { batteryText, isOnline, offlineHint, signalText } from "@/lib/status";
 import { currentSettings } from "@/lib/store";
 import { ROLE_NAMES } from "@/lib/types";
 import { AutoRefresh } from "@/components/AutoRefresh";
@@ -72,8 +72,8 @@ export default async function Device({ params, searchParams }: { params: Promise
           <span className="dim small grow">ostatni kontakt {ago(d.last_seen)}</span>
         </div>
         <div className="stats" style={{ marginTop: 12 }}>
-          <div className="stat"><b>{batteryText(d)}</b><span className="small dim">bateria</span></div>
-          <div className="stat"><b>{signalText(d)}</b><span className="small dim">zasięg{d.status?.lte ? " LTE" : ""}</span></div>
+          <div className="stat"><b>{batteryText(d)}</b><span className="small dim">{online ? "bateria" : "bateria, ostatnio"}</span></div>
+          <div className="stat"><b>{signalText(d)}</b><span className="small dim">zasięg{d.status?.lte ? " LTE" : ""}{online ? "" : ", ostatnio"}</span></div>
           <div className="stat"><b>{pending ? "czeka" : "✓"}</b><span className="small dim">zmiany</span></div>
         </div>
         {pending && (
@@ -81,7 +81,16 @@ export default async function Device({ params, searchParams }: { params: Promise
             Ostatnia zmiana czeka na Zeano. {online ? "Powinna dotrzeć w ciągu minuty." : "Dotrze, gdy Zeano połączy się z siecią."}
           </p>
         )}
-        {(d.status?.battery ?? 100) <= 20 && !d.status?.charging && <p className="flash err">Słaba bateria - przypomnij o ładowaniu.</p>}
+        {!online && (() => {
+          const h = offlineHint(d);
+          return (
+            <div className="flash err" style={{ marginTop: 12 }}>
+              <b>{h.why}</b>
+              <ul style={{ margin: "6px 0 0", paddingLeft: 18, fontWeight: 400 }}>{h.todo.map((t) => <li key={t}>{t}</li>)}</ul>
+            </div>
+          );
+        })()}
+        {online && (d.status?.battery ?? 100) <= 20 && !d.status?.charging && <p className="flash err">Słaba bateria - przypomnij o ładowaniu.</p>}
       </section>
 
       {plan.length > 0 && (
