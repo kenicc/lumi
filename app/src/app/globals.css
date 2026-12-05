@@ -6,7 +6,7 @@
   --text: #17181a;
   --dim: #64666b;
   --line: #e8e6e0;
-  --accent: #a96400;
+  --accent: #8f5400;  /* 5,5:1 na tle plakietki - WCAG AA dla małego tekstu */
   --accent-bg: #fbf1e1;
   --yes: #1d7350;
   --no: #b0352d;
