@@ -1,4 +1,4 @@
-# LUMI Pocket
+# Zeano Pocket
 
 [![CI](https://github.com/kenicc/lumi/actions/workflows/ci.yml/badge.svg?branch=claude/prototyp-allegro)](https://github.com/kenicc/lumi/actions/workflows/ci.yml)
 
