@@ -8,7 +8,8 @@
     "start": "next start",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "ekrany": "node scripts/ekrany.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.1.0",
