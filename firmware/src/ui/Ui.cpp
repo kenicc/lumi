@@ -456,13 +456,18 @@ void notice(const char* icon, const char* text) {
   lv_obj_set_style_bg_color(noticeObj, P.bg, 0);
   lv_obj_set_style_bg_opa(noticeObj, LV_OPA_COVER, 0);
 
-  lv_obj_t* box = column(noticeObj, 10);
+  // treść w kafelku na całą wysokość, jak na pozostałych ekranach
+  lv_obj_t* box = column(noticeObj, 0);
   lv_obj_set_size(box, CONTENT_W, 240);
-  lv_obj_set_style_pad_all(box, 12, 0);
-  lv_obj_set_flex_align(box, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_START);
-  label(box, F.iconBig, P.accent, icon);
+  lv_obj_set_style_pad_all(box, 8, 0);
+  lv_obj_t* t = tile(box);
+  lv_obj_set_flex_grow(t, 1);
+  lv_obj_set_style_pad_all(t, 10, 0);
+  lv_obj_set_style_pad_row(t, 8, 0);
+  lv_obj_set_flex_align(t, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_START);
+  label(t, F.iconBig, P.accent, icon);
   // jedna informacja na ekranie - tak duża, jak się zmieści
-  label(box, fitFont(text, CONTENT_W - 24, 240 - 24 - 52 - 10), P.text, text, true);
+  label(t, fitFont(text, CONTENT_W - 16 - 20, 240 - 16 - 20 - 52 - 8), P.text, text, true);
 
   // własna etykieta "OK" przy górnym przycisku - każdy przycisk i tak zamyka
   lv_obj_t* ok = lv_obj_create(noticeObj);

@@ -143,12 +143,58 @@ lv_obj_t* centeredColumn() {
 
 void centerText(lv_obj_t* l) { lv_obj_set_style_text_align(l, LV_TEXT_ALIGN_CENTER, 0); }
 
+// ---- wspólny wzór wszystkich ekranów (jak zegar): zaokrąglone kafelki na ciemnym tle ----
+lv_obj_t* tiles() { return ui::column(ui::content(), ui::TILE_GAP); }
+int tileTextW() { return ui::contentInnerW() - 2 * ui::TILE_PAD - 2; }  // szerokość tekstu w kafelku
+
+// Wyrównuje długość linii zawiniętego tekstu: najwęższa szerokość, przy której liczba
+// linii się nie zmienia. Bez tego "Weź leki na ciśnienie" kończy się sierotą "na".
+lv_obj_t* balanced(lv_obj_t* lbl) {
+  const char* txt = lv_label_get_text(lbl);
+  const lv_font_t* f = lv_obj_get_style_text_font(lbl, 0);
+  int w = tileTextW();
+  lv_point_t full;
+  lv_text_get_size(&full, txt, f, 0, 0, w, LV_TEXT_FLAG_NONE);
+  if (full.y <= lv_font_get_line_height(f)) return lbl;  // jedna linia - nic do wyrównania
+  int lo = w / 3, hi = w;
+  while (lo < hi) {
+    int mid = (lo + hi) / 2;
+    lv_point_t sz;
+    lv_text_get_size(&sz, txt, f, 0, 0, mid, LV_TEXT_FLAG_NONE);
+    if (sz.y <= full.y) hi = mid;
+    else lo = mid + 1;
+  }
+  lv_obj_set_width(lbl, hi);
+  return lbl;
+}
+
+// kafelek, który wypełnia resztę wysokości; center = treść na środku
+lv_obj_t* fillTile(lv_obj_t* col, bool center = true) {
+  lv_obj_t* t = ui::tile(col);
+  lv_obj_set_flex_grow(t, 1);
+  lv_obj_set_style_pad_row(t, 4, 0);
+  if (center) lv_obj_set_flex_align(t, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER);
+  else lv_obj_set_flex_align(t, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_START);
+  return t;
+}
+
+// kafelek w ciemnym odcieniu koloru znaczenia (zielony = rozmowa, czerwony = nieodebrane, bursztyn =
+// przypomnienie) - jak kafelek pogody; w wysokim kontraście zostaje czarny z ramką
+lv_obj_t* tintTile(lv_obj_t* col, lv_color_t c) {
+  auto& P = ui::pal();
+  lv_obj_t* t = ui::tile(col);
+  if (!P.highContrast) lv_obj_set_style_bg_color(t, lv_color_mix(c, P.bg, 52), 0);
+  return t;
+}
+
 void renderMissed() {
   auto& P = ui::pal();
   auto& F = ui::fonts();
-  lv_obj_t* col = ui::column(ui::content(), 4);
-  ui::label(col, F.body, P.no, IC_PHONE " Nieodebrane", true);
-  int nameH = ui::CONTENT_INNER_H - (ui::railLabels() ? 0 : ui::HINT_BAR_H) - 32 - 34 - 12;  // nagłówek, godzina, odstępy
+  lv_obj_t* col = tiles();
+  ui::label(tintTile(col, P.no), F.body, P.no, IC_PHONE " Nieodebrane", true);
+  lv_obj_t* t = fillTile(col, false);
+  lv_obj_set_flex_align(t, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_START);
+  int nameH = ui::CONTENT_INNER_H - (ui::railLabels() ? 0 : ui::HINT_BAR_H) - 44 - ui::TILE_GAP - 2 * ui::TILE_PAD - 34;
   char name[40];
   int k = C.contactIndexByNumber(missed.number);
   if (k >= 0)
@@ -158,8 +204,8 @@ void renderMissed() {
   else
     strlcpy(name, "Numer zastrzeżony", sizeof name);
   // numer i imię w jednej linii (łamany numer czyta się źle); łamiemy tylko, gdy inaczej się nie da
-  const lv_font_t* nf = ui::lineFont(name, ui::contentInnerW());
-  ui::label(col, nf ? nf : ui::fitFont(name, ui::contentInnerW(), nameH), P.text, name, true);
+  const lv_font_t* nf = ui::lineFont(name, tileTextW());
+  ui::label(t, nf ? nf : ui::fitFont(name, tileTextW(), nameH), P.text, name, true);
   char when[48] = "";
   if (missed.at > 1700000000) {
     tm l;
@@ -169,7 +215,7 @@ void renderMissed() {
     else
       snprintf(when, sizeof when, "o %02d:%02d", l.tm_hour, l.tm_min);
   }
-  if (when[0]) ui::label(col, F.body, P.dim, when, true);
+  if (when[0]) ui::label(t, F.body, P.dim, when, true);
 
   if (missed.number[0] && modemReady) ui::setRail(0, IC_PHONE, "Oddzwoń", ui::Tone::Yes);
   else ui::hideRail(0);
@@ -410,20 +456,20 @@ void renderContacts() {
   auto& P = ui::pal();
   auto& F = ui::fonts();
   if (C.contacts.empty()) {
-    lv_obj_t* col = centeredColumn();
-    centerText(ui::label(col, F.body, P.text, "Brak kontaktów", true));
-    centerText(ui::label(col, F.small, P.dim, "Rodzina może je dodać w aplikacji", true));
+    lv_obj_t* t = fillTile(tiles());
+    centerText(ui::label(t, F.body, P.text, "Brak kontaktów", true));
+    centerText(ui::label(t, F.small, P.dim, "Rodzina może je dodać w aplikacji albo w ustawieniach LUMI", true));
     ui::hideRails();
     return;
   }
   contactIdx = clampv<int>(contactIdx, 0, C.contacts.size() - 1);
   const cfg::Contact& k = C.contacts[contactIdx];
-  lv_obj_t* col = centeredColumn();
-  ui::avatar(col, k.name.c_str(), k.color, 96, photoFor(&k));
-  centerText(ui::label(col, ui::titleFont(k.name.c_str()), P.text, k.name.c_str(), true));
+  lv_obj_t* t = fillTile(tiles());
+  ui::avatar(t, k.name.c_str(), k.color, 96, photoFor(&k));
+  centerText(ui::label(t, ui::titleFont(k.name.c_str()), P.text, k.name.c_str(), true));
   char pos[24];
   snprintf(pos, sizeof pos, "%d z %d", contactIdx + 1, (int)C.contacts.size());
-  if (C.contacts.size() > 1) ui::label(col, F.body, P.dim, pos);
+  if (C.contacts.size() > 1) ui::label(t, F.body, P.dim, pos);
 
   bool many = C.contacts.size() > 1;
   if (many) ui::setRail(0, IC_UP, "Poprzedni", ui::Tone::Neutral);
@@ -437,9 +483,9 @@ void renderMedia() {
   auto& P = ui::pal();
   auto& F = ui::fonts();
   if (C.mediaList.empty()) {
-    lv_obj_t* col = centeredColumn();
-    centerText(ui::label(col, F.body, P.text, "Brak stacji i muzyki", true));
-    centerText(ui::label(col, F.small, P.dim, "Rodzina może je dodać w aplikacji", true));
+    lv_obj_t* t = fillTile(tiles());
+    centerText(ui::label(t, F.body, P.text, "Brak stacji i muzyki", true));
+    centerText(ui::label(t, F.small, P.dim, "Rodzina może je dodać w aplikacji", true));
     ui::hideRails();
     return;
   }
@@ -449,13 +495,17 @@ void renderMedia() {
   bool current = playingIdx == mediaIdx && as.src != audio::Src::None;
   bool playing = current && as.playing;
 
-  lv_obj_t* col = ui::column(ui::content(), 4);
+  lv_obj_t* col = tiles();
+  lv_obj_t* t = fillTile(col, false);
+  lv_obj_set_flex_align(t, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_START);
   const char* icon = m.type == cfg::MediaType::Fm        ? IC_RADIO
                      : m.type == cfg::MediaType::Web     ? IC_GLOBE
                      : m.type == cfg::MediaType::Podcast ? IC_PODCAST
                                                          : IC_MUSIC;
-  ui::label(col, F.iconBig, playing ? P.accent : P.dim, icon);
-  ui::label(col, ui::titleFont(m.name.c_str()), P.text, m.name.c_str(), true);
+  ui::label(t, F.icon, playing ? P.accent : P.dim, icon);
+  // krój dobrany do szerokości kafelka, nie całej treści - inaczej "Jedynk/a"
+  const lv_font_t* nf = ui::lineFont(m.name.c_str(), tileTextW());
+  balanced(ui::label(t, nf ? nf : ui::fitFont(m.name.c_str(), tileTextW(), 64), P.text, m.name.c_str(), true));
   char b[112];  // tytuł odcinka podcastu do 80 znaków
   if (m.type == cfg::MediaType::Fm) {
     char fr[12];
@@ -471,7 +521,7 @@ void renderMedia() {
   } else {
     strlcpy(b, "Muzyka", sizeof b);
   }
-  ui::label(col, F.small, P.dim, b, true);
+  ui::label(t, F.small, P.dim, b, true);
 
   const char* st = nullptr;
   lv_color_t sc = P.accent;
@@ -481,7 +531,7 @@ void renderMedia() {
     st = as.noWifi ? "Brak Wi-Fi" : "Nie udało się włączyć";
     sc = P.no;
   } else if (playing) st = "Gra";
-  if (st) ui::label(col, F.title, sc, st);
+  if (st) ui::label(tintTile(col, sc), F.title, sc, st);
 
   bool many = C.mediaList.size() > 1;
   if (many) ui::setRail(0, IC_UP, "Wcześniej", ui::Tone::Neutral);
@@ -545,10 +595,10 @@ void renderConfirm() {
   auto& F = ui::fonts();
   const cfg::Contact* k = contactAt(confirmIdx);
   if (!k) return;
-  lv_obj_t* col = centeredColumn();
-  ui::avatar(col, k->name.c_str(), k->color, 80, photoFor(k));
-  ui::label(col, F.small, P.dim, "Zadzwonić do:");
-  centerText(ui::label(col, ui::titleFont(k->name.c_str()), P.text, k->name.c_str(), true));
+  lv_obj_t* t = fillTile(tiles());
+  ui::avatar(t, k->name.c_str(), k->color, 80, photoFor(k));
+  ui::label(t, F.small, P.dim, "Zadzwonić do:");
+  centerText(ui::label(t, ui::titleFont(k->name.c_str()), P.text, k->name.c_str(), true));
   ui::setRail(0, IC_PHONE, "Zadzwoń", ui::Tone::Yes);
   ui::hideRail(1);
   ui::setRail(2, IC_CLOSE, "Nie", ui::Tone::No);
@@ -586,9 +636,10 @@ void renderUnpaired() {
                                   : pairing::pairUrl(identity::server(), identity::id(), identity::pairCode()),
           138);
     lv_obj_align(lv_obj_get_child(ui::content(), 0), LV_ALIGN_LEFT_MID, 0, 0);
-    lv_obj_t* col = ui::column(ui::content(), 6);
-    lv_obj_set_size(col, 146, lv_pct(100));
+    lv_obj_t* col = ui::tile(ui::content());  // instrukcja w kafelku, jak reszta ekranów
+    lv_obj_set_size(col, 154, lv_pct(100));
     lv_obj_align(col, LV_ALIGN_RIGHT_MID, 0, 0);
+    lv_obj_set_style_pad_row(col, 4, 0);
     lv_obj_set_flex_align(col, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_START);
     if (wifiStep) {
       // krócej niż kiedyś: pod spodem jest pasek "Ustaw bez telefonu"
@@ -605,7 +656,7 @@ void renderUnpaired() {
     }
     return;
   }
-  lv_obj_t* col = centeredColumn();
+  lv_obj_t* col = fillTile(tiles());
   const char* title = "";
   const char* sub = nullptr;
   lv_color_t tc = P.text;
@@ -635,20 +686,20 @@ void renderUnpaired() {
 void renderReminder() {
   auto& P = ui::pal();
   auto& F = ui::fonts();
-  lv_obj_t* col = ui::column(ui::content(), 4);
+  lv_obj_t* col = tiles();
   char t[16];
   const rem::Item& r = reminders.current();
   snprintf(t, sizeof t, "%d:%02d", r.minute / 60, r.minute % 60);
-  lv_obj_t* row = lv_obj_create(col);
-  lv_obj_remove_style_all(row);
-  lv_obj_set_size(row, lv_pct(100), LV_SIZE_CONTENT);
-  lv_obj_set_flex_flow(row, LV_FLEX_FLOW_ROW);
+  lv_obj_t* head = tintTile(col, P.accent);
+  lv_obj_t* row = ui::row(head, 10);
   lv_obj_set_flex_align(row, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER);
-  lv_obj_set_style_pad_column(row, 10, 0);
   ui::label(row, F.icon, P.accent, IC_BELL);
   ui::label(row, F.title, P.accent, t);
-  int textH = ui::CONTENT_INNER_H - (ui::railLabels() ? 0 : ui::HINT_BAR_H) - 44;  // pod godziną, nad paskiem podpowiedzi
-  ui::label(col, ui::fitFont(r.text.c_str(), ui::contentInnerW(), textH), P.text, r.text.c_str(), true);
+  lv_obj_t* body = fillTile(col, false);
+  lv_obj_set_flex_align(body, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_START);
+  // pod nagłówkiem: wysokość reszty minus marginesy kafelka
+  int textH = ui::CONTENT_INNER_H - (ui::railLabels() ? 0 : ui::HINT_BAR_H) - 52 - ui::TILE_GAP - 2 * ui::TILE_PAD;
+  balanced(ui::label(body, ui::fitFont(r.text.c_str(), tileTextW(), textH), P.text, r.text.c_str(), true));
   ui::setRail(0, IC_CHECK, "Zrobione", ui::Tone::Yes);
   ui::hideRail(1);
   if (reminders.canSnooze()) ui::setRail(2, IC_CLOSE, "Później", ui::Tone::Neutral);
@@ -659,19 +710,21 @@ void renderMessage() {
   auto& P = ui::pal();
   auto& F = ui::fonts();
   const net::Message& m = inbox.front();
-  lv_obj_t* col = ui::column(ui::content(), 4);
+  lv_obj_t* col = tiles();
   std::string head = std::string(IC_USER " ") + m.author;
-  ui::label(col, F.body, P.accent, head.c_str(), true);
-  // największy krój, w którym cały tekst mieści się nad paskiem podpowiedzi
-  int textH = ui::CONTENT_INNER_H - (ui::railLabels() ? 0 : ui::HINT_BAR_H) - 32 - 26 - 8;
-  ui::label(col, ui::fitFont(m.text.c_str(), ui::contentInnerW(), textH), P.text, m.text.c_str(), true);
+  ui::label(ui::tile(col), F.body, P.accent, head.c_str(), true);
+  lv_obj_t* body = fillTile(col, false);
+  lv_obj_set_flex_align(body, LV_FLEX_ALIGN_SPACE_BETWEEN, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_START);
+  // największy krój, w którym cały tekst mieści się w kafelku (pod autorem, nad godziną)
+  int textH = ui::CONTENT_INNER_H - (ui::railLabels() ? 0 : ui::HINT_BAR_H) - 44 - ui::TILE_GAP - 2 * ui::TILE_PAD - 30;
+  balanced(ui::label(body, ui::fitFont(m.text.c_str(), tileTextW(), textH), P.text, m.text.c_str(), true));
   if (m.at > 1700000000) {
     time_t t = (time_t)m.at;
     tm l;
     localtime_r(&t, &l);
     char b[24];
     snprintf(b, sizeof b, "%d:%02d", l.tm_hour, l.tm_min);
-    ui::label(col, F.small, P.dim, b);
+    ui::label(body, F.small, P.dim, b);
   }
   ui::setRail(0, IC_CHECK, "Dobrze", ui::Tone::Yes);  // "Przeczytane" nie mieści się na przycisku
   if (contactIndexByName(m.author) >= 0 && C.calls) ui::setRail(1, IC_PHONE, "Zadzwoń", ui::Tone::Yes);
@@ -685,39 +738,50 @@ void renderCall() {
   const cfg::Contact* k = contactAt(call.contact);
   char name[40];
   callerName(name, sizeof name);
-  lv_obj_t* col = centeredColumn();
-  // przy odliczaniu auto-odbierania (dodatkowa linia) mniejsze zdjęcie, żeby wszystko się zmieściło
+  lv_obj_t* col = tiles();
+  // u góry kto (zdjęcie i imię), pod spodem kafelek stanu w kolorze rozmowy; przy odliczaniu
+  // auto-odbierania (dodatkowa linia w kafelku stanu) mniejsze zdjęcie, żeby wszystko się zmieściło
   bool extra = (call.phase == Phase::Incoming && call.autoAt) || (call.phase == Phase::Active && call.autoAnswered);
-  ui::avatar(col, k ? k->name.c_str() : "?", k ? k->color : 0x5A6270, extra ? 60 : 88, photoFor(k));
-  const lv_font_t* nf = ui::lineFont(name, ui::contentInnerW());
-  centerText(ui::label(col, nf ? nf : F.body, P.text, name, true));
+  lv_obj_t* who = fillTile(col);
+  ui::avatar(who, k ? k->name.c_str() : "?", k ? k->color : 0x5A6270, extra ? 50 : 72, photoFor(k));
+  const lv_font_t* nf = ui::lineFont(name, tileTextW());
+  centerText(ui::label(who, nf ? nf : F.body, P.text, name, true));
   // napisy stanu jak największe; w trakcie rozmowy tylko słuchawka i czas (krój pod "59:59")
   auto big = [&](const char* worst) {
-    const lv_font_t* f = ui::lineFont(worst, ui::contentInnerW());
+    const lv_font_t* f = ui::lineFont(worst, tileTextW());
     return f ? f : F.small;
   };
+  auto stateTile = [&](lv_color_t c) {
+    lv_obj_t* t = tintTile(col, c);
+    lv_obj_set_flex_align(t, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER);
+    return t;
+  };
   switch (call.phase) {
-    case Phase::Incoming:
-      ui::label(col, big("dzwoni"), P.yes, "dzwoni");
-      live = call.autoAt ? ui::label(col, F.small, P.dim, "", true) : nullptr;
+    case Phase::Incoming: {
+      lv_obj_t* st = stateTile(P.yes);
+      ui::label(st, big("dzwoni"), P.yes, "dzwoni");
+      live = call.autoAt ? ui::label(st, F.small, P.text, "", true) : nullptr;
       ui::setRail(0, IC_PHONE, "Odbierz", ui::Tone::Yes);
       if (!call.silenced) ui::setRail(1, IC_BELL_SLASH, "Cisza", ui::Tone::Neutral);
       else ui::hideRail(1);
       ui::setRail(2, IC_PHONE_SLASH, "Odrzuć", ui::Tone::No);
       break;
+    }
     case Phase::Outgoing:
-      ui::label(col, big("Łączę..."), P.dim, "Łączę...");
+      ui::label(stateTile(P.dim), big("Łączę..."), P.text, "Łączę...");
       ui::hideRail(0);
       ui::hideRail(1);
       ui::setRail(2, IC_PHONE_SLASH, "Rozłącz", ui::Tone::No);
       break;
-    case Phase::Active:
-      live = ui::label(col, big(IC_PHONE " 59:59"), P.yes, IC_PHONE " 0:00");
-      if (call.autoAnswered) centerText(ui::label(col, F.small, P.accent, "Rozmowa otwarta, możesz mówić", true));
+    case Phase::Active: {
+      lv_obj_t* st = stateTile(P.yes);
+      live = ui::label(st, big(IC_PHONE " 59:59"), P.yes, IC_PHONE " 0:00");
+      if (call.autoAnswered) centerText(ui::label(st, F.small, P.accent, "Rozmowa otwarta, możesz mówić", true));
       ui::hideRail(0);
       ui::hideRail(1);
       ui::setRail(2, IC_PHONE_SLASH, "Rozłącz", ui::Tone::No);
       break;
+    }
     default: break;
   }
 }
