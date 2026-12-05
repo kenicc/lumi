@@ -180,9 +180,9 @@ std::vector<Item> items() {
       snprintf(r, sizeof r, "%u z 10", (unsigned)(haveConfig ? C.ringVolume : 8));
       v.push_back({IC_WIFI, "Wi-Fi", w});
       v.push_back({IC_USER, "Kontakty", k});
-      v.push_back({IC_INFO, "Wielkość tekstu", SIZES[haveConfig ? C.textSize % 3 : 0]});
+      v.push_back({IC_INFO, "Tekst", SIZES[haveConfig ? C.textSize % 3 : 0]});
       v.push_back({IC_BELL, "Dzwonek", r});
-      v.push_back({IC_GLOBE, "Aplikacja rodziny", haveConfig && C.version > 0 ? "połączona" : "dodaj telefonem"});
+      v.push_back({IC_GLOBE, "Rodzina", haveConfig && C.version > 0 ? "aplikacja połączona" : "dodaj w aplikacji"});
       v.push_back({IC_INFO, "Informacje", ""});
       break;
     }
@@ -190,7 +190,7 @@ std::vector<Item> items() {
       std::string cur = net::wifiConnected() ? net::wifiSsid() : "";
       if (scanning) v.push_back({IC_WIFI, "Szukam sieci...", ""});
       for (const auto& s : scanned()) v.push_back({IC_WIFI, s, s == cur ? "połączono" : ""});
-      if (!scanning) v.push_back({IC_WIFI, "Szukaj jeszcze raz", ""});
+      if (!scanning) v.push_back({IC_WIFI, "Szukaj znowu", ""});
       v.push_back({IC_PHONE, "Ustaw telefonem", "kod QR"});
       break;
     }
@@ -277,12 +277,13 @@ void renderList(lv_obj_t* col) {
   auto v = items();
   if (sel >= (int)v.size()) sel = (int)v.size() - 1;
   if (sel < 0) sel = 0;
-  // okno 3 pozycji wokół wybranej
+  // okno 3 pozycji wokół wybranej; przy komunikacie na dole tylko 2, żeby go nie zasłaniał
+  int rows = ui::toastVisible() ? 2 : 3;
   int first = sel - 1;
-  if (first > (int)v.size() - 3) first = (int)v.size() - 3;
+  if (first > (int)v.size() - rows) first = (int)v.size() - rows;
   if (first < 0) first = 0;
   int w = ui::contentInnerW() - 2 * ui::TILE_PAD - 4;
-  for (int i = first; i < (int)v.size() && i < first + 3; i++) {
+  for (int i = first; i < (int)v.size() && i < first + rows; i++) {
     // wybrana pozycja duża i z opisem, pozostałe skromniej - trzy mieszczą się zawsze
     bool on = i == sel;
     lv_obj_t* t = ui::tile(col);
@@ -296,7 +297,7 @@ void renderList(lv_obj_t* col) {
     if (on && !v[i].sub.empty()) oneLine(ui::label(t, &zeano_r20, P.dim, v[i].sub.c_str()), &zeano_r20, w);
   }
   // ile jeszcze w dół: senior widzi, że lista się nie kończy
-  if (first + 3 < (int)v.size()) {
+  if (rows == 3 && first + 3 < (int)v.size()) {
     char more[24];
     snprintf(more, sizeof more, IC_DOWN " jeszcze %d", (int)v.size() - first - 3);
     ui::label(col, &zeano_b20, P.dim, more);

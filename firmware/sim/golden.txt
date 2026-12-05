@@ -21,7 +21,7 @@
 17_bateria e12f41313404141b
 18_allegro_glowny 3b001e8995bb1fe1
 19_allegro_dzwonek b80aa16977b86e25
-20_ustawienia dbc6d4eabe892713
+20_ustawienia 9926f45e135cff5e
 21_ustawienia_aplikacja 9a2b64eb120f0de7
 22_przypomnienie 1d2a74b07f297d27
 23_przypomnienie_po_rozmowie 1d2a74b07f297d27
@@ -35,7 +35,7 @@
 31_test_bledy 276816d968fe9853
 32_ustawienia_numer 541afe2018d63169
 33_ustawienia_kto 680794f76941f442
-34_ustawienia_sim cb0ec8097a0612d8
+34_ustawienia_sim 0c6cd44bc07159d1
 35_ustawienia_usun 2a124d3f869008e0
-36_ustawienia_wifi 5a362cb3fd947753
+36_ustawienia_wifi 2e399264de1b0cd8
 37_ustawienia_haslo cac94fb5ee84b870

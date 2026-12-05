@@ -107,9 +107,12 @@ const lv_font_t* railFont(const char* text) {
   return &zeano_b20;
 }
 
+void (*toastHiddenFn)() = nullptr;
+
 void toastDone(lv_timer_t*) {
   if (toastObj) lv_obj_add_flag(toastObj, LV_OBJ_FLAG_HIDDEN);
   toastTimer = nullptr;
+  if (toastHiddenFn) toastHiddenFn();
 }
 
 void volDone(lv_timer_t*) {
@@ -489,6 +492,9 @@ void dismissNotice() {
   lv_obj_delete(noticeObj);
   noticeObj = nullptr;
 }
+
+bool toastVisible() { return toastObj && !lv_obj_has_flag(toastObj, LV_OBJ_FLAG_HIDDEN); }
+void onToastHidden(void (*fn)()) { toastHiddenFn = fn; }
 
 void toast(const char* text, uint32_t ms) {
   if (!toastObj) {

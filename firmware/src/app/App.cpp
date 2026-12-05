@@ -975,6 +975,8 @@ void begin() {
   prefs.begin("zeano", false);
   callVolume = prefs.getUChar("callVol", 7);
   ui::begin();
+  // ustawienia skracają listę na czas komunikatu - po nim wraca pełna
+  ui::onToastHidden([] { if (scr == Screen::Service) render(); });
   bool ok = loadConfig();
   if (!ok) Serial.println("[config] brak konfiguracji - ekran parowania");
   else Serial.printf("[config] wersja %d, kontakty: %u, radio i muzyka: %u, sieci Wi-Fi: %u\n", C.version,

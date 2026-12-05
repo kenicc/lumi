@@ -451,7 +451,7 @@ int main() {
   key(Key::Home, Ev::KeyLong);
   shot("20_ustawienia");
   check(D::scr == Screen::Service, "przytrzymany Dom otwiera ustawienia");
-  wheel(4);  // Aplikacja rodziny
+  wheel(4);  // Rodzina (aplikacja)
   key(Key::Mid);
   cloudSim = net::Cloud::Unclaimed;
   bus::post(Event(Ev::CloudState, (int32_t)cloudSim));

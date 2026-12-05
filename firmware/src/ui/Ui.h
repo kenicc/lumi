@@ -85,6 +85,8 @@ void notice(const char* icon, const char* text);
 bool noticeVisible();
 void dismissNotice();
 void toast(const char* text, uint32_t ms = 2500);
+bool toastVisible();                 // ekran może zrobić miejsce na komunikat zamiast dać się zasłonić
+void onToastHidden(void (*fn)());    // po zniknięciu komunikatu (np. przerysuj listę na pełną wysokość)
 void volumeBar(const char* caption, uint8_t level, uint8_t max);
 void powerHold(bool show, uint32_t heldMs, uint32_t totalMs);
 
