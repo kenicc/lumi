@@ -48,7 +48,7 @@ void help() {
       "  notice <tekst>    pokaz komunikat jak po zmianie od rodziny\n"
       "  wifi <nazwa> <haslo>  dodaj siec Wi-Fi (nazwa ze spacjami: wifi \"Moja Siec\" haslo)\n"
       "  provision         siec Zeano do konfiguracji Wi-Fi z telefonu\n"
-      "  server <adres>    adres aplikacji rodziny, np. server https://zeano.vercel.app\n"
+      "  server <adres>    adres aplikacji rodziny, np. server https://twoja-aplikacja.vercel.app\n"
       "  pair              link i kod parowania; factory - przywroc ustawienia fabryczne (rodzina z aplikacji\n"
       "                    zostaje - zeby oddac Zeano komus innemu, usun je w aplikacji: Osoby)\n"
       "  ident             id i sekret urzadzenia (tools/register_device.py przy skladaniu)\n"
